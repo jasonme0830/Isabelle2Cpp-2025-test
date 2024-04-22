@@ -1,210 +1,86 @@
-#include <iostream>  
-  
-template <typename T>  
-struct Node {  
-    T data;  
-    Node<T>* prev;  
-    Node<T>* next;  
-    
-    //默认构造函数
-    Node(T data) : data(data), prev(nullptr), next(nullptr) {} 
+#pragma once
 
-    //移动构造函数
-    Node(Node&& other) : data(std::move(other.data)), prev(other.prev), next(other.next){}
-    //拷贝赋值运算符
-    // Node& operator=(Node& other) noexcept {
-    //     if(this != other){
-    //         data = other.data;
-    //         prev = other.prev;
-    //         next = other.next;
-    //     }
-    //     return *this;
-    // }
-    //移动赋值运算符
-    Node& operator=(Node&& other) noexcept {
-        if(this!= &other){
-            delete prev;
-            delete next;
-            data = std::move(other.data);
-            prev = other.prev;
-            other.prev = nullptr;
-            next = other.next;
-            other.next = nullptr;
-        }
-        return *this;
+#include <iostream>
+
+#include "copy/copy.hpp"
+#include "linklist/linklist.hpp"
+
+using namespace std;
+
+class TestMove{
+
+    bool copy;
+    bool linklist;
+
+public:
+    TestMove(){
+        copy = false;
+        linklist = false;
     }
+
+    void test_copy();
+    void test_linklist();
+
+
 };
-  
-template <typename T>  
-class DoublyLinkedList {  
 
-private:  
-    Node<T>* head;  
-    Node<T>* tail;  
-    size_t size;  
-  
-public:  
-    DoublyLinkedList() : head(nullptr), tail(nullptr), size(0) {}  
-    // 拷贝构造函数  
-    DoublyLinkedList(const DoublyLinkedList& other) : head(nullptr), tail(nullptr), size(0) {  
-        Node<T>* current = other.head;  
-        while (current != nullptr) {  
-            add(current->data);   
-            current = current->next;  
-        }  
-    }  
-    DoublyLinkedList(DoublyLinkedList&& other) : head(other.head), tail(other.tail), size(other.size){}
-    // 拷贝赋值运算符  
-    DoublyLinkedList& operator=(const DoublyLinkedList& other) {  
-        if (this != &other) {  
-            clear(); // 清除当前链表的内容  
-  
-            Node<T>* current = other.head;  
-            while (current != nullptr) {  
-                add(current->data); 
-                current = current->next;  
-            }  
-        }  
-        return *this;  
-    } 
-    DoublyLinkedList& operator=(DoublyLinkedList&& other) noexcept {
-        if(this!= &other){
-            delete head;
-            delete tail;
-            size = other.size;
-            other.size = 0;
-            head = other.head;
-            tail = other.tail;
-            other.head = nullptr;
-            other.tail = nullptr;
-        }
-        return *this;
+void
+TestMove::test_copy(){
+    newTree<int> l_leaf = newTree<int>::new_newLeaf();
+    newTree<int> r_leaf = newTree<int>::new_newLeaf();
+
+    std::list<int> alist;
+
+    for(int i=0;i<100;++i){
+        alist.push_back(i);
     }
-  
-    ~DoublyLinkedList() {  
-        clear();  
-    }  
-  
-    void add(T data) {  
-        Node<T>* newNode = new Node<T>(data);  
-  
-        if (isEmpty()) {  
-            head = newNode;  
-            tail = newNode;  
-        } else {  
-            tail->next = newNode;  
-            newNode->prev = tail;  
-            tail = newNode;  
-        }  
-  
-        size++;  
-    }  
-  
-    void remove(T data) {  
-        Node<T>* current = head;  
-  
-        while (current != nullptr) {  
-            if (current->data == data) {  
-                if (current == head && current == tail) {  
-                    head = nullptr;  
-                    tail = nullptr;  
-                } else if (current == head) {  
-                    head = current->next;  
-                    head->prev = nullptr;  
-                } else if (current == tail) {  
-                    tail = current->prev;  
-                    tail->next = nullptr;  
-                } else {  
-                    current->prev->next = current->next;  
-                    current->next->prev = current->prev;  
-                }  
-  
-                delete current;  
-                size--;  
-                return;  
-            }  
-  
-            current = current->next;  
-        }  
-  
-        std::cout << "Data not found in the list." << std::endl;  
-    }  
-  
-    void update(T oldData, T newData) {  
-        Node<T>* current = head;  
-  
-        while (current != nullptr) {  
-            if (current->data == oldData) {  
-                current->data = newData;  
-                return;  
-            }  
-  
-            current = current->next;  
-        }  
-  
-        std::cout << "Old data not found in the list." << std::endl;  
-    }  
-  
-    void find(T data) {  
-        Node<T>* current = head;  
-  
-        while (current != nullptr) {  
-            if (current->data == data) {  
-                std::cout << "Data found in the list." << std::endl;  
-                return;  
-            }  
-  
-            current = current->next;  
-        }  
-  
-        std::cout << "Data not found in the list." << std::endl;  
-    }  
-    
-    Node<T>* getByIndex(int index){
-        if( 0<=index && index<size){
-            Node<T>* current = head;
-            int i = 0;
-            while(i<index){
-                current = current->next;
-                i++;
-            }
-            return current;
-        }else{
-            return nullptr;
-        }
+    newTree<int> atree = newTree<int>::new_newNode(l_leaf, alist, r_leaf);
+    newTree<int> btree = newTree(atree);
+    newTree<int> ctree = newTree<int>::new_newLeaf();
+    ctree = atree;
+
+    cout<<"a_address: "<<&atree.value_<<endl;
+    cout<<"b_address: "<<&btree.value_<<endl;
+    cout<<"c_address: "<<&ctree.value_<<endl;
+}
+
+
+template<typename T>
+void getListIntByIndex(DoublyLinkedList<T> list_three, int TEST_INDEX){
+
+    cout<<list_three.getSize()<<endl;
+    cout<<"test move data right: "<<list_three.getByIndex(TEST_INDEX)->data<<endl;
+}
+void
+TestMove::test_linklist(){
+    DoublyLinkedList<int> list_one;
+    int LIST_SIZE = 10000;
+    int TEST_INDEX = 666;
+
+    for(int i=0;i<LIST_SIZE;i++){
+        list_one.add(i);
     }
 
-    bool isEmpty() const {  
-        return size == 0;  
-    }  
-  
-    void clear() {  
-        Node<T>* current = head;  
-        Node<T>* next;  
-  
-        while (current != nullptr) {  
-            next = current->next;  
-            delete current;  
-            current = next;  
-        }  
-  
-        head = nullptr;  
-        tail = nullptr;  
-        size = 0;  
-    }  
-  
-    size_t getSize() const {  
-        return size;  
-    }  
-  
-    void printList() {  
-        Node<T>* current = head;  
-  
-        while (current != nullptr) {  
-            std::cout << current->data << " ";  
-            current = current->next;  
-        }  
-  
-        std::cout << std::endl;  
-    }  
-}; 
+    cout<<list_one.getSize()<<endl;
+
+    //not use std::move
+    auto start = std::chrono::high_resolution_clock::now();
+    getListIntByIndex(list_one, TEST_INDEX);
+    auto end = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsed = end - start;
+    cout<<"### Not use move time: "<<elapsed.count()<<"s\n";
+
+
+    //use std::move
+    auto move_start = std::chrono::high_resolution_clock::now(); 
+    DoublyLinkedList<int> list_two;
+    list_two = std::move(list_one); 
+    auto move_end = std::chrono::high_resolution_clock::now();  
+    std::chrono::duration<double> move_elapsed = move_end - move_start;  
+    // 将 duration 转换为秒  
+    double elapsed_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(20); // 例如，设置为6位小数 
+    std::cout << "*** Use move time: " << move_elapsed.count() << "s  Size: "<<list_two.getSize()<<endl;
+    cout<<"test move data right: "<<list_two.getByIndex(666)->data<<endl;
+}
