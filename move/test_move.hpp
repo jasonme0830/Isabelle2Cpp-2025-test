@@ -1,5 +1,7 @@
 #pragma once
 
+#include <chrono> //用于获取程序段运行的时间
+#include <iomanip> // 用于 setprecision 和 fixed，获取精确的时间而不是科学计数法
 #include <iostream>
 
 #include "copy/copy.hpp"
@@ -30,18 +32,42 @@ TestMove::test_copy(){
     newTree<int> r_leaf = newTree<int>::new_newLeaf();
 
     std::list<int> alist;
-
-    for(int i=0;i<100;++i){
+    for(int i=0;i<1000000;++i){
         alist.push_back(i);
     }
-    newTree<int> atree = newTree<int>::new_newNode(l_leaf, alist, r_leaf);
-    newTree<int> btree = newTree(atree);
-    newTree<int> ctree = newTree<int>::new_newLeaf();
-    ctree = atree;
 
-    cout<<"a_address: "<<&atree.value_<<endl;
-    cout<<"b_address: "<<&btree.value_<<endl;
-    cout<<"c_address: "<<&ctree.value_<<endl;
+    newTree<int> atree = newTree<int>::new_newNode(l_leaf, alist, r_leaf);
+    // newTree<int> btree = newTree(atree);
+    // newTree<int> ctree = newTree<int>::new_newLeaf();
+    
+
+    // cout<<"a_address: "<<&atree.value_<<endl;
+    // cout<<"b_address: "<<&btree.value_<<endl;
+    // cout<<"c_address: "<<&ctree.value_<<endl;
+
+    std::list<int> dlist;
+    for(int i=0;i<1000000;++i){
+        dlist.push_back(1111111);
+    }
+    newTree<int> d_leaf = newTree<int>::new_newLeaf();
+    newTree<int> dtree = newTree<int>::new_newNode(d_leaf, dlist, atree);
+    cout<<"a_address: "<<&dtree.value_<<endl;
+
+    auto start_copy = std::chrono::high_resolution_clock::now();
+    newTree<int> copy_tree = dtree;
+    auto end_copy = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsed_copy = end_copy - start_copy;
+    cout<<"### Copy time: "<<elapsed_copy.count()<<"s\n";
+
+    cout<<"a_address: "<<&copy_tree.value_<<endl;
+
+    auto start_move = std::chrono::high_resolution_clock::now();
+    newTree<int> move_tree = std::move(dtree);
+    auto end_move = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsed_move = end_move - start_move;
+    cout<<"### Move time: "<<elapsed_move.count()<<"s\n";
+
+    cout<<"a_address: "<<&move_tree.value_<<endl;
 }
 
 
