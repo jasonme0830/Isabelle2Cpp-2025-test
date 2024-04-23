@@ -7,12 +7,19 @@
 template<typename T1>
 class newTree {
     struct _newLeaf {
+        //默认构造函数
         _newLeaf() {}
-        _newLeaf(_newLeaf&& other){   }
+        //拷贝构造函数
         _newLeaf(const _newLeaf& other){ }
+        //移动构造函数
+        _newLeaf(_newLeaf&& other){   }
+
+        //比较运算符
         bool operator<(const _newLeaf &) const { return false; }
-        _newLeaf& operator=(_newLeaf&& other){ return *this; }
+        //拷贝赋值运算符
         _newLeaf& operator=(const _newLeaf& other) { return *this; }
+        //移动赋值运算符
+        _newLeaf& operator=(_newLeaf&& other){ return *this; }
     };
     struct _newNode {
         std::shared_ptr<newTree<T1>> p1_;
@@ -30,7 +37,6 @@ class newTree {
             p1_ = std::make_shared<newTree<T1>>(p1);
             p3_ = std::make_shared<newTree<T1>>(p3);
         }  
-
         // 深拷贝复制构造函数
         _newNode(const _newNode& other_) 
         :p2_(other_.p2_)
@@ -38,7 +44,6 @@ class newTree {
             p1_ = std::make_shared<newTree<T1>>(*other_.p1_);
             p3_ = std::make_shared<newTree<T1>>(*other_.p3_);
         }
-
         //移动构造函数
         _newNode(_newNode&& other_)
         :p1_(std::move(other_.p1_))
@@ -47,19 +52,11 @@ class newTree {
         {
         }
 
+        //比较运算符
         bool operator<(const _newNode &rhs) const {
             return std::tie(*p1_, p2_, *p3_) < std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_);
         }
-
-        _newNode& operator=(_newNode&& other){
-            if(this != &other) {
-                p1_ = std::move(other.p1_);
-                p2_ = std::move(other.p2_);
-                p3_ = std::move(other.p3_);
-            }
-            return *this;
-        }
-
+        //拷贝赋值运算符
         _newNode& operator=(const _newNode& other_){
             if(this != &other_){
                 p1_.reset();
@@ -70,6 +67,16 @@ class newTree {
             }
             return *this;            
         }
+        //移动赋值运算符
+        _newNode& operator=(_newNode&& other){
+            if(this != &other) {
+                p1_ = std::move(other.p1_);
+                p2_ = std::move(other.p2_);
+                p3_ = std::move(other.p3_);
+            }
+            return *this;
+        }
+
     };
 
 
@@ -107,9 +114,12 @@ class newTree {
     }
 
     static newTree<T1> new_newLeaf() {
+        //使用构造函数给variant变量赋值是允许的
         return newTree<T1>( _newLeaf());
     }
+    //TODO：目前构建新节点是复制，不是引用
     static newTree<T1> new_newNode(const newTree<T1> &p1, const std::list<T1> &p2, const newTree<T1> &p3) {
+        //使用构造函数给variant变量赋值是允许的
         return newTree<T1>(_newNode(p1,p2,p3) );
     }
 
@@ -119,7 +129,21 @@ class newTree {
     const _newNode &as_newNode() const { return std::get<_newNode>(value_); }
 
     bool operator<(const newTree<T1> &rhs) const { return value_ < rhs.value_; }
-
+    // 拷贝赋值运算符  
+    newTree<T1>& operator=(const newTree<T1>& other) {  
+        if (this != &other) {  
+            if(std::holds_alternative<_newLeaf>(other.value_)){ 
+                const _newLeaf& other_node = std::get<_newLeaf>(other.value_);
+                value_ = other_node;
+            } 
+            if(std::holds_alternative<_newNode>(other.value_)){ 
+                const _newNode& other_node = std::get<_newNode>(other.value_);
+                value_ = other_node;
+            } 
+        }  
+        return *this;  
+    } 
+    //移动赋值运算符
     newTree<T1>& operator=(newTree<T1>&& other){
         if(this == &other) return *this;
         if(std::holds_alternative<_newLeaf>(other)){
@@ -131,23 +155,6 @@ class newTree {
             value_ = std::move(other_value);
         }
     }
-
-    // 拷贝赋值运算符  
-    newTree<T1>& operator=(const newTree<T1>& other) {  
-        if (this != &other) {  
-            if(std::holds_alternative<_newLeaf>(other.value_)){ 
-                const _newLeaf& other_node = std::get<_newLeaf>(other.value_);
-                // value_ = _newLeaf(other_node);
-                value_ = other_node;
-            } 
-            if(std::holds_alternative<_newNode>(other.value_)){ 
-                const _newNode& other_node = std::get<_newNode>(other.value_);
-                // value_ = _newNode(other_node);
-                value_ = other_node;
-            } 
-        }  
-        return *this;  
-    } 
 
 };
 

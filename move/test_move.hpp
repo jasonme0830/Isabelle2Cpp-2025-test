@@ -51,23 +51,32 @@ TestMove::test_copy(){
     }
     newTree<int> d_leaf = newTree<int>::new_newLeaf();
     newTree<int> dtree = newTree<int>::new_newNode(d_leaf, dlist, atree);
-    cout<<"a_address: "<<&dtree.value_<<endl;
+
+    std::list<int> e_list;
+    for(int i=0;i<1000000; ++i){
+        e_list.push_back(2222222);
+    }
+    newTree<int> e_leaf = newTree<int>::new_newLeaf();
+    newTree<int> etree = newTree<int>::new_newNode(e_leaf, e_list, dtree);
+
+    cout<<"d_address: "<<&etree.value_<<endl;
+    // cout<<"next address: ";
 
     auto start_copy = std::chrono::high_resolution_clock::now();
-    newTree<int> copy_tree = dtree;
+    newTree<int> copy_tree = etree;
     auto end_copy = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed_copy = end_copy - start_copy;
     cout<<"### Copy time: "<<elapsed_copy.count()<<"s\n";
 
-    cout<<"a_address: "<<&copy_tree.value_<<endl;
+    cout<<"copy_address: "<<&copy_tree.value_<<endl;
 
     auto start_move = std::chrono::high_resolution_clock::now();
-    newTree<int> move_tree = std::move(dtree);
+    newTree<int> move_tree = std::move(etree);
     auto end_move = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed_move = end_move - start_move;
     cout<<"### Move time: "<<elapsed_move.count()<<"s\n";
 
-    cout<<"a_address: "<<&move_tree.value_<<endl;
+    cout<<"move_address: "<<&move_tree.value_<<endl;
 }
 
 
