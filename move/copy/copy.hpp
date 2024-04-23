@@ -12,7 +12,7 @@ class newTree {
         //拷贝构造函数
         _newLeaf(const _newLeaf& other){ }
         //移动构造函数
-        _newLeaf(_newLeaf&& other){   }
+        _newLeaf(_newLeaf&& other) noexcept {   }
 
         //比较运算符
         bool operator<(const _newLeaf &) const { return false; }
@@ -143,15 +143,17 @@ class newTree {
     } 
     //移动赋值运算符
     newTree<T1>& operator=(newTree<T1>&& other){
-        if(this == &other) return *this;
-        if(std::holds_alternative<_newLeaf>(other)){
-            _newLeaf& other_value = std::get<_newLeaf>(other.value_);
-            value_ = std::move(other_value);
+        if(this != &other){
+            if(std::holds_alternative<_newLeaf>(other)){
+                _newLeaf& other_value = std::get<_newLeaf>(other.value_);
+                value_ = std::move(other_value);
+            }
+            if(std::holds_alternative<_newNode>(other)){
+                _newNode& other_value = std::get<_newNode>(other.value_);
+                value_ = std::move(other_value);
+            }
         }
-        if(std::holds_alternative<_newNode>(other)){
-            _newNode& other_value = std::get<_newNode>(other.value_);
-            value_ = std::move(other_value);
-        }
+        return *this;
     }
 
 };
