@@ -60,6 +60,7 @@ TestMove::test_copy(){
     newTree<int> etree = newTree<int>::new_newNode(e_leaf, e_list, dtree);
 
     cout<<"d_address: "<<&etree.value_<<endl;
+    cout<<"origin dtree address: "<<etree.as_newNode().p3_<<endl<<endl;
     // cout<<"next address: ";
 
     auto start_copy = std::chrono::high_resolution_clock::now();
@@ -69,6 +70,7 @@ TestMove::test_copy(){
     cout<<"### Copy time: "<<elapsed_copy.count()<<"s\n";
 
     cout<<"copy_address: "<<&copy_tree.value_<<endl;
+    cout<<"copy dtree address: "<<copy_tree.as_newNode().p3_<<endl<<endl;
 
     auto start_move = std::chrono::high_resolution_clock::now();
     newTree<int> move_tree = std::move(etree);
@@ -77,6 +79,8 @@ TestMove::test_copy(){
     cout<<"### Move time: "<<elapsed_move.count()<<"s\n";
 
     cout<<"move_address: "<<&move_tree.value_<<endl;
+    cout<<"move dtree address: "<<move_tree.as_newNode().p3_<<endl;
+    cout<<"origin dtree address: "<<etree.as_newNode().p3_<<endl;
 }
 
 

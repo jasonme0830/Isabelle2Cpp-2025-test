@@ -86,7 +86,6 @@ class newTree {
 
     //for static method to new object
     newTree(const std::variant<_newLeaf, _newNode> &value) : value_(value) {}
-
     //深拷贝构造
     newTree(const newTree<T1>& other) {
         if(std::holds_alternative<_newLeaf>(other.value_)){ 
@@ -100,7 +99,6 @@ class newTree {
             value_ = other_node;
         } 
     }
-
     //移动构造函数
     newTree(newTree<T1>&& other){
         if(std::holds_alternative<_newLeaf>(other.value_)){ 
