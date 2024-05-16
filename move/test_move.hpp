@@ -6,6 +6,8 @@
 
 #include "copy/copy.hpp"
 #include "linklist/linklist.hpp"
+#include "array/listsBefore.hpp"
+#include "tree/treeBefore.hpp"
 
 using namespace std;
 
@@ -13,6 +15,11 @@ class TestMove{
 
     bool copy;
     bool linklist;
+
+    template<typename T1>
+    void print_list(const std::deque<T1> &);
+    tree<int> create_tree_one();
+    tree<int> create_tree_raw();
 
 public:
     TestMove(){
@@ -23,8 +30,17 @@ public:
     void test_copy();
     void test_linklist();
 
-
+    void test_array();
+    void test_tree();
 };
+
+template<typename T1>
+void TestMove::print_list(const std::deque<T1> &argu){
+    for(int i=0;i<argu.size();i++){
+        cout<<argu[i]<<" ";
+    }
+    cout<<endl;
+}
 
 void
 TestMove::test_copy(){
@@ -83,7 +99,6 @@ TestMove::test_copy(){
     cout<<"origin dtree address: "<<etree.as_newNode().p3_<<endl;
 }
 
-
 template<typename T>
 void getListIntByIndex(DoublyLinkedList<T> list_three, int TEST_INDEX){
 
@@ -123,3 +138,95 @@ TestMove::test_linklist(){
     std::cout << "*** Use move time: " << move_elapsed.count() << "s  Size: "<<list_two.getSize()<<endl;
     cout<<"test move data right: "<<list_two.getByIndex(666)->data<<endl;
 }
+
+void
+TestMove::test_array(){
+    std::deque<int> one_deque = {2,9,11,23,44};
+    std::deque<int> two_deque = {99,89,72,77,81};
+
+    one_deque = AddListHead(3, one_deque);
+    print_list(one_deque);
+    one_deque = AddListTail(7, one_deque);
+    print_list(one_deque);
+    one_deque = AddListI(2, 1, one_deque);
+    print_list(one_deque);
+    one_deque = DelListHead(one_deque);
+    print_list(one_deque);
+    one_deque = DelListTail(one_deque);
+    print_list(one_deque);
+    one_deque = DelListI(3, one_deque);
+    print_list(one_deque);
+
+    cout<<SearchList(45, one_deque)<<endl;
+    one_deque = Modify1(11, 12, one_deque);
+    print_list(one_deque);
+    one_deque = Modify2(3, 50, one_deque);
+    print_list(one_deque);
+    one_deque = Reverse2(one_deque);
+    print_list(one_deque);
+    one_deque = Reverse(one_deque);
+    print_list(one_deque);
+    std::deque<int> temp_deque = app(one_deque, two_deque);
+    print_list(temp_deque);
+
+    temp_deque = MergeSort(temp_deque);
+    print_list(temp_deque);
+    temp_deque = Insert(56, temp_deque);
+    print_list(temp_deque);
+    one_deque = MergeSort(one_deque);
+    two_deque = MergeSort(two_deque);
+    temp_deque = InsertSortPart(two_deque, one_deque);
+    print_list(temp_deque);
+}
+
+tree<int>
+TestMove::create_tree_one(){
+/*
+Node    (Node 
+            (Node Tip 5 Tip) 
+            3 
+            (Node Tip 8 Tip) ) 
+        1 
+        (Node 
+            (Node Tip 6 Tip) 
+            2 
+            (Node Tip 7 Tip) )" 
+
+*/
+    return tree<int>::new_Node(
+        tree<int>::new_Node(
+            tree<int>::new_Node(tree<int>::new_Tip(), 5, tree<int>::new_Tip()),
+            3,
+            tree<int>::new_Node(tree<int>::new_Tip(), 8, tree<int>::new_Tip())
+        ),
+        1,
+        tree<int>::new_Node(
+            tree<int>::new_Node(tree<int>::new_Tip(), 6, tree<int>::new_Tip()),
+            2,
+            tree<int>::new_Node(tree<int>::new_Tip(), 7, tree<int>::new_Tip())            
+        )
+    );
+}
+tree<int>
+TestMove::create_tree_raw(){
+/*
+ Node Tip 5 Tip
+*/
+    return tree<int>::new_Node(tree<int>::new_Tip(), 5, tree<int>::new_Tip());
+}
+
+void
+TestMove::test_tree(){
+
+    tree<int> one_tree = create_tree_one();
+    cout<<searchtree1(1, one_tree)<<endl;
+}
+
+
+
+
+
+
+
+
+
