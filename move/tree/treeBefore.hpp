@@ -63,9 +63,12 @@ class tree {
         }
     };
 
+public:
     std::variant<_Tip, _Node> value_;
 
-  public:
+    tree(){
+        value_ = _Tip();
+    }
 
     tree(const std::variant<_Tip, _Node> &value) : value_(value) {}
     //深拷贝构造函数
@@ -91,10 +94,10 @@ class tree {
         } 
     }
 
-    static tree<T1> new_Tip() {
+    static tree<T1> Tip() {
         return tree<T1> ( _Tip (  ) );
     }
-    static tree<T1> new_Node(const tree<T1> &p1, const T1 &p2, const tree<T1> &p3) {
+    static tree<T1> Node(const tree<T1> &p1, const T1 &p2, const tree<T1> &p3) {
         return tree<T1> ( _Node ( p1, p2, p3 ) );
     }
 
@@ -231,7 +234,7 @@ T1 rightest(const tree<T1> &arg1) {
     auto x = arg1.as_Node().p2();
     auto right = arg1.as_Node().p3();
     T1 temp0;
-    if (right == tree<T1>::Tip()) {
+    if (right.is_Tip()) {
         temp0 = x;
     } else {
         temp0 = rightest(right);
@@ -250,7 +253,7 @@ tree<T1> rightestleft(const tree<T1> &arg1) {
     auto left = arg1.as_Node().p1();
     auto right = arg1.as_Node().p3();
     tree<T1> temp0;
-    if (right == tree<T1>::Tip()) {
+    if (right.is_Tip()) {
         temp0 = left;
     } else {
         temp0 = rightestleft(right);
@@ -269,11 +272,11 @@ tree<T1> deltreeroot(const tree<T1> &arg1) {
     auto left = arg1.as_Node().p1();
     auto right = arg1.as_Node().p3();
     tree<T1> temp0;
-    if (right == tree<T1>::Tip()) {
+    if (right.is_Tip()) {
         temp0 = left;
     } else {
         tree<T1> temp1;
-        if (left == tree<T1>::Tip()) {
+        if (left.is_Tip()) {
             temp1 = right;
         } else {
             auto temp2 = tree<T1>::Node(

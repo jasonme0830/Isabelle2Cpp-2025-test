@@ -3,6 +3,7 @@
 #include <chrono> //用于获取程序段运行的时间
 #include <iomanip> // 用于 setprecision 和 fixed，获取精确的时间而不是科学计数法
 #include <iostream>
+#include <string>
 
 #include "copy/copy.hpp"
 #include "linklist/linklist.hpp"
@@ -20,6 +21,9 @@ class TestMove{
     void print_list(const std::deque<T1> &);
     tree<int> create_tree_one();
     tree<int> create_tree_raw();
+
+    string depth_recu_tree(const tree<int> &);
+    void print_tree(const tree<int> &);
 
 public:
     TestMove(){
@@ -193,17 +197,17 @@ Node    (Node
             (Node Tip 7 Tip) )" 
 
 */
-    return tree<int>::new_Node(
-        tree<int>::new_Node(
-            tree<int>::new_Node(tree<int>::new_Tip(), 5, tree<int>::new_Tip()),
+    return tree<int>::Node(
+        tree<int>::Node(
+            tree<int>::Node(tree<int>::Tip(), 5, tree<int>::Tip()),
             3,
-            tree<int>::new_Node(tree<int>::new_Tip(), 8, tree<int>::new_Tip())
+            tree<int>::Node(tree<int>::Tip(), 8, tree<int>::Tip())
         ),
         1,
-        tree<int>::new_Node(
-            tree<int>::new_Node(tree<int>::new_Tip(), 6, tree<int>::new_Tip()),
+        tree<int>::Node(
+            tree<int>::Node(tree<int>::Tip(), 6, tree<int>::Tip()),
             2,
-            tree<int>::new_Node(tree<int>::new_Tip(), 7, tree<int>::new_Tip())            
+            tree<int>::Node(tree<int>::Tip(), 7, tree<int>::Tip())            
         )
     );
 }
@@ -212,14 +216,45 @@ TestMove::create_tree_raw(){
 /*
  Node Tip 5 Tip
 */
-    return tree<int>::new_Node(tree<int>::new_Tip(), 5, tree<int>::new_Tip());
+    return tree<int>::Node(tree<int>::Tip(), 5, tree<int>::Tip());
 }
-
+string
+TestMove::depth_recu_tree(const tree<int> &binary_tree){
+    string line = "";
+    if(binary_tree.is_Tip()){
+        line = "Tip";
+    }
+    if(binary_tree.is_Node()){
+        line += "(";
+        line += depth_recu_tree(binary_tree.as_Node().p1());
+        line += " "+std::to_string(binary_tree.as_Node().p2())+" ";
+        line += depth_recu_tree(binary_tree.as_Node().p3());
+        line += ")";
+    }
+    return line;
+}
+void
+TestMove::print_tree(const tree<int> &binary_tree){
+    string tree_str = depth_recu_tree(binary_tree);
+    cout << tree_str << endl;
+}
 void
 TestMove::test_tree(){
 
     tree<int> one_tree = create_tree_one();
+
     cout<<searchtree1(1, one_tree)<<endl;
+    print_tree(one_tree);
+
+    print_tree(inserttree(5, one_tree)); //更改了new_Node静态函数出现错误，还需要添加class的默认构造函数
+    print_list(transtolist(one_tree));
+    cout<<rightest(one_tree)<<endl;   //if表达式中条件判断出现失误
+    // print_tree(deltreeroot(one_tree));  //估计是移动赋值运算符优点问题
+    print_list(sorttree(one_tree));
+
+    tree<int> ord_tree = inserttree(5,inserttree(9,inserttree(2,inserttree(3,inserttree(6,create_tree_raw())))));
+    print_tree(inserttree(7,ord_tree));   
+
 }
 
 
