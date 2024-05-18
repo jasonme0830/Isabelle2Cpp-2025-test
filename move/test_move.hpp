@@ -242,18 +242,20 @@ void
 TestMove::test_tree(){
 
     tree<int> one_tree = create_tree_one();
-
-    cout<<searchtree1(1, one_tree)<<endl;
     print_tree(one_tree);
 
+    cout<<searchtree1(1, one_tree)<<endl;
     print_tree(inserttree(5, one_tree)); //更改了new_Node静态函数出现错误，还需要添加class的默认构造函数
     print_list(transtolist(one_tree));
     cout<<rightest(one_tree)<<endl;   //if表达式中条件判断出现失误
-    // print_tree(deltreeroot(one_tree));  //估计是移动赋值运算符优点问题
+    print_tree(deltreeroot(one_tree));  //移动赋值运算符if语句改成std::holds_alternative<_Node>(other.value_)
     print_list(sorttree(one_tree));
 
     tree<int> ord_tree = inserttree(5,inserttree(9,inserttree(2,inserttree(3,inserttree(6,create_tree_raw())))));
     print_tree(inserttree(7,ord_tree));   
+    print_tree(changetree(6, 7, ord_tree));
+    print_tree(deltree(5, ord_tree));  //和deltreeroot问题一样
+    print_tree(rightestleft(inserttree(8, ord_tree)));
 
 }
 

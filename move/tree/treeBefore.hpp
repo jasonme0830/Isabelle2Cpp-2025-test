@@ -108,11 +108,11 @@ public:
     bool operator<(const tree<T1> &rhs) const { return value_ < rhs.value_; }
     tree<T1>& operator=(tree<T1>&& other) noexcept {
         if(this != &other){
-            if(std::holds_alternative<_Tip>(other)){
+            if(std::holds_alternative<_Tip>(other.value_)){
                 _Tip& other_value = std::get<_Tip>(other.value_);
                 value_ = std::move(other_value);
             }
-            if(std::holds_alternative<_Node>(other)){
+            if(std::holds_alternative<_Node>(other.value_)){
                 _Node& other_value = std::get<_Node>(other.value_);
                 value_ = std::move(other_value);
             }
