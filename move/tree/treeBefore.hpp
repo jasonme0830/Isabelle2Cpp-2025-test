@@ -66,10 +66,11 @@ class tree {
 public:
     std::variant<_Tip, _Node> value_;
 
+    //默认构造函数
     tree(){
         value_ = _Tip();
     }
-
+    //value构造函数
     tree(const std::variant<_Tip, _Node> &value) : value_(value) {}
     //深拷贝构造函数
     tree(const tree<T1>& other) { 
