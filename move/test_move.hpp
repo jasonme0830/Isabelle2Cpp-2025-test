@@ -250,6 +250,7 @@ TestMove::test_tree(){
     cout<<rightest(one_tree)<<endl;   //if表达式中条件判断出现失误
     print_tree(deltreeroot(one_tree));  //移动赋值运算符if语句改成std::holds_alternative<_Node>(other.value_)
     print_list(sorttree(one_tree));
+    cout<<endl;
 
     tree<int> ord_tree = inserttree(5,inserttree(9,inserttree(2,inserttree(3,inserttree(6,create_tree_raw())))));
     print_tree(inserttree(7,ord_tree));   
