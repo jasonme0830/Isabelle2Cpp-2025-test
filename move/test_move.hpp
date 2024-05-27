@@ -312,6 +312,17 @@ TestMove::test_tree(){
     inserttree(dlist,inserttree(clist,
     inserttree(blist, inserttree(alist, init_tree))))));
 
+    auto move_end = std::chrono::high_resolution_clock::now();  
+    std::chrono::duration<double> move_elapsed = move_end - move_start;  
+    // 将 duration 转换为秒  
+    double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(20); // 例如，设置为n位小数 
+    std::cout << "*** Use move time: " << move_seconds << " s "<<endl;
+
+    print_listtree(two_tree);
+
+
     // cout<<searchtree1(1, one_tree)<<endl;
     // print_tree(inserttree(5, one_tree)); //更改了new_Node静态函数出现错误，还需要添加class的默认构造函数
     // print_list(transtolist(one_tree));
@@ -325,16 +336,6 @@ TestMove::test_tree(){
     // print_tree(changetree(6, 7, ord_tree));
     // print_tree(deltree(5, ord_tree));  //和deltreeroot问题一样
     // print_tree(rightestleft(inserttree(8, ord_tree)));
-
-    auto move_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> move_elapsed = move_end - move_start;  
-    // 将 duration 转换为秒  
-    double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
-    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-    std::cout << std::fixed << std::setprecision(20); // 例如，设置为n位小数 
-    std::cout << "*** Use move time: " << move_seconds << " s "<<endl;
-
-    print_listtree(two_tree);
 }
 
 
