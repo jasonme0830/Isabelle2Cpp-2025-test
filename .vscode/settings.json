@@ -52,6 +52,7 @@
         "typeinfo": "cpp",
         "variant": "cpp",
         "optional": "cpp",
-        "map": "cpp"
+        "map": "cpp",
+        "fstream": "cpp"
     }
 }

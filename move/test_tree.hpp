@@ -42,15 +42,15 @@ public:
     void test_copy();
 
     void test_tree_copy();
-    void test_tree_move();
+    void test_tree_move(int);
     void test_tree_func();
-    void test_tree_insert();
-    void test_tree_delete();
-    void test_tree_change();
-    void test_tree_search();
-    void test_tree_delroot();
-    void test_tree_tolist();
-    void test_tree_sort();
+    void test_tree_insert(int);
+    void test_tree_delete(int);
+    void test_tree_change(int);
+    void test_tree_search(int);
+    void test_tree_delroot(int);
+    void test_tree_tolist(int);
+    void test_tree_sort(int);
 };
 
 template<typename T1>
@@ -214,10 +214,10 @@ TestTree::test_tree_copy(){
     print_tree(move_tree);
 }
 void
-TestTree::test_tree_move()
+TestTree::test_tree_move(int deque_size)
 {
     //测试move功能没有问题
-    std::deque<int> num_deque = generateRandomNumbers(1250);
+    std::deque<int> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
 
     tree<int> copy_tree = tree<int>::Tip();
@@ -230,8 +230,8 @@ TestTree::test_tree_move()
     // print_tree(move_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-    // tree<int> copy_tree_two = copy_tree;
-    tree<int> copy_tree_two = receive_tree(copy_tree);
+    tree<int> copy_tree_two = copy_tree;
+    // tree<int> copy_tree_two = receive_tree(copy_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
     // 将 duration 转换为秒  
@@ -242,8 +242,8 @@ TestTree::test_tree_move()
 
 
     auto move_start = std::chrono::high_resolution_clock::now();
-    // tree<int> move_tree_two = std::move(move_tree);
-    tree<int> move_tree_two = receive_tree(std::move(move_tree));
+    tree<int> move_tree_two = std::move(move_tree);
+    // tree<int> move_tree_two = receive_tree(std::move(move_tree));
     auto move_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> move_elapsed = move_end - move_start;  
     // 将 duration 转换为秒  
@@ -307,9 +307,9 @@ TestTree::test_tree_func()
     print_tree(tree_recu::rightestleft(tree_recu::inserttree(8, ord_tree)));
 }
 void
-TestTree::test_tree_insert()
+TestTree::test_tree_insert(int deque_size)
 {
-    std::deque<int> num_deque = generateRandomNumbers(1250);
+    std::deque<int> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
 
     tree<int> copy_tree = tree<int>::Tip();
@@ -375,9 +375,8 @@ TestTree::test_tree_insert()
 
 }
 void
-TestTree::test_tree_delete()
+TestTree::test_tree_delete(int deque_size)
 {
-    int deque_size = 5;
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
@@ -439,9 +438,8 @@ TestTree::test_tree_delete()
 
 }
 void
-TestTree::test_tree_change()
+TestTree::test_tree_change(int deque_size)
 {
-    int deque_size = 1250;
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
@@ -504,9 +502,8 @@ TestTree::test_tree_change()
 
 }
 void
-TestTree::test_tree_search()
+TestTree::test_tree_search(int deque_size)
 {
-    int deque_size = 250;
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
@@ -553,9 +550,8 @@ TestTree::test_tree_search()
     // print_tree(all_tree);
 }
 void
-TestTree::test_tree_delroot()
+TestTree::test_tree_delroot(int deque_size)
 {
-    int deque_size = 120;
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
@@ -603,9 +599,8 @@ TestTree::test_tree_delroot()
 
 }
 void
-TestTree::test_tree_tolist()
+TestTree::test_tree_tolist(int deque_size)
 {
-    int deque_size = 1250;
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
@@ -650,9 +645,8 @@ TestTree::test_tree_tolist()
     // print_list(all_list);
 }
 void
-TestTree::test_tree_sort()
+TestTree::test_tree_sort(int deque_size)
 {
-    int deque_size = 10;
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
