@@ -11,12 +11,6 @@ int main(){
 
     TestTree test_tree;
 
-    // test_tree.test_copy();
-    // test_tree.test_linklist();
-
-    // test_tree.test_array();
-
-
     // test_tree.test_tree_move();
     // test_tree.test_tree_func();
     
@@ -41,9 +35,10 @@ int main(){
     // test_list.test_DelListTail();  //1次递归，移动
     // test_list.test_DelListI();     //1次递归，移动
     // test_list.test_change();       //1次递归，移动
-    // test_list.test_search();       //1次递归，移动
+    // test_list.test_search();       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
+
     // test_list.test_reverse();      //1次递归，移动
-    test_list.test_mergeSort();    //2次递归，记忆
+    // test_list.test_mergeSort();    //2次递归，记忆:数据量过大报错
 
     return 0;
 }
