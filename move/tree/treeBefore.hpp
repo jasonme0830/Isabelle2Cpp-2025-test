@@ -468,6 +468,7 @@ std::deque<T1> sorttree(tree<T1> arg1) {
 
 
 namespace tree_addr{
+
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
     // searchtree1 a Tip=False
@@ -803,12 +804,11 @@ std::deque<T1> sorttree(const tree<T1> &arg1) {
     return MergeSort(std::move(temp0));
 }
 
-
 }
 
 
-
 namespace tree_recu{
+
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
     auto impl = [&]() -> bool {
@@ -1180,7 +1180,6 @@ std::deque<T1> sorttree(const tree<T1> &arg1) {
     auto temp0 = transtolist(std::move(temp1));
     return MergeSort(std::move(temp0));
 }
-
 
 }
 
