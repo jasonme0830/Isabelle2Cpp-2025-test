@@ -7,7 +7,7 @@
 #include <random>
 #include <type_traits> //获取引用指向的地址
 
-#include "array/listsBefore.hpp"
+#include "other/other.hpp"
 
 class TestOther{
   bool state;

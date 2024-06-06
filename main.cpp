@@ -20,7 +20,7 @@ int main(){
     // cout << tree_size << endl;
 
     // test_tree.test_tree_move(tree_size);
-    // test_tree.test_tree_func();
+    test_tree.test_tree_func();
 
     // test_tree.test_tree_insert(tree_size);  //一次递归，移动
     // test_tree.test_tree_delete(tree_size);  //一次递归，移动
@@ -37,9 +37,9 @@ int main(){
     // int list_size =   32;
     // int list_size =  128;
     // int list_size =  512;
-    int list_size = 2048;
+    // int list_size = 2048;
     // int list_size = 8192;
-    cout << list_size << endl;
+    // cout << list_size << endl;
 
     // test_list.test_array();
     // test_list.test_deque_move();  //参数中使用std::move有效
