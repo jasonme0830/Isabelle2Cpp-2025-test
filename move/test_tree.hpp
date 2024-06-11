@@ -340,7 +340,7 @@ TestTree::test_tree_insert(int deque_size)
     double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use & time: " << addr_seconds << " s "<<endl;
+    std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
     // print_tree(addr_tree);
 
 
@@ -352,7 +352,7 @@ TestTree::test_tree_insert(int deque_size)
     double all_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(all_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Add recu time: " << all_seconds << " s "<<endl;
+    std::cout << "*** recu time: " << all_seconds << " s "<<endl;
     // print_tree(move_tree);
 
 
@@ -364,7 +364,7 @@ TestTree::test_tree_insert(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use move time: " << move_seconds << " s "<<endl;
+    std::cout << "*** move time: " << move_seconds << " s "<<endl;
     // print_tree(move_tree);
 
 }
@@ -403,7 +403,7 @@ TestTree::test_tree_delete(int deque_size)
     double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use & time: " << addr_seconds << " s "<<endl;    
+    std::cout << "*** addr time: " << addr_seconds << " s "<<endl;    
     // print_tree(addr_tree);
 
     
@@ -415,7 +415,7 @@ TestTree::test_tree_delete(int deque_size)
     double all_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(all_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** all move time: " << all_seconds << " s "<<endl;
+    std::cout << "*** recu time: " << all_seconds << " s "<<endl;
     // print_tree(all_tree);
 
 
@@ -427,7 +427,7 @@ TestTree::test_tree_delete(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** move move time: " << move_seconds << " s "<<endl;
+    std::cout << "*** move time: " << move_seconds << " s "<<endl;
     // print_tree(move_tree);
 
 }
@@ -466,7 +466,7 @@ TestTree::test_tree_change(int deque_size)
     double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use & time: " << addr_seconds << " s "<<endl;
+    std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
 
     auto all_start = std::chrono::high_resolution_clock::now();
@@ -477,7 +477,7 @@ TestTree::test_tree_change(int deque_size)
     double all_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(all_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Add recu time: " << all_seconds << " s "<<endl;
+    std::cout << "*** recu time: " << all_seconds << " s "<<endl;
 
 
     auto move_start = std::chrono::high_resolution_clock::now();
@@ -488,7 +488,7 @@ TestTree::test_tree_change(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use move time: " << move_seconds << " s "<<endl;
+    std::cout << "*** move time: " << move_seconds << " s "<<endl;
 
     // print_tree(copy_tree);
     // print_tree(addr_tree);
@@ -530,7 +530,7 @@ TestTree::test_tree_search(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use & time: " << move_seconds << " s "<<endl;
+    std::cout << "*** addr time: " << move_seconds << " s "<<endl;
 
 
     auto all_start = std::chrono::high_resolution_clock::now();
@@ -541,7 +541,7 @@ TestTree::test_tree_search(int deque_size)
     double all_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(all_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Add recu time: " << all_seconds << " s "<<endl;
+    std::cout << "*** recu time: " << all_seconds << " s "<<endl;
 
     // print_tree(copy_tree);
     // print_tree(move_tree);
@@ -581,7 +581,7 @@ TestTree::test_tree_delroot(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use & time: " << move_seconds << " s "<<endl;
+    std::cout << "*** addr time: " << move_seconds << " s "<<endl;
 
 
     auto all_start = std::chrono::high_resolution_clock::now();
@@ -592,7 +592,7 @@ TestTree::test_tree_delroot(int deque_size)
     double all_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(all_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Add recu time: " << all_seconds << " s "<<endl;
+    std::cout << "*** recu time: " << all_seconds << " s "<<endl;
 
     // print_tree(copy_tree);
     // print_tree(copy_tree);
@@ -632,7 +632,7 @@ TestTree::test_tree_tolist(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use & time: " << move_seconds << " s "<<endl;
+    std::cout << "*** addr time: " << move_seconds << " s "<<endl;
 
 
     auto all_start = std::chrono::high_resolution_clock::now();
@@ -643,7 +643,7 @@ TestTree::test_tree_tolist(int deque_size)
     double all_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(all_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Add recu time: " << all_seconds << " s "<<endl;
+    std::cout << "*** recu time: " << all_seconds << " s "<<endl;
 
     // print_list(copy_list);
     // print_list(move_list);
@@ -681,7 +681,7 @@ TestTree::test_tree_sort(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use & time: " << move_seconds << " s "<<endl;
+    std::cout << "*** addr time: " << move_seconds << " s "<<endl;
 
 
     auto all_start = std::chrono::high_resolution_clock::now();
@@ -692,7 +692,7 @@ TestTree::test_tree_sort(int deque_size)
     double all_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(all_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Add recu time: " << all_seconds << " s "<<endl;
+    std::cout << "*** recu time: " << all_seconds << " s "<<endl;
 
     // print_list(copy_list);
     // print_list(move_list);
