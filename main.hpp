@@ -1,6 +1,11 @@
 
 #include <iostream>
 
-#include"./move/test_tree.hpp"
-#include"./move/test_list.hpp"
+#include"./move/defi_list.hpp"
+#include"./move/defi_tree.hpp"
+
+#include"./move/rule_list.hpp"
+#include"./move/rule_tree.hpp"
+
+
 #include"./move/test_other.hpp"

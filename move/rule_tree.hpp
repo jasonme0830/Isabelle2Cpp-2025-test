@@ -8,11 +8,9 @@
 #include <type_traits> //获取引用指向的地址
 #include <list>
 
-#include "tree/treeBefore.hpp"
+#include "rule/tree.hpp"
 
-using namespace std;
-
-class TestTree{
+class RuleTree{
 
     bool copy;
     bool linklist;
@@ -34,7 +32,7 @@ class TestTree{
     void checkRandomDeque(const deque<int>&);
 
 public:
-    TestTree(){
+    RuleTree(){
         copy = false;
         linklist = false;
     }
@@ -54,7 +52,7 @@ public:
 };
 
 template<typename T1>
-void TestTree::print_list(const std::deque<T1> &argu){
+void RuleTree::print_list(const std::deque<T1> &argu){
     for(int i=0;i<argu.size();i++){
         cout<<argu[i]<<" ";
     }
@@ -62,7 +60,7 @@ void TestTree::print_list(const std::deque<T1> &argu){
 }
 
 void
-TestTree::test_copy(){
+RuleTree::test_copy(){
 
     std::list<int> alist;
     for(int i=0;i<1000000;++i){
@@ -110,7 +108,7 @@ TestTree::test_copy(){
 
 
 tree<int>
-TestTree::create_tree_one(){
+RuleTree::create_tree_one(){
 /*
 Node    (Node 
             (Node Tip 5 Tip) 
@@ -138,14 +136,14 @@ Node    (Node
     );
 }
 tree<int>
-TestTree::create_tree_raw(){
+RuleTree::create_tree_raw(){
 /*
  Node Tip 5 Tip
 */
     return tree<int>::Node(tree<int>::Tip(), 5, tree<int>::Tip());
 }
 string
-TestTree::depth_recu_tree(const tree<int> &binary_tree){
+RuleTree::depth_recu_tree(const tree<int> &binary_tree){
     string line = "";
     if(binary_tree.is_Tip()){
         line = "Tip";
@@ -160,19 +158,19 @@ TestTree::depth_recu_tree(const tree<int> &binary_tree){
     return line;
 }
 void
-TestTree::print_tree(const tree<int> &binary_tree){
+RuleTree::print_tree(const tree<int> &binary_tree){
     string tree_str = depth_recu_tree(binary_tree);
     cout << tree_str << endl;
 }
 
 tree<int>
-TestTree::receive_tree(tree<int> tree)
+RuleTree::receive_tree(tree<int> tree)
 {
     return tree;
 }
 
 string 
-TestTree::depth_recu_listtree(const tree<deque<int>> &init_tree)
+RuleTree::depth_recu_listtree(const tree<deque<int>> &init_tree)
 {
     string line = "";
     if(init_tree.is_Tip()){
@@ -188,33 +186,46 @@ TestTree::depth_recu_listtree(const tree<deque<int>> &init_tree)
     return line;    
 }
 void 
-TestTree::print_listtree(const tree<deque<int>>& init_tree)
+RuleTree::print_listtree(const tree<deque<int>>& init_tree)
 {
     cout << depth_recu_listtree(init_tree) << endl;
 }
 void
-TestTree::test_tree_copy(){
+RuleTree::test_tree_copy(){
     //证明copy功能没有问题
     tree<int> init_tree = create_tree_raw();
 
     init_tree = tree_recu::inserttree(6, init_tree);
     init_tree = tree_recu::inserttree(2, init_tree);
+    init_tree = tree_recu::inserttree(20, init_tree);
+    init_tree = tree_recu::inserttree(40, init_tree);
+    init_tree = tree_recu::inserttree(29, init_tree);
     tree<int> copy_tree = init_tree;
-    print_tree(init_tree);
-    print_tree(copy_tree);
+    // print_tree(init_tree);
+    // print_tree(copy_tree);
 
     copy_tree = tree_recu::inserttree(8, copy_tree);
     copy_tree = tree_recu::inserttree(1, copy_tree);
 
-    tree<int> move_tree = std::move(init_tree);
+    tree<int> move_tree = copy_tree;
     copy_tree = tree_recu::changetree(6,7,copy_tree);
     move_tree = tree_recu::changetree(2,3,move_tree);
     // print_tree(init_tree);
     print_tree(copy_tree);
     print_tree(move_tree);
+    cout<<endl;
+
+    tree<int> left_copy_tree = copy_tree.as_Node().p3();
+    tree<int> left_move_tree = std::move(*move_tree.as_Node().p3_);
+    // tree<int> left_func_tree = std::move(copy_tree.as_Node().p1());
+    print_tree(left_copy_tree);
+    print_tree(left_move_tree);
+    // print_tree(left_func_tree);
+    // print_tree(copy_tree);
+
 }
 void
-TestTree::test_tree_move(int deque_size)
+RuleTree::test_tree_move(int deque_size)
 {
     //测试move功能没有问题
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
@@ -230,7 +241,7 @@ TestTree::test_tree_move(int deque_size)
     // print_tree(move_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-    tree<int> copy_tree_two = copy_tree;
+    tree<int> copy_tree_left = copy_tree.as_Node().p1();
     // tree<int> copy_tree_two = receive_tree(copy_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
@@ -242,7 +253,7 @@ TestTree::test_tree_move(int deque_size)
 
 
     auto move_start = std::chrono::high_resolution_clock::now();
-    tree<int> move_tree_two = std::move(move_tree);
+    tree<int> move_tree_left = std::move(*move_tree.as_Node().p1_);
     // tree<int> move_tree_two = receive_tree(std::move(move_tree));
     auto move_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> move_elapsed = move_end - move_start;  
@@ -250,14 +261,14 @@ TestTree::test_tree_move(int deque_size)
     double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Use move time: " << move_seconds << " s "<<endl;
+    std::cout << "*** move time: " << move_seconds << " s "<<endl;
 
     // print_tree(copy_tree_two);
     // print_tree(move_tree_two);
 }
 
 std::deque<int> 
-TestTree::generateRandomNumbers(int count) {
+RuleTree::generateRandomNumbers(int count) {
     std::deque<int> randomNumbers;
     // randomNumbers.reserve(count); // 预分配空间以避免多次分配和重新分配
 
@@ -276,7 +287,7 @@ TestTree::generateRandomNumbers(int count) {
     return randomNumbers;
 }
 void
-TestTree::checkRandomDeque(const std::deque<int> &num_deque)
+RuleTree::checkRandomDeque(const std::deque<int> &num_deque)
 {
     cout<<"Size: "<<num_deque.size()<<endl;
     for(int i=0; i<num_deque.size();++i){
@@ -287,7 +298,7 @@ TestTree::checkRandomDeque(const std::deque<int> &num_deque)
 }
 
 void
-TestTree::test_tree_func()
+RuleTree::test_tree_func()
 {
     tree<int> one_tree = create_tree_one();
     cout<<tree_recu::searchtree1(1, one_tree)<<endl;
@@ -307,7 +318,7 @@ TestTree::test_tree_func()
     print_tree(tree_recu::rightestleft(tree_recu::inserttree(8, ord_tree)));
 }
 void
-TestTree::test_tree_insert(int deque_size)
+RuleTree::test_tree_insert(int deque_size)
 {
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
@@ -356,20 +367,20 @@ TestTree::test_tree_insert(int deque_size)
     // print_tree(move_tree);
 
 
-    auto move_start = std::chrono::high_resolution_clock::now();
-        move_tree =  tree_recu::inserttree(num_deque[deque_size-1], std::move(move_tree)) ;
-    auto move_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> move_elapsed = move_end - move_start;  
-    // 将 duration 转换为秒  
-    double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
-    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** move time: " << move_seconds << " s "<<endl;
+    // auto move_start = std::chrono::high_resolution_clock::now();
+    //     move_tree =  tree_recu::inserttree(num_deque[deque_size-1], std::move(move_tree)) ;
+    // auto move_end = std::chrono::high_resolution_clock::now();  
+    // std::chrono::duration<double> move_elapsed = move_end - move_start;  
+    // // 将 duration 转换为秒  
+    // double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
+    // // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    // std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+    // std::cout << "*** move time: " << move_seconds << " s "<<endl;
     // print_tree(move_tree);
 
 }
 void
-TestTree::test_tree_delete(int deque_size)
+RuleTree::test_tree_delete(int deque_size)
 {
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
@@ -432,7 +443,7 @@ TestTree::test_tree_delete(int deque_size)
 
 }
 void
-TestTree::test_tree_change(int deque_size)
+RuleTree::test_tree_change(int deque_size)
 {
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
@@ -497,7 +508,7 @@ TestTree::test_tree_change(int deque_size)
 
 }
 void
-TestTree::test_tree_search(int deque_size)
+RuleTree::test_tree_search(int deque_size)
 {
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
@@ -548,7 +559,7 @@ TestTree::test_tree_search(int deque_size)
     // print_tree(all_tree);
 }
 void
-TestTree::test_tree_delroot(int deque_size)
+RuleTree::test_tree_delroot(int deque_size)
 {
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
@@ -601,7 +612,7 @@ TestTree::test_tree_delroot(int deque_size)
 
 }
 void
-TestTree::test_tree_tolist(int deque_size)
+RuleTree::test_tree_tolist(int deque_size)
 {
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
@@ -650,7 +661,7 @@ TestTree::test_tree_tolist(int deque_size)
     // print_list(all_list);
 }
 void
-TestTree::test_tree_sort(int deque_size)
+RuleTree::test_tree_sort(int deque_size)
 {
     std::deque<int> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
@@ -699,5 +710,3 @@ TestTree::test_tree_sort(int deque_size)
     // print_list(all_list);
 
 }
-
-

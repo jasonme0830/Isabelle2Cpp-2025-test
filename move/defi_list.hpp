@@ -7,26 +7,24 @@
 #include <random>
 #include <type_traits> //获取引用指向的地址
 
-#include "linklist/linklist.hpp"
-#include "array/listsBefore.hpp"
+#include "defi/slist.hpp"
 
+class DefiList{
 
-class TestList{
   bool copy;
   bool linklist;
-  int float_size = 18;
+  int float_size = 12;
   
   template<typename T1>
   void print_list(const std::deque<T1> &);
   std::deque<int> receive_deque(std::deque<int>);
 
   std::deque<int> generateRandomNumbers(int);
-  void checkRandomDeque(const deque<int>&);
-
+  void checkRandomDeque(const std::deque<int>&);
 
 
 public:
-  TestList(){
+  DefiList(){
       copy = false;
       linklist = false;
   }
@@ -47,10 +45,8 @@ public:
   void test_app(int);
   void test_reverse(int);
   void test_mergeSort(int);
-  void test_bs(int);
-
-  void test_fib(int);
 };
+
 
 template<typename T>
 void getListIntByIndex(DoublyLinkedList<T> list_three, int TEST_INDEX){
@@ -59,20 +55,20 @@ void getListIntByIndex(DoublyLinkedList<T> list_three, int TEST_INDEX){
     cout<<"test move data right: "<<list_three.getByIndex(TEST_INDEX)->data<<endl;
 }
 template<typename T1>
-void TestList::print_list(const std::deque<T1> &argu){
+void DefiList::print_list(const std::deque<T1> &argu){
     for(int i=0;i<argu.size();i++){
         cout<<argu[i]<<" ";
     }
     cout<<endl;
 }
 std::deque<int>
-TestList::receive_deque(std::deque<int> exam)
+DefiList::receive_deque(std::deque<int> exam)
 {
   return exam;
 }
 
 std::deque<int> 
-TestList::generateRandomNumbers(int count) {
+DefiList::generateRandomNumbers(int count) {
     std::deque<int> randomNumbers;
     // randomNumbers.reserve(count); // 预分配空间以避免多次分配和重新分配
 
@@ -91,7 +87,7 @@ TestList::generateRandomNumbers(int count) {
     return randomNumbers;
 }
 void
-TestList::checkRandomDeque(const std::deque<int> &num_deque)
+DefiList::checkRandomDeque(const std::deque<int> &num_deque)
 {
     cout<<"Size: "<<num_deque.size()<<endl;
     for(int i=0; i<num_deque.size();++i){
@@ -102,81 +98,48 @@ TestList::checkRandomDeque(const std::deque<int> &num_deque)
 }
 
 void
-TestList::test_linklist(){
-    DoublyLinkedList<int> list_one;
-    int LIST_SIZE = 10000;
-    int TEST_INDEX = 666;
-
-    for(int i=0;i<LIST_SIZE;i++){
-        list_one.add(i);
-    }
-
-    cout<<list_one.getSize()<<endl;
-
-    //not use std::move
-    auto start = std::chrono::high_resolution_clock::now();
-    getListIntByIndex(list_one, TEST_INDEX);
-    auto end = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> elapsed = end - start;
-    cout<<"### Not use move time: "<<elapsed.count()<<"s\n";
-
-
-    //use std::move
-    auto move_start = std::chrono::high_resolution_clock::now(); 
-    DoublyLinkedList<int> list_two;
-    list_two = std::move(list_one); 
-    auto move_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> move_elapsed = move_end - move_start;  
-    // 将 duration 转换为秒  
-    double elapsed_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
-    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-    std::cout << std::fixed << std::setprecision(20); // 例如，设置为6位小数 
-    std::cout << "*** Use move time: " << move_elapsed.count() << "s  Size: "<<list_two.getSize()<<endl;
-    cout<<"test move data right: "<<list_two.getByIndex(666)->data<<endl;
-}
-void
-TestList::test_array(){
+DefiList::test_array(){
     std::deque<int> one_deque = {2,9,11,23,44};
     std::deque<int> two_deque = {99,89,72,77,81};
 
-    one_deque = list_recu::AddListHead(3, one_deque);
+    one_deque = slist_recu::AddListHead(3, one_deque);
     print_list(one_deque);
-    one_deque = list_recu::AddListTail(7, one_deque);
+    one_deque = slist_recu::AddListTail(7, one_deque);
     print_list(one_deque);
-    one_deque = list_recu::AddListI(2, 1, one_deque);
+    one_deque = slist_recu::AddListI(2, 1, one_deque);
     print_list(one_deque);
-    one_deque = list_recu::DelListHead(one_deque);
+    one_deque = slist_recu::DelListHead(one_deque);
     print_list(one_deque);
-    one_deque = list_recu::DelListTail(one_deque);
+    one_deque = slist_recu::DelListTail(one_deque);
     print_list(one_deque);
-    one_deque = list_recu::DelListI(3, one_deque);
+    one_deque = slist_recu::DelListI(3, one_deque);
     print_list(one_deque);
     cout<<endl;
 
-    cout<<list_recu::SearchList(45, one_deque)<<endl;
-    one_deque = list_recu::Modify1(11, 12, one_deque);
+    cout<<slist_recu::SearchList(45, one_deque)<<endl;
+    one_deque = slist_recu::Modify1(11, 12, one_deque);
     print_list(one_deque);
-    one_deque = list_recu::Modify2(3, 50, one_deque);
+    one_deque = slist_recu::Modify2(3, 50, one_deque);
     print_list(one_deque);
-    one_deque = list_recu::Reverse2(one_deque);
+    one_deque = slist_recu::Reverse2(one_deque);
     print_list(one_deque);
-    one_deque = list_recu::Reverse(one_deque);
+    one_deque = slist_recu::Reverse(one_deque);
     print_list(one_deque);
-    std::deque<int> temp_deque = list_recu::app(one_deque, two_deque);
+    std::deque<int> temp_deque = slist_recu::app(one_deque, two_deque);
     print_list(temp_deque);
     cout<<endl;
 
-    temp_deque = list_recu::MergeSort(temp_deque);
+    temp_deque = slist_recu::MergeSort(temp_deque);
     print_list(temp_deque);
-    temp_deque = list_recu::Insert(56, temp_deque);
+    temp_deque = slist_recu::Insert(56, temp_deque);
     print_list(temp_deque);
-    one_deque = list_recu::MergeSort(one_deque);
-    two_deque = list_recu::MergeSort(two_deque);
-    temp_deque = list_recu::InsertSortPart(two_deque, one_deque);
+    one_deque = slist_recu::MergeSort(one_deque);
+    two_deque = slist_recu::MergeSort(two_deque);
+    temp_deque = slist_recu::InsertSortPart(two_deque, one_deque);
     print_list(temp_deque);
 }
 void
-TestList::test_deque_move()
+DefiList::test_deque_move()
 {
    std::deque<int> num_deque = generateRandomNumbers(1000000);
   // checkRandomDeque(num_deque);
@@ -207,7 +170,7 @@ TestList::test_deque_move()
 }
 
 void
-TestList::test_AddListHead(int deque_size)
+DefiList::test_AddListHead(int deque_size)
 {
   std::deque<int> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
@@ -216,7 +179,7 @@ TestList::test_AddListHead(int deque_size)
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::AddListHead(end_num, copy_list);
+    copy_list = slist_raw::AddListHead(end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -229,7 +192,7 @@ TestList::test_AddListHead(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::AddListHead(end_num, move_list);
+    move_list = slist_recu::AddListHead(end_num, move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -240,7 +203,7 @@ TestList::test_AddListHead(int deque_size)
   // print_tree(move_tree);
 }
 void
-TestList::test_AddListTail(int deque_size)
+DefiList::test_AddListTail(int deque_size)
 {
    std::deque<int> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
@@ -249,7 +212,7 @@ TestList::test_AddListTail(int deque_size)
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::AddListTail(end_num, copy_list);
+    copy_list = slist_raw::AddListTail(end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -262,7 +225,7 @@ TestList::test_AddListTail(int deque_size)
 
   std::deque<int> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = list_addr::AddListTail(end_num, addr_list);
+    addr_list = slist_addr::AddListTail(end_num, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -275,7 +238,7 @@ TestList::test_AddListTail(int deque_size)
 
   std::deque<int> all_list = num_deque;
   auto all_start = std::chrono::high_resolution_clock::now();
-    all_list = list_recu::AddListTail(end_num, all_list);
+    all_list = slist_recu::AddListTail(end_num, all_list);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -288,7 +251,7 @@ TestList::test_AddListTail(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::AddListTail(end_num, std::move(move_list));
+    move_list = slist_recu::AddListTail(end_num, std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -300,7 +263,7 @@ TestList::test_AddListTail(int deque_size)
 
 }
 void
-TestList::test_AddListI(int deque_size)
+DefiList::test_AddListI(int deque_size)
 {
   std::deque<int> num_deque = generateRandomNumbers(deque_size);
   int mid_index = deque_size / 2;
@@ -310,7 +273,7 @@ TestList::test_AddListI(int deque_size)
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::AddListI(mid_index, end_num, copy_list);
+    copy_list = slist_raw::AddListI(mid_index, end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -323,7 +286,7 @@ TestList::test_AddListI(int deque_size)
 
   std::deque<int> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = list_addr::AddListI(mid_index, end_num, addr_list);
+    addr_list = slist_addr::AddListI(mid_index, end_num, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -336,7 +299,7 @@ TestList::test_AddListI(int deque_size)
 
   std::deque<int> all_list = num_deque;
   auto all_start = std::chrono::high_resolution_clock::now();
-    all_list = list_recu::AddListI(mid_index, end_num, all_list);
+    all_list = slist_recu::AddListI(mid_index, end_num, all_list);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -349,7 +312,7 @@ TestList::test_AddListI(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::AddListI(mid_index, end_num, std::move(move_list));
+    move_list = slist_recu::AddListI(mid_index, end_num, std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -361,14 +324,14 @@ TestList::test_AddListI(int deque_size)
 
 }
 void
-TestList::test_DelListHead(int deque_size)
+DefiList::test_DelListHead(int deque_size)
 {
   std::deque<int> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::DelListHead(copy_list);
+    copy_list = slist_raw::DelListHead(copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -381,7 +344,7 @@ TestList::test_DelListHead(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::DelListHead(move_list);
+    move_list = slist_recu::DelListHead(move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -393,14 +356,14 @@ TestList::test_DelListHead(int deque_size)
 
 }
 void
-TestList::test_DelListTail(int deque_size)
+DefiList::test_DelListTail(int deque_size)
 {
    std::deque<int> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::DelListTail(copy_list);
+    copy_list = slist_raw::DelListTail(copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -413,7 +376,7 @@ TestList::test_DelListTail(int deque_size)
 
   std::deque<int> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = list_addr::DelListTail(addr_list);
+    addr_list = slist_addr::DelListTail(addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -426,7 +389,7 @@ TestList::test_DelListTail(int deque_size)
 
   std::deque<int> all_list = num_deque;
   auto all_start = std::chrono::high_resolution_clock::now();
-    all_list = list_recu::DelListTail(all_list);
+    all_list = slist_recu::DelListTail(all_list);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -439,7 +402,7 @@ TestList::test_DelListTail(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::DelListTail(std::move(move_list));
+    move_list = slist_recu::DelListTail(std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -451,7 +414,7 @@ TestList::test_DelListTail(int deque_size)
 
 }
 void
-TestList::test_DelListI(int deque_size)
+DefiList::test_DelListI(int deque_size)
 {
   std::deque<int> num_deque = generateRandomNumbers(deque_size);
   int mid_index = deque_size / 2; 
@@ -459,7 +422,7 @@ TestList::test_DelListI(int deque_size)
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::DelListI(mid_index, copy_list);
+    copy_list = slist_raw::DelListI(mid_index, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -471,7 +434,7 @@ TestList::test_DelListI(int deque_size)
 
   std::deque<int> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = list_addr::DelListI(mid_index, addr_list);
+    addr_list = slist_addr::DelListI(mid_index, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -483,7 +446,7 @@ TestList::test_DelListI(int deque_size)
 
   std::deque<int> all_list = num_deque;
   auto all_start = std::chrono::high_resolution_clock::now();
-    all_list = list_recu::DelListI(mid_index, all_list);
+    all_list = slist_recu::DelListI(mid_index, all_list);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -495,7 +458,7 @@ TestList::test_DelListI(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::DelListI(mid_index, std::move(move_list));
+    move_list = slist_recu::DelListI(mid_index, std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -511,7 +474,7 @@ TestList::test_DelListI(int deque_size)
 }
 
 void
-TestList::test_change(int deque_size)
+DefiList::test_change(int deque_size)
 {
   std::deque<int> num_deque = generateRandomNumbers(deque_size);
   int mid_index = deque_size / 2; 
@@ -519,7 +482,7 @@ TestList::test_change(int deque_size)
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::Modify2(mid_index, -1, copy_list);
+    copy_list = slist_raw::Modify2(mid_index, -1, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -530,7 +493,7 @@ TestList::test_change(int deque_size)
 
   std::deque<int> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = list_addr::Modify2(mid_index, -1, addr_list);
+    addr_list = slist_addr::Modify2(mid_index, -1, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -541,7 +504,7 @@ TestList::test_change(int deque_size)
 
   std::deque<int> all_list = num_deque;
   auto all_start = std::chrono::high_resolution_clock::now();
-    all_list = list_recu::Modify2(mid_index, -1, all_list);
+    all_list = slist_recu::Modify2(mid_index, -1, all_list);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -553,7 +516,7 @@ TestList::test_change(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::Modify2(mid_index, -1, std::move(move_list));
+    move_list = slist_recu::Modify2(mid_index, -1, std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -569,7 +532,7 @@ TestList::test_change(int deque_size)
 
 }
 void
-TestList::test_search(int deque_size)
+DefiList::test_search(int deque_size)
 {
   std::deque<int> num_deque = generateRandomNumbers(deque_size);
   int mid_index = deque_size / 2;
@@ -577,7 +540,7 @@ TestList::test_search(int deque_size)
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    list_raw::SearchList(num_deque[mid_index], copy_list);
+    slist_raw::SearchList(num_deque[mid_index], copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -588,7 +551,7 @@ TestList::test_search(int deque_size)
 
   std::deque<int> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    list_addr::SearchList(num_deque[mid_index], addr_list);
+    slist_addr::SearchList(num_deque[mid_index], addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -599,7 +562,7 @@ TestList::test_search(int deque_size)
 
   std::deque<int> all_list = num_deque;
   auto all_start = std::chrono::high_resolution_clock::now();
-    list_recu::SearchList(num_deque[mid_index], all_list);
+    slist_recu::SearchList(num_deque[mid_index], all_list);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -610,7 +573,7 @@ TestList::test_search(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    list_recu::SearchList(num_deque[mid_index], std::move(move_list));
+    slist_recu::SearchList(num_deque[mid_index], std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -625,7 +588,7 @@ TestList::test_search(int deque_size)
 
 }
 void
-TestList::test_app(int deque_size)
+DefiList::test_app(int deque_size)
 {
    std::deque<int> num_deque_one = generateRandomNumbers(deque_size/2);
    std::deque<int> num_deque_two = generateRandomNumbers(deque_size/2);
@@ -634,7 +597,7 @@ TestList::test_app(int deque_size)
   std::deque<int> copy_list_one = num_deque_one;
   std::deque<int> copy_list_two = num_deque_two;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    std::deque<int> copy_list = list_raw::app(copy_list_one, copy_list_two);
+    std::deque<int> copy_list = slist_raw::app(copy_list_one, copy_list_two);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -647,7 +610,7 @@ TestList::test_app(int deque_size)
   std::deque<int> addr_list_one = num_deque_one;
   std::deque<int> addr_list_two = num_deque_two;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    std::deque<int> addr_list = list_addr::app(addr_list_one, addr_list_two);
+    std::deque<int> addr_list = slist_addr::app(addr_list_one, addr_list_two);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -660,7 +623,7 @@ TestList::test_app(int deque_size)
   std::deque<int> all_list_one = num_deque_one;
   std::deque<int> all_list_two = num_deque_two;
   auto all_start = std::chrono::high_resolution_clock::now();
-    std::deque<int> all_list = list_recu::app(all_list_one, all_list_two);
+    std::deque<int> all_list = slist_recu::app(all_list_one, all_list_two);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -673,7 +636,7 @@ TestList::test_app(int deque_size)
   std::deque<int> move_list_one = num_deque_one;
   std::deque<int> move_list_two = num_deque_two;
   auto move_start = std::chrono::high_resolution_clock::now();
-    std::deque<int> move_list = list_recu::app(std::move(move_list_one), std::move(move_list_two));
+    std::deque<int> move_list = slist_recu::app(std::move(move_list_one), std::move(move_list_two));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -688,14 +651,14 @@ TestList::test_app(int deque_size)
   // print_list(move_list);
 }
 void
-TestList::test_reverse(int deque_size)
+DefiList::test_reverse(int deque_size)
 {
    std::deque<int> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<int> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::Reverse(copy_list);
+    copy_list = slist_raw::Reverse(copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -707,7 +670,7 @@ TestList::test_reverse(int deque_size)
 
   std::deque<int> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = list_addr::Reverse(addr_list);
+    addr_list = slist_addr::Reverse(addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -719,7 +682,7 @@ TestList::test_reverse(int deque_size)
 
   std::deque<int> all_list = num_deque;
   auto all_start = std::chrono::high_resolution_clock::now();
-    all_list = list_recu::Reverse(all_list);
+    all_list = slist_recu::Reverse(all_list);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
@@ -731,7 +694,7 @@ TestList::test_reverse(int deque_size)
 
   std::deque<int> move_list = num_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_recu::Reverse(std::move(move_list));
+    move_list = slist_recu::Reverse(std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -749,14 +712,14 @@ TestList::test_reverse(int deque_size)
 }
 
 void
-TestList::test_mergeSort(int deque_size)
+DefiList::test_mergeSort(int deque_size)
 {
    std::deque<int> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<int> copy_list;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = list_raw::MergeSort(num_deque);
+    copy_list = slist_raw::MergeSort(num_deque);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -768,7 +731,7 @@ TestList::test_mergeSort(int deque_size)
 
   std::deque<int> move_list;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = list_addr::MergeSort(num_deque);
+    move_list = slist_addr::MergeSort(num_deque);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -780,7 +743,7 @@ TestList::test_mergeSort(int deque_size)
 
   std::deque<int> all_list;
   auto all_start = std::chrono::high_resolution_clock::now();
-    all_list = list_recu::MergeSort(num_deque);
+    all_list = slist_recu::MergeSort(num_deque);
   auto all_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> all_elapsed = all_end - all_start;  
   // 将 duration 转换为秒  
