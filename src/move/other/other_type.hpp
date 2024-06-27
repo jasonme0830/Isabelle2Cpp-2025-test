@@ -1,7 +1,18 @@
 #pragma once
 
 #include<iostream>
-  
+#include <cstdint>
+#include <cstdlib>
+#include <list>
+#include <memory>
+#include <variant>
+#include <deque>
+#include <functional>
+#include <map>
+#include <optional>
+
+using namespace std;
+
 template <typename T>  
 struct Node {  
     T data;  
@@ -210,3 +221,43 @@ public:
         std::cout << std::endl;  
     }  
 }; 
+
+
+//for test
+class TestOther{
+  bool state;
+  int float_size = 18;
+
+  template<typename T1>
+  void print_list(const std::deque<T1> &); 
+
+  std::deque<uint64_t> generateRandomNumbers(int);
+  void checkRandomDeque(const std::deque<uint64_t>&);
+
+public:
+  TestOther(){
+    state = false;
+  }
+
+  void test_bs(int);
+  void test_fib(uint64_t);
+};
+
+
+
+//for other
+namespace other_raw{
+
+
+}
+namespace other_addr{
+
+
+}
+namespace other_recu{
+
+
+}
+
+
+

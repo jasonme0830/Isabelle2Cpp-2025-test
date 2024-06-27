@@ -1,5 +1,3 @@
-#pragma once
-
 #include <chrono> //用于获取程序段运行的时间
 #include <iomanip> // 用于 setprecision 和 fixed，获取精确的时间而不是科学计数法
 #include <iostream>
@@ -46,7 +44,7 @@ void
 DefiList::checkRandomDeque(const std::deque<std::uint64_t> &num_deque)
 {
     cout<<"Size: "<<num_deque.size()<<endl;
-    for(int i=0; i<num_deque.size();++i){
+    for(size_t i=0; i<num_deque.size();++i){
         if(i%100 == 0){cout <<endl;}
         cout<<num_deque[i]<<" ";
     }
@@ -57,20 +55,20 @@ void
 DefiList::test_array(int deque_size){
 
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_size);
-  for(int i=0; i<num_deque.size();i++){
+  for(size_t i=0; i<num_deque.size();i++){
     cout<<num_deque[i]<<" ";
   }
   cout<<endl;
-  for(int i=0; i<num_deque.size();i++){
-    auto temp = slist_raw::snatofnat(num_deque[i]);
-    auto num = slist_raw::natofsnat(temp);
+  for(size_t i=0; i<num_deque.size();i++){
+    auto temp = slist_recu::snatofnat(num_deque[i]);
+    auto num = slist_recu::natofsnat(temp);
     cout<<num<<" ";
   }
   cout<<endl;
 
   std::deque<int> one_nums = {2,9,11,23,44};
   slist<snat> one_deque = slist<snat>::sNil(); 
-  for(int i=0;i<one_nums.size();i++){
+  for(size_t i=0;i<one_nums.size();i++){
     one_deque = slist_recu::AddListTail(slist_recu::snatofnat(one_nums[i]),one_deque);
   }
   slist<snat> two_deque = one_deque;
@@ -108,7 +106,7 @@ DefiList::test_deque_move(int size)
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(size, deque_max);
   // checkRandomDeque(num_deque);
   slist<snat> one_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     one_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),one_deque);
   }
 
@@ -145,7 +143,7 @@ DefiList::test_AddListHead(int deque_size)
   snat end_num = slist_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -196,7 +194,7 @@ DefiList::test_AddListTail(int deque_size)
   snat end_num = slist_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -261,7 +259,7 @@ DefiList::test_AddListI(int deque_size)
   snat end_num = slist_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -322,7 +320,7 @@ DefiList::test_DelListHead(int deque_size)
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -371,7 +369,7 @@ DefiList::test_DelListTail(int deque_size)
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -434,7 +432,7 @@ DefiList::test_DelListI(int deque_size)
   snat snat_index = slist_recu::snatofnat(mid_index);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -499,7 +497,7 @@ DefiList::test_change(int deque_size)
   snat end_num = slist_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -562,7 +560,7 @@ DefiList::test_search(int deque_size)
   snat end_num = slist_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
@@ -627,7 +625,7 @@ DefiList::test_app(int deque_size)
 
   slist<snat> snat_deque_one = slist<snat>::sNil(); 
   slist<snat> snat_deque_two = slist<snat>::sNil(); 
-  for(int i=0;i<one_deque.size();i++){
+  for(size_t i=0;i<one_deque.size();i++){
     snat_deque_one = slist_recu::AddListTail(slist_recu::snatofnat(one_deque[i]),snat_deque_one);
     snat_deque_two = slist_recu::AddListTail(slist_recu::snatofnat(two_deque[i]),snat_deque_two);
   }
@@ -684,7 +682,7 @@ DefiList::test_reverse(int deque_size)
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
-  for(int i=0;i<num_deque.size();i++){
+  for(size_t i=0;i<num_deque.size();i++){
     snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
   }
 

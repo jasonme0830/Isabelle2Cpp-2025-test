@@ -3,11 +3,8 @@
 #include <string>
 
 
-#include "move/defi_type.hpp"
-
-// #include "./move/rule_list.hpp"
-// #include "./move/rule_tree.hpp"
-
+#include "move/defi/defi_type.hpp"
+#include "move/rule/rule_type.hpp"
 
 // #include "move/test_other.hpp"
 

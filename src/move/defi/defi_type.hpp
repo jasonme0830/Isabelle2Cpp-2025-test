@@ -1,8 +1,11 @@
+#pragma once
+
 #include <cstdint>
 #include <cstdlib>
 #include <map>
 #include <memory>
 #include <variant>
+#include <deque>
 
 
 using namespace std;
@@ -502,31 +505,6 @@ public:
 //for list
 namespace slist_raw{
 
-std::uint64_t natofsnat(snat arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = arg1.as_sSuc().p1();
-    return natofsnat(n) + 1;
-}
-
-snat snatofnat(std::uint64_t arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(n)
-    );
-    return temp0;
-}
-
 template<typename T1>
 slist<T1> AddListHead(T1 arg1, slist<T1> arg2) {
     // AddListHead a xs = sCons a  xs
@@ -794,31 +772,6 @@ slist<T1> Reverse(slist<T1> arg1) {
 
 }
 namespace slist_addr{
-
-std::uint64_t natofsnat(const snat &arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = arg1.as_sSuc().p1();
-    return natofsnat(std::move(n)) + 1;
-}
-
-snat snatofnat(const std::uint64_t &arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(std::move(n))
-    );
-    return temp0;
-}
 
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
@@ -1090,30 +1043,8 @@ slist<T1> Reverse(const slist<T1> &arg1) {
 }
 namespace slist_recu{
 
-std::uint64_t natofsnat(snat arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = std::move(*arg1.as_sSuc().p1_);
-    return natofsnat(std::move(n)) + 1;
-}
-
-snat snatofnat(std::uint64_t arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(std::move(n))
-    );
-    return temp0;
-}
+std::uint64_t natofsnat(snat arg1);
+snat snatofnat(std::uint64_t arg1);
 
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
@@ -1384,31 +1315,6 @@ slist<T1> Reverse(slist<T1> arg1) {
 
 }
 namespace slist_hand{
-
-std::uint64_t natofsnat(snat arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = std::move(*arg1.as_sSuc().p1_);
-    return natofsnat(std::move(n)) + 1;
-}
-
-snat snatofnat(std::uint64_t arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(std::move(n))
-    );
-    return temp0;
-}
 
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
@@ -1682,31 +1588,6 @@ slist<T1> Reverse(slist<T1> arg1) {
 //for tree
 namespace stree_raw{
 
-std::uint64_t natofsnat(snat arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = arg1.as_sSuc().p1();
-    return natofsnat(n) + 1;
-}
-
-snat snatofnat(std::uint64_t arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(n)
-    );
-    return temp0;
-}
-
 template<typename T1>
 bool searchtree2(T1 arg1, tree<T1> arg2) {
     // searchtree2 a Tip=False
@@ -1924,31 +1805,6 @@ tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
 
 }
 namespace stree_addr{
-
-std::uint64_t natofsnat(const snat &arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = arg1.as_sSuc().p1();
-    return natofsnat(std::move(n)) + 1;
-}
-
-snat snatofnat(const std::uint64_t &arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(std::move(n))
-    );
-    return temp0;
-}
 
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
@@ -2184,31 +2040,6 @@ tree<T1> changetree(const T1 &arg1, const T1 &arg2, const tree<T1> &arg3) {
 
 }
 namespace stree_recu{
-
-std::uint64_t natofsnat(snat arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = std::move(*arg1.as_sSuc().p1_);
-    return natofsnat(std::move(n)) + 1;
-}
-
-snat snatofnat(std::uint64_t arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(std::move(n))
-    );
-    return temp0;
-}
 
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
@@ -2465,31 +2296,6 @@ tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
 
 }
 namespace stree_hand{
-
-std::uint64_t natofsnat(snat arg1) {
-    // natofsnat sZero = 0
-    if (arg1.is_sZero()) {
-        return 0;
-    }
-
-    // natofsnat (sSuc n) = (natofsnat n) + 1
-    auto n = std::move(*arg1.as_sSuc().p1_);
-    return natofsnat(std::move(n)) + 1;
-}
-
-snat snatofnat(std::uint64_t arg1) {
-    // snatofnat 0 = sZero
-    if (arg1 == 0) {
-        return snat::sZero();
-    }
-
-    // snatofnat (Suc n) = sSuc (snatofnat n)
-    auto n = arg1 - 1;
-    auto temp0 = snat::sSuc(
-        snatofnat(std::move(n))
-    );
-    return temp0;
-}
 
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
