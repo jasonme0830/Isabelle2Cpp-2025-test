@@ -8,44 +8,7 @@
 #include <deque>
 #include <type_traits> //获取引用指向的地址
 
-#include "defi/slist.hpp"
-
-class DefiList{
-
-  bool copy;
-  bool linklist;
-  int float_size = 10;
-  int deque_max = 50;
-  
-  void print_list(const slist<snat> &);
-  slist<snat> receive_deque(slist<snat>);
-
-  std::deque<std::uint64_t> generateRandomNumbers(int, int);
-  void checkRandomDeque(const std::deque<std::uint64_t>&);
-
-
-public:
-  DefiList(){
-      copy = false;
-      linklist = false;
-  }
-
-  void test_array(int);
-  void test_deque_move(int);
-
-  void test_AddListHead(int);
-  void test_AddListTail(int);
-  void test_AddListI(int);
-  void test_DelListHead(int);
-  void test_DelListTail(int);
-  void test_DelListI(int);
-  void test_change(int);
-  void test_search(int);
-
-  void test_app(int);
-  void test_reverse(int);
-
-};
+#include "defi_type.hpp"
 
 
 void DefiList::print_list(const slist<snat> &argu){

@@ -1,56 +1,14 @@
-// #pragma once
+#pragma once
 
-// #include <chrono> //用于获取程序段运行的时间
-// #include <iomanip> // 用于 setprecision 和 fixed，获取精确的时间而不是科学计数法
-// #include <iostream>
-// #include <string>
-// #include <random>
-// #include <type_traits> //获取引用指向的地址
-// #include <list>
+#include <chrono> //用于获取程序段运行的时间
+#include <iomanip> // 用于 setprecision 和 fixed，获取精确的时间而不是科学计数法
+#include <iostream>
+#include <string>
+#include <random>
+#include <type_traits> //获取引用指向的地址
+#include <list>
 
-// #include "defi/stree.hpp"
-
-// class DefiTree{
-
-//   bool copy;
-//   bool linklist;
-//   int float_size = 18;
-
-//   template<typename T1>
-//   void print_list(const std::deque<T1> &);
-//   tree<int> create_tree_one();
-//   tree<int> create_stree_raw();
-
-//   string depth_recu_tree(const tree<int> &);
-//   void print_tree(const tree<int> &);
-//   tree<int> receive_tree(tree<int>);
-
-//   string depth_recu_listtree(const tree<deque<int>> &);
-//   void print_listtree(const tree<deque<int>>&);
-
-//   std::deque<int> generateRandomNumbers(int);
-//   void checkRandomDeque(const deque<int>&);
-
-// public:
-//   DefiTree(){
-//       copy = false;
-//       linklist = false;
-//   }
-
-//   void test_copy();
-
-//   void test_tree_copy();
-//   void test_tree_move(int);
-//   void test_tree_func();
-//   void test_tree_insert(int);
-//   void test_tree_delete(int);
-//   void test_tree_change(int);
-//   void test_tree_search(int);
-//   void test_tree_delroot(int);
-//   void test_tree_tolist(int);
-//   void test_tree_sort(int);
-
-// };
+#include "defi_type.hpp"
 
 // template<typename T1>
 // void DefiTree::print_list(const std::deque<T1> &argu){

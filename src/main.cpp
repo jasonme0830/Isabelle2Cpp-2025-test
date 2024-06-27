@@ -1,6 +1,17 @@
-#include"main.hpp"
+#include <iostream>
+#include <deque>
+#include <string>
 
 
+#include "move/defi_type.hpp"
+
+// #include "./move/rule_list.hpp"
+// #include "./move/rule_tree.hpp"
+
+
+// #include "move/test_other.hpp"
+
+using namespace std;
 
 // void test_for_other()
 // {
@@ -43,18 +54,33 @@ void test_defi_list(){
         // test_list.test_AddListI(size);     //1次递归，移动
         // test_list.test_DelListHead(size);  //0次递归，引用
         // test_list.test_DelListTail(size);  //1次递归，移动
-        // test_list.test_DelListI(size);     //1次递归，移动
+        test_list.test_DelListI(size);     //1次递归，移动
 
         // test_list.test_change(size);       //1次递归，移动
         // test_list.test_search(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
         // test_list.test_app(size);          //1次递归，移动
-        test_list.test_reverse(size);      //1次递归，移动，调用其他移动函数
+        // test_list.test_reverse(size);      //1次递归，移动，调用其他移动函数
 
     }
 }
 
 void test_defi_tree(){
 
+    std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128};
+    // double_size.push_back(256);
+    // double_size.push_back(512);
+    std::deque<int> fourth_size = {2, 8, 32, 128, 512};
+    // fourth_size.push_back(2048);
+    // fourth_size.push_back(8192);
+    // fourth_size.push_back(16384);
+
+    // DefiTree test_tree;
+
+    for(int size : double_size){
+        cout << endl << size << endl;
+
+        // test_tree.test_tree_move(num);    //测试使用move是否有效    
+    }
 }
 
 // void test_rule_list(){
