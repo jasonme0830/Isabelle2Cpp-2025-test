@@ -53,7 +53,8 @@
         "variant": "cpp",
         "optional": "cpp",
         "map": "cpp",
-        "fstream": "cpp"
+        "fstream": "cpp",
+        "any": "cpp"
     },
     "C_Cpp.errorSquiggles": "enabled"
 }

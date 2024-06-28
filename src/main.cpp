@@ -5,8 +5,9 @@
 
 #include "move/defi/defi_type.hpp"
 #include "move/rule/rule_type.hpp"
-
 // #include "move/test_other.hpp"
+
+#include "utils/config.hpp"
 
 using namespace std;
 
@@ -27,6 +28,86 @@ using namespace std;
 //     }
 // }
 
+
+void test_defi(){
+    std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128};
+    // double_size.push_back(256);
+    // double_size.push_back(512);
+    std::deque<int> fourth_size = {2, 8, 32, 128, 512};
+    // fourth_size.push_back(2048);
+    // fourth_size.push_back(8192);
+    // fourth_size.push_back(16384);
+
+    std::deque<int> data_deque;
+
+    switch (theConfig.get_data())
+    {
+    case true:
+        data_deque = double_size;
+        break;
+    default:
+        data_deque = fourth_size;
+        break;
+    }
+
+    DefiList test_list;
+    DefiTree test_tree;
+
+    for(int size : double_size){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 1:
+            test_list.test_AddListHead(size);
+            break;
+        
+        default:
+            break;
+        }
+
+    }
+
+}
+
+void test_rule(){
+    std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128};
+    // double_size.push_back(256);
+    // double_size.push_back(512);
+    std::deque<int> fourth_size = {2, 8, 32, 128, 512};
+    // fourth_size.push_back(2048);
+    // fourth_size.push_back(8192);
+    // fourth_size.push_back(16384);
+
+    std::deque<int> data_deque;
+
+    switch (theConfig.get_data())
+    {
+    case true:
+        data_deque = double_size;
+        break;
+    default:
+        data_deque = fourth_size;
+        break;
+    }
+
+    DefiList test_list;
+    DefiTree test_tree;
+    for(int size : double_size){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 1:
+            test_list.test_AddListHead(size);
+            break;
+        
+        default:
+            break;
+        }
+
+    }
+}
 
 void test_defi_list(){
 
@@ -128,16 +209,20 @@ void test_defi_tree(){
 //     }
 // }
 
-int main(){
+int main(int argc, char* argv[]){
 
-    test_defi_list();
+    theConfig.parse_config(argc, argv);
 
-    // test_defi_tree();
-
-    // test_rule_list();
-
-    // test_rule_tree();
-
-
+    switch (theConfig.get_base())
+    {
+    case true:
+        test_defi();
+        break;
+    
+    default:
+        test_rule();
+        break;
+    }
+    
     return 0;
 }

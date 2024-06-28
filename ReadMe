@@ -1,0 +1,2 @@
+## Excute
+bin/main --base-defi --data-small --func FUNCNAME
