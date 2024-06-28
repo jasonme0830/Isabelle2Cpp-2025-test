@@ -11,7 +11,7 @@
 
 void DefiList::print_list(const slist<snat> &argu){
   if(!argu.is_sNil()){
-    cout<<slist_recu::natofsnat(argu.as_sCons().p1())<<" ";
+    cout<<defi_recu::natofsnat(argu.as_sCons().p1())<<" ";
     print_list(argu.as_sCons().p2());
   }
 }
@@ -60,8 +60,8 @@ DefiList::test_array(int deque_size){
   }
   cout<<endl;
   for(size_t i=0; i<num_deque.size();i++){
-    auto temp = slist_recu::snatofnat(num_deque[i]);
-    auto num = slist_recu::natofsnat(temp);
+    auto temp = defi_recu::snatofnat(num_deque[i]);
+    auto num = defi_recu::natofsnat(temp);
     cout<<num<<" ";
   }
   cout<<endl;
@@ -69,33 +69,33 @@ DefiList::test_array(int deque_size){
   std::deque<int> one_nums = {2,9,11,23,44};
   slist<snat> one_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<one_nums.size();i++){
-    one_deque = slist_recu::AddListTail(slist_recu::snatofnat(one_nums[i]),one_deque);
+    one_deque = defi_recu::AddListTail(defi_recu::snatofnat(one_nums[i]),one_deque);
   }
   slist<snat> two_deque = one_deque;
 
-  one_deque = slist_recu::AddListHead(slist_recu::snatofnat(3), one_deque);
+  one_deque = defi_recu::AddListHead(defi_recu::snatofnat(3), one_deque);
   print_list(one_deque);  cout<<endl;
-  one_deque = slist_recu::AddListTail(slist_recu::snatofnat(7), one_deque);
+  one_deque = defi_recu::AddListTail(defi_recu::snatofnat(7), one_deque);
   print_list(one_deque);  cout<<endl;
-  one_deque = slist_recu::AddListI(slist_recu::snatofnat(2), slist_recu::snatofnat(1), one_deque);
+  one_deque = defi_recu::AddListI(defi_recu::snatofnat(2), defi_recu::snatofnat(1), one_deque);
   print_list(one_deque);  cout<<endl;
-  one_deque = slist_recu::DelListHead(one_deque);
+  one_deque = defi_recu::DelListHead(one_deque);
   print_list(one_deque);  cout<<endl;
-  one_deque = slist_recu::DelListTail(one_deque);
+  one_deque = defi_recu::DelListTail(one_deque);
   print_list(one_deque);  cout<<endl;
-  one_deque = slist_recu::DelListI(slist_recu::snatofnat(3), one_deque);
+  one_deque = defi_recu::DelListI(defi_recu::snatofnat(3), one_deque);
   print_list(one_deque);  cout<<endl;
   cout<<endl;
 
-  cout<<slist_recu::SearchList(slist_recu::snatofnat(45), one_deque)<<endl;
-  one_deque = slist_recu::Modify1(slist_recu::snatofnat(2), slist_recu::snatofnat(4), one_deque);
+  cout<<defi_recu::SearchList(defi_recu::snatofnat(45), one_deque)<<endl;
+  one_deque = defi_recu::Modify1(defi_recu::snatofnat(2), defi_recu::snatofnat(4), one_deque);
   print_list(one_deque);  cout<<endl;
-  one_deque = slist_recu::Modify2(slist_recu::snatofnat(0), slist_recu::snatofnat(5), one_deque);
+  one_deque = defi_recu::Modify2(defi_recu::snatofnat(0), defi_recu::snatofnat(5), one_deque);
   print_list(one_deque);  cout<<endl;
-  one_deque = slist_recu::Reverse(one_deque);
+  one_deque = defi_recu::Reverse(one_deque);
   print_list(one_deque);  cout<<endl;
 
-  slist<snat> app_deque = slist_recu::app(one_deque, two_deque);
+  slist<snat> app_deque = defi_recu::app(one_deque, two_deque);
   print_list(app_deque);  cout<<endl;
 
 }
@@ -107,7 +107,7 @@ DefiList::test_deque_move(int size)
   // checkRandomDeque(num_deque);
   slist<snat> one_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    one_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),one_deque);
+    one_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),one_deque);
   }
 
   auto copy_start = std::chrono::high_resolution_clock::now();
@@ -140,16 +140,16 @@ DefiList::test_AddListHead(int deque_size)
 {
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   // checkRandomDeque(num_deque);
-  snat end_num = slist_recu::snatofnat(num_deque.back());
+  snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::AddListHead(end_num, copy_list);
+    copy_list = defi_raw::AddListHead(end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -160,7 +160,7 @@ DefiList::test_AddListHead(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::AddListHead(end_num, addr_list);
+    addr_list = defi_addr::AddListHead(end_num, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -171,7 +171,7 @@ DefiList::test_AddListHead(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::AddListHead(end_num, move_list);
+    move_list = defi_recu::AddListHead(end_num, move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -191,16 +191,16 @@ DefiList::test_AddListTail(int deque_size)
 {
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   // checkRandomDeque(num_deque);
-  snat end_num = slist_recu::snatofnat(num_deque.back());
+  snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::AddListTail(end_num, copy_list);
+    copy_list = defi_raw::AddListTail(end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -211,7 +211,7 @@ DefiList::test_AddListTail(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::AddListTail(end_num, addr_list);
+    addr_list = defi_addr::AddListTail(end_num, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -222,7 +222,7 @@ DefiList::test_AddListTail(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::AddListTail(end_num, std::move(move_list));
+    move_list = defi_recu::AddListTail(end_num, std::move(move_list));
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -233,7 +233,7 @@ DefiList::test_AddListTail(int deque_size)
 
   slist<snat> hand_list = snat_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = slist_hand::AddListTail(end_num, hand_list);
+    hand_list = defi_hand::AddListTail(end_num, hand_list);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -254,18 +254,18 @@ DefiList::test_AddListI(int deque_size)
 {
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   int mid_index = deque_size / 2;
-  snat snat_index = slist_recu::snatofnat(mid_index);
+  snat snat_index = defi_recu::snatofnat(mid_index);
   // checkRandomDeque(num_deque);
-  snat end_num = slist_recu::snatofnat(num_deque.back());
+  snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::AddListI(snat_index, end_num, copy_list);
+    copy_list = defi_raw::AddListI(snat_index, end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -276,7 +276,7 @@ DefiList::test_AddListI(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::AddListI(snat_index, end_num, addr_list);
+    addr_list = defi_addr::AddListI(snat_index, end_num, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -287,7 +287,7 @@ DefiList::test_AddListI(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::AddListI(snat_index, end_num, move_list);
+    move_list = defi_recu::AddListI(snat_index, end_num, move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -298,7 +298,7 @@ DefiList::test_AddListI(int deque_size)
 
   slist<snat> hand_list = snat_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = slist_hand::AddListI(snat_index, end_num, hand_list);
+    hand_list = defi_hand::AddListI(snat_index, end_num, hand_list);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -321,12 +321,12 @@ DefiList::test_DelListHead(int deque_size)
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::DelListHead(copy_list);
+    copy_list = defi_raw::DelListHead(copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -337,7 +337,7 @@ DefiList::test_DelListHead(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::DelListHead(addr_list);
+    addr_list = defi_addr::DelListHead(addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -348,7 +348,7 @@ DefiList::test_DelListHead(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::DelListHead(move_list);
+    move_list = defi_recu::DelListHead(move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -370,12 +370,12 @@ DefiList::test_DelListTail(int deque_size)
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::DelListTail(copy_list);
+    copy_list = defi_raw::DelListTail(copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -386,7 +386,7 @@ DefiList::test_DelListTail(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::DelListTail(addr_list);
+    addr_list = defi_addr::DelListTail(addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -397,7 +397,7 @@ DefiList::test_DelListTail(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::DelListTail(move_list);
+    move_list = defi_recu::DelListTail(move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -408,7 +408,7 @@ DefiList::test_DelListTail(int deque_size)
 
   slist<snat> hand_list = snat_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = slist_hand::DelListTail(hand_list);
+    hand_list = defi_hand::DelListTail(hand_list);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -429,16 +429,16 @@ DefiList::test_DelListI(int deque_size)
 {
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   int mid_index = deque_size / 2;
-  snat snat_index = slist_recu::snatofnat(mid_index);
+  snat snat_index = defi_recu::snatofnat(mid_index);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::DelListI(snat_index, copy_list);
+    copy_list = defi_raw::DelListI(snat_index, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -449,7 +449,7 @@ DefiList::test_DelListI(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::DelListI(snat_index, addr_list);
+    addr_list = defi_addr::DelListI(snat_index, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -460,7 +460,7 @@ DefiList::test_DelListI(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::DelListI(snat_index, move_list);
+    move_list = defi_recu::DelListI(snat_index, move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -471,7 +471,7 @@ DefiList::test_DelListI(int deque_size)
 
   slist<snat> hand_list = snat_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = slist_hand::DelListI(snat_index, hand_list);
+    hand_list = defi_hand::DelListI(snat_index, hand_list);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -492,18 +492,18 @@ DefiList::test_change(int deque_size)
 {
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   int mid_index = deque_size / 2;
-  snat snat_index = slist_recu::snatofnat(mid_index);
+  snat snat_index = defi_recu::snatofnat(mid_index);
   // checkRandomDeque(num_deque);
-  snat end_num = slist_recu::snatofnat(num_deque.back());
+  snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::Modify2(snat_index, end_num, copy_list);
+    copy_list = defi_raw::Modify2(snat_index, end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -514,7 +514,7 @@ DefiList::test_change(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::Modify2(snat_index, end_num, addr_list);
+    addr_list = defi_addr::Modify2(snat_index, end_num, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -525,7 +525,7 @@ DefiList::test_change(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::Modify2(snat_index, end_num, move_list);
+    move_list = defi_recu::Modify2(snat_index, end_num, move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -536,7 +536,7 @@ DefiList::test_change(int deque_size)
 
   slist<snat> hand_list = snat_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = slist_hand::Modify2(snat_index, end_num, hand_list);
+    hand_list = defi_hand::Modify2(snat_index, end_num, hand_list);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -557,16 +557,16 @@ DefiList::test_search(int deque_size)
 {
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   // checkRandomDeque(num_deque);
-  snat end_num = slist_recu::snatofnat(num_deque.back());
+  snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    slist_raw::SearchList(end_num, copy_list);
+    defi_raw::SearchList(end_num, copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -577,7 +577,7 @@ DefiList::test_search(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    slist_addr::SearchList(end_num, addr_list);
+    defi_addr::SearchList(end_num, addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -588,7 +588,7 @@ DefiList::test_search(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    slist_recu::SearchList(end_num, move_list);
+    defi_recu::SearchList(end_num, move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -599,7 +599,7 @@ DefiList::test_search(int deque_size)
 
   slist<snat> hand_list = snat_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    slist_hand::SearchList(end_num, hand_list);
+    defi_hand::SearchList(end_num, hand_list);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -626,12 +626,12 @@ DefiList::test_app(int deque_size)
   slist<snat> snat_deque_one = slist<snat>::sNil(); 
   slist<snat> snat_deque_two = slist<snat>::sNil(); 
   for(size_t i=0;i<one_deque.size();i++){
-    snat_deque_one = slist_recu::AddListTail(slist_recu::snatofnat(one_deque[i]),snat_deque_one);
-    snat_deque_two = slist_recu::AddListTail(slist_recu::snatofnat(two_deque[i]),snat_deque_two);
+    snat_deque_one = defi_recu::AddListTail(defi_recu::snatofnat(one_deque[i]),snat_deque_one);
+    snat_deque_two = defi_recu::AddListTail(defi_recu::snatofnat(two_deque[i]),snat_deque_two);
   }
 
   auto copy_start = std::chrono::high_resolution_clock::now();
-    slist<snat> copy_list = slist_raw::app(snat_deque_one, snat_deque_two);
+    slist<snat> copy_list = defi_raw::app(snat_deque_one, snat_deque_two);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -641,7 +641,7 @@ DefiList::test_app(int deque_size)
   std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
   auto addr_start = std::chrono::high_resolution_clock::now();
-    slist<snat> addr_list = slist_addr::app(snat_deque_one, snat_deque_two);
+    slist<snat> addr_list = defi_addr::app(snat_deque_one, snat_deque_two);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -651,7 +651,7 @@ DefiList::test_app(int deque_size)
   std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
   
   auto move_start = std::chrono::high_resolution_clock::now();
-    slist<snat> move_list = slist_recu::app(snat_deque_one, snat_deque_two);
+    slist<snat> move_list = defi_recu::app(snat_deque_one, snat_deque_two);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -661,7 +661,7 @@ DefiList::test_app(int deque_size)
   std::cout << "*** move time: " << move_seconds << " s "<<endl;
 
   auto hand_start = std::chrono::high_resolution_clock::now();
-    slist<snat> hand_list = slist_hand::app(snat_deque_one, snat_deque_two);
+    slist<snat> hand_list = defi_hand::app(snat_deque_one, snat_deque_two);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -683,12 +683,12 @@ DefiList::test_reverse(int deque_size)
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
-    snat_deque = slist_recu::AddListTail(slist_recu::snatofnat(num_deque[i]),snat_deque);
+    snat_deque = defi_recu::AddListTail(defi_recu::snatofnat(num_deque[i]),snat_deque);
   }
 
   slist<snat> copy_list = snat_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = slist_raw::Reverse(copy_list);
+    copy_list = defi_raw::Reverse(copy_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -699,7 +699,7 @@ DefiList::test_reverse(int deque_size)
 
   slist<snat> addr_list = snat_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = slist_addr::Reverse(addr_list);
+    addr_list = defi_addr::Reverse(addr_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
   // 将 duration 转换为秒  
@@ -710,7 +710,7 @@ DefiList::test_reverse(int deque_size)
 
   slist<snat> move_list = snat_deque;
   auto move_start = std::chrono::high_resolution_clock::now();
-    move_list = slist_recu::Reverse(move_list);
+    move_list = defi_recu::Reverse(move_list);
   auto move_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> move_elapsed = move_end - move_start;  
   // 将 duration 转换为秒  
@@ -721,7 +721,7 @@ DefiList::test_reverse(int deque_size)
 
   slist<snat> hand_list = snat_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = slist_hand::Reverse(hand_list);
+    hand_list = defi_hand::Reverse(hand_list);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  

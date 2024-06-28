@@ -4,22 +4,24 @@
 
 map<string, int> func_map = {
   //base defi
-  {"AddListHead", 1},  {"searchtree1", 21},
-  {"AddListTail", 2},  {"inserttree", 22},
-  {"AddListI", 3},     {"rightest", 23},
-  {"DelListHead", 4},  {"rightestleft", 24},
-  {"DelListTail", 5},  {"deltreeroot", 25},
-  {"DelListI", 6},     {"deltree", 26},
-  {"change", 7},       {"changetree", 27},
-  {"search", 8},       {"searchtree2", 28},
-  {"app", 9},          {"searchtree3", 29},
+  {"AddListHead", 1},  {"searchtree1", 51},
+  {"AddListTail", 2},  {"inserttree", 52},
+  {"AddListI", 3},     {"rightest", 53},
+  {"DelListHead", 4},  {"rightestleft", 54},
+  {"DelListTail", 5},  {"deltreeroot", 55},
+  {"DelListI", 6},     {"deltree", 56},
+  {"change", 7},       {"changetree", 57},
+  {"search", 8},       {"searchtree2", 58},
+  {"app", 9},          {"searchtree3", 59},
   {"reverse", 10},     
   {"test_array", 11},  
+  {"test_move", 12},
+  
   // base rule
-  {"Merge", 12},        {"sorttree", 32},
-  {"MergeSort", 13},    
-  {"bs", 14},           
-  {"fib", 15}
+  {"Merge", 21},        {"sorttree", 62},
+  {"MergeSort", 22},    
+  {"bs", 24},           
+  {"fib", 25}
 
 };
 

@@ -503,7 +503,7 @@ public:
 
 
 //for list
-namespace slist_raw{
+namespace defi_raw{
 
 template<typename T1>
 slist<T1> AddListHead(T1 arg1, slist<T1> arg2) {
@@ -771,7 +771,7 @@ slist<T1> Reverse(slist<T1> arg1) {
 
 
 }
-namespace slist_addr{
+namespace defi_addr{
 
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
@@ -1041,7 +1041,7 @@ slist<T1> Reverse(const slist<T1> &arg1) {
 
 
 }
-namespace slist_recu{
+namespace defi_recu{
 
 std::uint64_t natofsnat(snat arg1);
 snat snatofnat(std::uint64_t arg1);
@@ -1314,7 +1314,7 @@ slist<T1> Reverse(slist<T1> arg1) {
 
 
 }
-namespace slist_hand{
+namespace defi_hand{
 
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
@@ -1586,7 +1586,7 @@ slist<T1> Reverse(slist<T1> arg1) {
 }
 
 //for tree
-namespace stree_raw{
+namespace defi_raw{
 
 template<typename T1>
 bool searchtree2(T1 arg1, tree<T1> arg2) {
@@ -1804,7 +1804,7 @@ tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
 }
 
 }
-namespace stree_addr{
+namespace defi_addr{
 
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
@@ -2039,7 +2039,7 @@ tree<T1> changetree(const T1 &arg1, const T1 &arg2, const tree<T1> &arg3) {
 }
 
 }
-namespace stree_recu{
+namespace defi_recu{
 
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
@@ -2295,7 +2295,7 @@ tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
 }
 
 }
-namespace stree_hand{
+namespace defi_hand{
 
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {

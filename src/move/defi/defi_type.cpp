@@ -1,6 +1,6 @@
 #include "defi_type.hpp"
 
-namespace slist_recu{
+namespace defi_recu{
 
 std::uint64_t natofsnat(snat arg1) {
     // natofsnat sZero = 0
