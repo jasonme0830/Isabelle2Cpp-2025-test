@@ -6,7 +6,8 @@
 #include <memory>
 #include <variant>
 #include <deque>
-
+#include <ostream>
+#include <iostream>
 
 using namespace std;
 
@@ -18,9 +19,12 @@ class snat {
         _sZero& operator=(const _sZero& other) { return *this; }
         _sZero& operator=(_sZero&& other) noexcept { return *this; }
         bool operator==(const _sZero &) const { return true; }
+        bool operator!=(const _sZero &) const { return false; }
         bool operator<(const _sZero &) const { return false; }
         bool operator>(const _sZero &) const { return false; }
-        bool operator<=(const _sZero &) const { return true; }
+        bool operator<=(const _sZero &) const { 
+            cout<<" sZero <="<<endl;
+            return true; }
         bool operator>=(const _sZero &) const { return true; }
     };
     struct _sSuc {
@@ -52,39 +56,47 @@ class snat {
             }
             return *this;
         }
+        
         bool operator==(const _sZero &rhs) const {
             return false;
         }
         bool operator==(const _sSuc &rhs) const {
-            if(std::tie(*p1_) < std::tie(*rhs.p1_)){
-                return false;
-            }else{
-                return std::tie(*p1_) == std::tie(*rhs.p1_);
-            }
+            return (std::tie(*p1_) == std::tie(*rhs.p1_));
+        }
+
+        bool operator!=(const _sZero &rhs) const {
+            return true;
+        }
+        bool operator!=(const _sSuc &rhs) const {
+            return !(std::tie(*p1_) == std::tie(*rhs.p1_));
+        }
+        
+        bool operator<(const _sZero &rhs) const {
+            return false;
         }
         bool operator<(const _sSuc &rhs) const {
             return std::tie(*p1_) < std::tie(*rhs.p1_);
         }
+        
+        bool operator>(const _sZero &rhs) const {
+            return true;
+        }
         bool operator>(const _sSuc &rhs) const {
             return std::tie(*rhs.p1_) < std::tie(*p1_);
         }
+        
+        bool operator<=(const _sZero &rhs) const {
+            return false;
+        }
         bool operator<=(const _sSuc &rhs) const {
-            if(std::tie(*p1_) < std::tie(*rhs.p1_)){
-                return true;
-            }else if(std::tie(*p1_) == std::tie(*rhs.p1_)){
-                return true;
-            }else{
-                return false;
-            }
+            return (std::tie(*p1_) <= std::tie(*rhs.p1_));
+        }
+        
+        bool operator>=(const _sZero &rhs) const {
+            return true;
         }
         bool operator>=(const _sSuc &rhs) const {
-            if(std::tie(*p1_) < std::tie(*rhs.p1_)){
-                return false;
-            }else if(std::tie(*p1_) == std::tie(*rhs.p1_)){
-                return true;
-            }else{
-                return true;
-            }
+            return (std::tie(*p1_) >= std::tie(*rhs.p1_));
         }
     };
 
@@ -525,7 +537,7 @@ class DefiList{
   bool copy;
   bool linklist;
   int float_size = 10;
-  int deque_max = 50;
+  int deque_max = 100;
   
   void print_list(const slist<snat> &);
   slist<snat> receive_deque(slist<snat>);
@@ -562,7 +574,7 @@ class DefiTree{
   bool copy;
   bool linklist;
   int float_size = 10;
-  int deque_max = 50;
+  int deque_max = 20;
 
   std::deque<std::uint64_t> generateRandomNumbers(int, int);
   void checkRandomDeque(const deque<uint64_t>&);

@@ -101,9 +101,9 @@ void
 DefiTree::test_tree_func()
 {
     std::deque<std::uint64_t> num_deque = generateRandomNumbers(10, deque_max);
+    checkRandomDeque(num_deque);
     stree<snat> init_tree = stree<snat>::sTip();
     for(size_t i=0; i<num_deque.size(); i++){
-        cout<< i << " ";
         snat temp = defi_recu::snatofnat(num_deque[i]);
         init_tree = defi_recu::inserttree(temp, init_tree);
     }
@@ -135,36 +135,66 @@ DefiTree::test_tree_func()
 void
 DefiTree::test_type()
 {
-    snat snat_4 = defi_recu::snatofnat(std::uint64_t(4));
-    snat snat_5 = defi_recu::snatofnat(std::uint64_t(5));
-    snat snat_6 = defi_recu::snatofnat(std::uint64_t(6));
+    snat snat_4 = defi_raw::snatofnat(std::uint64_t(24));
+    snat snat_5 = defi_raw::snatofnat(std::uint64_t(5));
+    snat snat_6 = defi_raw::snatofnat(std::uint64_t(16));
+    snat snat_7 = defi_raw::snatofnat(std::uint64_t(37));
 
-    bool res_1 = snat_4 < snat_5;
-    cout<<"4<5? "<< res_1 <<endl;
+    // bool res_1 = snat_4 < snat_5;
+    // cout<<"4<5? "<< res_1 <<endl;
 
-    bool res_2 = snat_5 > snat_4;
-    cout<<"5>4? "<< res_2 <<endl;
+    // bool res_2 = snat_5 > snat_4;
+    // cout<<"5>4? "<< res_2 <<endl;
 
-    bool res_3 = snat_5 == snat_5;
-    cout<<"5==5? " << res_3 <<endl;
+    // bool res_3 = snat_5 == snat_5;
+    // cout<<"5==5? " << res_3 <<endl;
 
-    bool res_4 = snat_4 <= snat_5;
-    cout<<"4<=5? " << res_4 <<endl;
+    // bool res_4 = snat_4 <= snat_5;
+    // cout<<"4<=5? " << res_4 <<endl;
 
-    bool res_5 = snat_5 <= snat_5;
-    cout<<"5<=5? " << res_5 <<endl;
+    // bool res_5 = snat_5 <= snat_5;
+    // cout<<"5<=5? " << res_5 <<endl;
 
-    bool res_6 = snat_6 <= snat_5;
-    cout<<"6<=5? " << res_6 <<endl;
+    // bool res_6 = snat_6 <= snat_5;
+    // cout<<"6<=5? " << res_6 <<endl;
 
-    bool res_7 = snat_4 >= snat_5;
-    cout<<"4>=5? " << res_7 <<endl;
+    // bool res_7 = snat_4 >= snat_5;
+    // cout<<"4>=5? " << res_7 <<endl;
 
-    bool res_8 = snat_5 >= snat_5;
-    cout<<"5>=5? " << res_8 <<endl;
+    // bool res_8 = snat_5 >= snat_5;
+    // cout<<"5>=5? " << res_8 <<endl;
 
-    bool res_9 = snat_6 >= snat_5;
-    cout<<"6>=5? " << res_9 <<endl;
+    // bool res_9 = snat_6 >= snat_5;
+    // cout<<"6>=5? " << res_9 <<endl;
+
+    // bool res_5 = snat_5 <= snat_5;
+    // cout<<"5<=5? " << res_5 <<endl;
+
+    // bool res_6 = snat_6 <= snat_6;
+    // cout<<"16<=16? " << res_6 <<endl;
+
+    // bool res_4 = snat_4 <= snat_4;
+    // cout<<"24<=24? " << res_4 <<endl;
+
+    // bool res_7 = snat_7 <= snat_7;
+    // cout<<"37<=37? " << res_7 <<endl;
+
+    // snat copy_6 = snat_6;
+    // cout<<"copy 6: "<< defi_recu::natofsnat(snat_6)<<endl;
+
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(50, 20);
+    // std::deque<std::uint64_t> num_deque = {2, 12, 12, 36, 36, 48, 48};
+    checkRandomDeque(num_deque);
+    stree<snat> init_tree = stree<snat>::sTip();
+    for(size_t i=0; i<num_deque.size(); i++){
+        snat temp = defi_recu::snatofnat(num_deque[i]);
+        init_tree = defi_recu::inserttree(temp, init_tree);
+    }
+    cout<<endl;
+    stree<snat> copy_tree = init_tree;
+    print_tree(init_tree);  cout<<endl;
+    print_tree(copy_tree);  cout<<endl;
+
 }
 
 void
@@ -180,8 +210,13 @@ DefiTree::test_tree_search(int deque_size)
     }
     // print_tree(init_tree);  cout<<endl;
 
+    stree<snat> copy_tree = init_tree;
+    stree<snat> addr_tree = init_tree;
+    stree<snat> recu_tree = init_tree;
+    stree<snat> hand_tree = init_tree;
+
     auto copy_start = std::chrono::high_resolution_clock::now();
-        bool res_copy = defi_raw::searchtree1(back_num, init_tree);
+        bool res_copy = defi_raw::searchtree1(back_num, copy_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
     // 将 duration 转换为秒  
@@ -191,7 +226,7 @@ DefiTree::test_tree_search(int deque_size)
     std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        bool res_addr =  defi_addr::searchtree1(back_num, init_tree) ;
+        bool res_addr =  defi_addr::searchtree1(back_num, addr_tree) ;
     auto addr_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
     // 将 duration 转换为秒  
@@ -201,7 +236,7 @@ DefiTree::test_tree_search(int deque_size)
     std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
     auto move_start = std::chrono::high_resolution_clock::now();
-        bool res_recu =  defi_recu::searchtree1(back_num, init_tree) ;
+        bool res_recu =  defi_recu::searchtree1(back_num, recu_tree) ;
     auto move_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> move_elapsed = move_end - move_start;  
     // 将 duration 转换为秒  
@@ -211,7 +246,7 @@ DefiTree::test_tree_search(int deque_size)
     std::cout << "*** recu time: " << move_seconds << " s "<<endl;
 
     auto hand_start = std::chrono::high_resolution_clock::now();
-        bool res_hand =  defi_hand::searchtree1(back_num, init_tree) ;
+        bool res_hand =  defi_hand::searchtree1(back_num, hand_tree) ;
     auto hand_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
     // 将 duration 转换为秒  
@@ -224,8 +259,8 @@ DefiTree::test_tree_search(int deque_size)
 
     // print_tree(copy_tree);   cout<<endl;
     // print_tree(addr_tree);   cout<<endl;
-    // print_tree(move_tree);   cout<<endl;
-    // print_tree(move_tree);   cout<<endl;
+    // print_tree(recu_tree);   cout<<endl;
+    // print_tree(hand_tree);   cout<<endl;
 
 }
 

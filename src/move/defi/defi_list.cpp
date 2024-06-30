@@ -54,7 +54,7 @@ DefiList::checkRandomDeque(const std::deque<std::uint64_t> &num_deque)
 void
 DefiList::test_array(int deque_size){
 
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_size);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
   for(size_t i=0; i<num_deque.size();i++){
     cout<<num_deque[i]<<" ";
   }

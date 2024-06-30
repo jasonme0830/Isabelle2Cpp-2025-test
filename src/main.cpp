@@ -30,6 +30,7 @@ using namespace std;
 
 
 void test_defi(){
+    // std::deque<int> double_size = {2, 4, 8};
     std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128};
     // double_size.push_back(256);
     // double_size.push_back(512);
