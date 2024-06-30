@@ -13,8 +13,8 @@ map<string, int> func_map = {
   {"change", 7},       {"changetree", 57},
   {"search", 8},       {"searchtree2", 58},
   {"app", 9},          {"searchtree3", 59},
-  {"reverse", 10},     
-  {"test_array", 11},  
+  {"reverse", 10},     {"test_tree_func", 60},
+  {"test_array", 11},  {"test_type", 61},
   {"test_move", 12},
   
   // base rule

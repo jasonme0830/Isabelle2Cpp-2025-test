@@ -106,22 +106,37 @@ void test_defi(){
             switch (theConfig.get_func())
             {
             case 51:
+                test_tree.test_tree_search(size);
                 break;
             case 52:
+                test_tree.test_tree_insert(size);
                 break;
             case 53:
+                test_tree.test_tree_rightest(size);
                 break;
             case 54:
+                test_tree.test_tree_rightestleft(size);
                 break;
             case 55:
+                test_tree.test_tree_delroot(size);
                 break;
             case 56:
+                test_tree.test_tree_delete(size);
                 break;
             case 57:
+                test_tree.test_tree_change(size);
                 break;
             case 58:
+                test_tree.test_tree_search2(size);
                 break;
             case 59:
+                test_tree.test_tree_search3(size);
+                break;
+            case 60:
+                test_tree.test_tree_func();
+                break;
+            case 61:
+                test_tree.test_type();
                 break;
             default:
                 break;

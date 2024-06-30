@@ -15,10 +15,13 @@ class snat {
         _sZero() {}
         _sZero(const _sZero& other){ }
         _sZero(_sZero&& other) noexcept{ }
-        bool operator<(const _sZero &) const { return false; }
-        bool operator==(const _sZero &) const { return true; }
         _sZero& operator=(const _sZero& other) { return *this; }
         _sZero& operator=(_sZero&& other) noexcept { return *this; }
+        bool operator==(const _sZero &) const { return true; }
+        bool operator<(const _sZero &) const { return false; }
+        bool operator>(const _sZero &) const { return false; }
+        bool operator<=(const _sZero &) const { return true; }
+        bool operator>=(const _sZero &) const { return true; }
     };
     struct _sSuc {
         std::shared_ptr<snat> p1_;
@@ -36,19 +39,6 @@ class snat {
             :p1_(std::move(other.p1_))
         { }
 
-        bool operator<(const _sSuc &rhs) const {
-            return std::tie(*p1_) < std::tie(*rhs.p1_);
-        }
-        bool operator==(const _sZero &rhs) const {
-            return false;
-        }
-        bool operator==(const _sSuc &rhs) const {
-            if(std::tie(*p1_) < std::tie(*rhs.p1_)){
-                return false;
-            }else{
-                return std::tie(*p1_) == std::tie(*rhs.p1_);
-            }
-        }
         _sSuc& operator=(const _sSuc& other){ 
             if(this != &other){ 
                 p1_.reset();
@@ -61,6 +51,40 @@ class snat {
                 p1_ = std::move(other.p1_);
             }
             return *this;
+        }
+        bool operator==(const _sZero &rhs) const {
+            return false;
+        }
+        bool operator==(const _sSuc &rhs) const {
+            if(std::tie(*p1_) < std::tie(*rhs.p1_)){
+                return false;
+            }else{
+                return std::tie(*p1_) == std::tie(*rhs.p1_);
+            }
+        }
+        bool operator<(const _sSuc &rhs) const {
+            return std::tie(*p1_) < std::tie(*rhs.p1_);
+        }
+        bool operator>(const _sSuc &rhs) const {
+            return std::tie(*rhs.p1_) < std::tie(*p1_);
+        }
+        bool operator<=(const _sSuc &rhs) const {
+            if(std::tie(*p1_) < std::tie(*rhs.p1_)){
+                return true;
+            }else if(std::tie(*p1_) == std::tie(*rhs.p1_)){
+                return true;
+            }else{
+                return false;
+            }
+        }
+        bool operator>=(const _sSuc &rhs) const {
+            if(std::tie(*p1_) < std::tie(*rhs.p1_)){
+                return false;
+            }else if(std::tie(*p1_) == std::tie(*rhs.p1_)){
+                return true;
+            }else{
+                return true;
+            }
         }
     };
 
@@ -107,10 +131,6 @@ class snat {
     bool is_sZero() const { return std::holds_alternative<_sZero>(value_); }
     bool is_sSuc() const { return std::holds_alternative<_sSuc>(value_); }
     const _sSuc &as_sSuc() const { return std::get<_sSuc>(value_); }
-
-    bool operator<(const snat &rhs) const { return value_ < rhs.value_; }
-
-    bool operator==(const snat &rhs) const { return value_ == rhs.value_; }
     snat& operator=(snat&& other) noexcept {
         if(this != &other){
             if(std::holds_alternative<_sZero>(other.value_)){
@@ -139,6 +159,16 @@ class snat {
         return *this; 
     }
 
+    bool operator==(const snat &rhs) const { return value_ == rhs.value_; }
+
+    bool operator<(const snat &rhs) const { return value_ < rhs.value_; }
+
+    bool operator>(const snat &rhs) const { return value_ > rhs.value_; }
+
+    bool operator<=(const snat &rhs) const { return value_ <= rhs.value_; }
+
+    bool operator>=(const snat &rhs) const { return value_ >= rhs.value_; }
+
 };
 
 template<typename T1>
@@ -147,10 +177,13 @@ class slist {
         _sNil() {}
         _sNil(const _sNil& other){ }
         _sNil(_sNil&& other) noexcept{ }
-        bool operator<(const _sNil &) const { return false; }
-        bool operator==(const _sNil &) const { return true; }
         _sNil& operator=(const _sNil& other) { return *this; }
         _sNil& operator=(_sNil&& other) noexcept { return *this; }
+        bool operator==(const _sNil &) const { return true; }
+        bool operator<(const _sNil &) const { return false; }
+        bool operator>(const _sNil &) const { return false; }
+        bool operator<=(const _sNil &) const { return true; }
+        bool operator>=(const _sNil &) const { return true; }
     };
     struct _sCons {
         T1 p1_;
@@ -173,19 +206,6 @@ class slist {
             ,p2_(std::move(other.p2_))
         { }
 
-        bool operator<(const _sCons &rhs) const {
-            return std::tie(p1_, *p2_) < std::tie(rhs.p1_, *rhs.p2_);
-        }
-        bool operator==(const _sNil &rhs) const {
-            return false;
-        }
-        bool operator==(const _sCons &rhs) const {
-            if(std::tie(p1_, *p2_) < std::tie(rhs.p1_, *rhs.p2_)){
-                return false;
-            }else{
-                return std::tie(p1_, *p2_) == std::tie(rhs.p1_, *rhs.p2_);
-            }
-        }
         _sCons& operator=(const _sCons& other){ 
             if(this != &other){ 
                 p1_ = other.p1_; 
@@ -200,6 +220,40 @@ class slist {
                 p2_ = std::move(other.p2_);
             }
             return *this;
+        }
+        bool operator==(const _sNil &rhs) const {
+            return false;
+        }
+        bool operator==(const _sCons &rhs) const {
+            if(std::tie(p1_, *p2_) < std::tie(rhs.p1_, *rhs.p2_)){
+                return false;
+            }else{
+                return std::tie(p1_, *p2_) == std::tie(rhs.p1_, *rhs.p2_);
+            }
+        }
+        bool operator<(const _sCons &rhs) const {
+            return std::tie(p1_, *p2_) < std::tie(rhs.p1_, *rhs.p2_);
+        }
+        bool operator>(const _sCons &rhs) const {
+            return std::tie(rhs.p1_, *rhs.p2_) < std::tie(p1_, *p2_);
+        }
+        bool operator<=(const _sCons &rhs) const {
+            if(std::tie(p1_, *p2_) < std::tie(rhs.p1_, *rhs.p2_)){
+                return true;
+            }else if(std::tie(p1_, *p2_) == std::tie(rhs.p1_, *rhs.p2_)){
+                return true;
+            }else{
+                return false;
+            }
+        }
+        bool operator>=(const _sCons &rhs) const {
+            if(std::tie(p1_, *p2_) < std::tie(rhs.p1_, *rhs.p2_)){
+                return false;
+            }else if(std::tie(p1_, *p2_) == std::tie(rhs.p1_, *rhs.p2_)){
+                return true;
+            }else{
+                return true;
+            }
         }
     };
 
@@ -246,10 +300,6 @@ class slist {
     bool is_sNil() const { return std::holds_alternative<_sNil>(value_); }
     bool is_sCons() const { return std::holds_alternative<_sCons>(value_); }
     const _sCons &as_sCons() const { return std::get<_sCons>(value_); }
-
-    bool operator<(const slist<T1> &rhs) const { return value_ < rhs.value_; }
-
-    bool operator==(const slist<T1> &rhs) const { return value_ == rhs.value_; }
     slist<T1>& operator=(slist<T1>&& other) noexcept {
         if(this != &other){
             if(std::holds_alternative<_sNil>(other.value_)){
@@ -278,69 +328,69 @@ class slist {
         return *this; 
     }
 
+    bool operator==(const slist<T1> &rhs) const { return value_ == rhs.value_; }
+
+    bool operator<(const slist<T1> &rhs) const { return value_ < rhs.value_; }
+
+    bool operator>(const slist<T1> &rhs) const { return value_ > rhs.value_; }
+
+    bool operator<=(const slist<T1> &rhs) const { return value_ <= rhs.value_; }
+
+    bool operator>=(const slist<T1> &rhs) const { return value_ >= rhs.value_; }
+
 };
 
 template<typename T1>
-class tree {
-    struct _Tip {
-        _Tip() {}
-        _Tip(const _Tip& other){ }
-        _Tip(_Tip&& other) noexcept{ }
-        bool operator<(const _Tip &) const { return false; }
-        bool operator==(const _Tip &) const { return true; }
-        _Tip& operator=(const _Tip& other) { return *this; }
-        _Tip& operator=(_Tip&& other) noexcept { return *this; }
+class stree {
+    struct _sTip {
+        _sTip() {}
+        _sTip(const _sTip& other){ }
+        _sTip(_sTip&& other) noexcept{ }
+        _sTip& operator=(const _sTip& other) { return *this; }
+        _sTip& operator=(_sTip&& other) noexcept { return *this; }
+        bool operator==(const _sTip &) const { return true; }
+        bool operator<(const _sTip &) const { return false; }
+        bool operator>(const _sTip &) const { return false; }
+        bool operator<=(const _sTip &) const { return true; }
+        bool operator>=(const _sTip &) const { return true; }
     };
-    struct _Node {
-        std::shared_ptr<tree<T1>> p1_;
+    struct _sNode {
+        std::shared_ptr<stree<T1>> p1_;
         T1 p2_;
-        std::shared_ptr<tree<T1>> p3_;
+        std::shared_ptr<stree<T1>> p3_;
 
-        tree<T1> p1() const { return *p1_; }
+        stree<T1> p1() const { return *p1_; }
         const T1 &p2() const { return p2_; }
-        tree<T1> p3() const { return *p3_; }
+        stree<T1> p3() const { return *p3_; }
 
 
-        _Node(const tree<T1> &p1, const T1 &p2, const tree<T1> &p3 )
-            :p1_(std::make_shared<tree<T1>>(p1))
+        _sNode(const stree<T1> &p1, const T1 &p2, const stree<T1> &p3 )
+            :p1_(std::make_shared<stree<T1>>(p1))
             ,p2_(p2)
-            ,p3_(std::make_shared<tree<T1>>(p3))
+            ,p3_(std::make_shared<stree<T1>>(p3))
         {}
-        _Node(const _Node& other)
-            :p1_(std::make_shared<tree<T1>>(*other.p1_))
+        _sNode(const _sNode& other)
+            :p1_(std::make_shared<stree<T1>>(*other.p1_))
             ,p2_(other.p2_)
-            ,p3_(std::make_shared<tree<T1>>(*other.p3_))
+            ,p3_(std::make_shared<stree<T1>>(*other.p3_))
         {}
-        _Node(_Node&& other) noexcept 
+        _sNode(_sNode&& other) noexcept 
             :p1_(std::move(other.p1_))
             ,p2_(std::move(other.p2_))
             ,p3_(std::move(other.p3_))
         { }
 
-        bool operator<(const _Node &rhs) const {
-            return std::tie(*p1_, p2_, *p3_) < std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_);
-        }
-        bool operator==(const _Tip &rhs) const {
-            return false;
-        }
-        bool operator==(const _Node &rhs) const {
-            if(std::tie(*p1_, p2_, *p3_) < std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_)){
-                return false;
-            }else{
-                return std::tie(*p1_, p2_, *p3_) == std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_);
-            }
-        }
-        _Node& operator=(const _Node& other){ 
+        _sNode& operator=(const _sNode& other){ 
             if(this != &other){ 
                 p1_.reset();
-                p1_ = std::make_shared<tree<T1>>(*other.p1_);
+                p1_ = std::make_shared<stree<T1>>(*other.p1_);
                 p2_ = other.p2_; 
                 p3_.reset();
-                p3_ = std::make_shared<tree<T1>>(*other.p3_);
+                p3_ = std::make_shared<stree<T1>>(*other.p3_);
             } 
             return *this; 
         } 
-        _Node& operator=(_Node&& other) noexcept {
+        _sNode& operator=(_sNode&& other) noexcept {
             if(this != &other) {
                 p1_ = std::move(other.p1_);
                 p2_ = std::move(other.p2_);
@@ -348,82 +398,122 @@ class tree {
             }
             return *this;
         }
+        bool operator==(const _sTip &rhs) const {
+            return false;
+        }
+        bool operator==(const _sNode &rhs) const {
+            if(std::tie(*p1_, p2_, *p3_) < std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_)){
+                return false;
+            }else{
+                return std::tie(*p1_, p2_, *p3_) == std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_);
+            }
+        }
+        bool operator<(const _sNode &rhs) const {
+            return std::tie(*p1_, p2_, *p3_) < std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_);
+        }
+        bool operator>(const _sNode &rhs) const {
+            return std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_) < std::tie(*p1_, p2_, *p3_);
+        }
+        bool operator<=(const _sNode &rhs) const {
+            if(std::tie(*p1_, p2_, *p3_) < std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_)){
+                return true;
+            }else if(std::tie(*p1_, p2_, *p3_) == std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_)){
+                return true;
+            }else{
+                return false;
+            }
+        }
+        bool operator>=(const _sNode &rhs) const {
+            if(std::tie(*p1_, p2_, *p3_) < std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_)){
+                return false;
+            }else if(std::tie(*p1_, p2_, *p3_) == std::tie(*rhs.p1_, rhs.p2_, *rhs.p3_)){
+                return true;
+            }else{
+                return true;
+            }
+        }
     };
 
   public:
 
-    std::variant<_Tip, _Node> value_;
+    std::variant<_sTip, _sNode> value_;
 
     //默认构造函数
-    tree(){
-        value_ = _Tip();
+    stree(){
+        value_ = _sTip();
     }
     //value构造函数
-    tree(std::variant<_Tip, _Node> value) : value_(value) {}
+    stree(std::variant<_sTip, _sNode> value) : value_(value) {}
     //深拷贝构造函数
-    tree(const tree<T1>& other) { 
-        if(std::holds_alternative<_Tip>(other.value_)){ 
-            const _Tip& other_node = std::get<_Tip>(other.value_); 
+    stree(const stree<T1>& other) { 
+        if(std::holds_alternative<_sTip>(other.value_)){ 
+            const _sTip& other_node = std::get<_sTip>(other.value_); 
             value_ = other_node;
         } 
-        if(std::holds_alternative<_Node>(other.value_)){ 
-            const _Node& other_node = std::get<_Node>(other.value_); 
+        if(std::holds_alternative<_sNode>(other.value_)){ 
+            const _sNode& other_node = std::get<_sNode>(other.value_); 
             value_ = other_node;
         } 
     } 
     //移动构造函数
-    tree(tree<T1>&& other){
-        if(std::holds_alternative<_Tip>(other.value_)){ 
-            _Tip& other_node = std::get<_Tip>(other.value_); 
+    stree(stree<T1>&& other){
+        if(std::holds_alternative<_sTip>(other.value_)){ 
+            _sTip& other_node = std::get<_sTip>(other.value_); 
             value_ = std::move(other_node);
         } 
-        if(std::holds_alternative<_Node>(other.value_)){ 
-            _Node& other_node = std::get<_Node>(other.value_); 
+        if(std::holds_alternative<_sNode>(other.value_)){ 
+            _sNode& other_node = std::get<_sNode>(other.value_); 
             value_ = std::move(other_node);
         } 
     }
 
-    static tree<T1> Tip() {
-        return tree<T1> ( _Tip (  ) );
+    static stree<T1> sTip() {
+        return stree<T1> ( _sTip (  ) );
     }
-    static tree<T1> Node(const tree<T1> &p1, const T1 &p2, const tree<T1> &p3) {
-        return tree<T1> ( _Node ( p1, p2, p3 ) );
+    static stree<T1> sNode(const stree<T1> &p1, const T1 &p2, const stree<T1> &p3) {
+        return stree<T1> ( _sNode ( p1, p2, p3 ) );
     }
 
-    bool is_Tip() const { return std::holds_alternative<_Tip>(value_); }
-    bool is_Node() const { return std::holds_alternative<_Node>(value_); }
-    const _Node &as_Node() const { return std::get<_Node>(value_); }
-
-    bool operator<(const tree<T1> &rhs) const { return value_ < rhs.value_; }
-
-    bool operator==(const tree<T1> &rhs) const { return value_ == rhs.value_; }
-    tree<T1>& operator=(tree<T1>&& other) noexcept {
+    bool is_sTip() const { return std::holds_alternative<_sTip>(value_); }
+    bool is_sNode() const { return std::holds_alternative<_sNode>(value_); }
+    const _sNode &as_sNode() const { return std::get<_sNode>(value_); }
+    stree<T1>& operator=(stree<T1>&& other) noexcept {
         if(this != &other){
-            if(std::holds_alternative<_Tip>(other.value_)){
-                _Tip& other_value = std::get<_Tip>(other.value_);
+            if(std::holds_alternative<_sTip>(other.value_)){
+                _sTip& other_value = std::get<_sTip>(other.value_);
                 value_ = std::move(other_value);
             }
-            if(std::holds_alternative<_Node>(other.value_)){
-                _Node& other_value = std::get<_Node>(other.value_);
+            if(std::holds_alternative<_sNode>(other.value_)){
+                _sNode& other_value = std::get<_sNode>(other.value_);
                 value_ = std::move(other_value);
             }
         }
         return *this;
     }
     //拷贝赋值运算符
-    tree<T1>& operator=(const tree<T1>& other){ 
+    stree<T1>& operator=(const stree<T1>& other){ 
         if(this != &other){ 
-            if(std::holds_alternative<_Tip>(other.value_)){ 
-                const _Tip& other_node = std::get<_Tip>(other.value_); 
+            if(std::holds_alternative<_sTip>(other.value_)){ 
+                const _sTip& other_node = std::get<_sTip>(other.value_); 
                 value_ = other.value_; 
             } 
-            if(std::holds_alternative<_Node>(other.value_)){ 
-                const _Node& other_node = std::get<_Node>(other.value_); 
+            if(std::holds_alternative<_sNode>(other.value_)){ 
+                const _sNode& other_node = std::get<_sNode>(other.value_); 
                 value_ = other.value_; 
             } 
         } 
         return *this; 
     }
+
+    bool operator==(const stree<T1> &rhs) const { return value_ == rhs.value_; }
+
+    bool operator<(const stree<T1> &rhs) const { return value_ < rhs.value_; }
+
+    bool operator>(const stree<T1> &rhs) const { return value_ > rhs.value_; }
+
+    bool operator<=(const stree<T1> &rhs) const { return value_ <= rhs.value_; }
+
+    bool operator>=(const stree<T1> &rhs) const { return value_ >= rhs.value_; }
 
 };
 
@@ -472,13 +562,13 @@ class DefiTree{
   bool copy;
   bool linklist;
   int float_size = 10;
+  int deque_max = 50;
 
-//   std::deque<int> generateRandomNumbers(int);
-//   void checkRandomDeque(const deque<int>&);
+  std::deque<std::uint64_t> generateRandomNumbers(int, int);
+  void checkRandomDeque(const deque<uint64_t>&);
 
-//   string depth_recu_tree(const tree<int> &);
-//   void print_tree(const tree<int> &);
-//   tree<int> receive_tree(tree<int>);
+  void print_tree(const stree<snat> &);
+  stree<snat> receive_tree(stree<snat>);
 
 public:
   DefiTree(){
@@ -486,24 +576,29 @@ public:
       linklist = false;
   }
 
-//   void test_copy();
+  void test_tree(int);
+  void test_tree_func();
+  void test_type();
 
-//   void test_tree_copy();
-//   void test_tree_move(int);
-//   void test_tree_func();
-//   void test_tree_insert(int);
-//   void test_tree_delete(int);
-//   void test_tree_change(int);
-//   void test_tree_search(int);
-//   void test_tree_delroot(int);
-//   void test_tree_tolist(int);
-//   void test_tree_sort(int);
+  void test_tree_search(int);
+  void test_tree_insert(int);
+  void test_tree_rightest(int);
+  void test_tree_rightestleft(int);
+  void test_tree_delroot(int);
+  void test_tree_delete(int);
+  void test_tree_change(int);
+  void test_tree_search2(int);
+  void test_tree_search3(int);
 
 };
 
 
-//for list
+
 namespace defi_raw{
+
+std::uint64_t natofsnat(snat arg1);
+
+snat snatofnat(std::uint64_t arg1);
 
 template<typename T1>
 slist<T1> AddListHead(T1 arg1, slist<T1> arg2) {
@@ -769,9 +864,247 @@ slist<T1> Reverse(slist<T1> arg1) {
     return app(Reverse(as), temp0);
 }
 
+template<typename T1>
+bool searchtree1(T1 arg1, stree<T1> arg2) {
+    // searchtree1 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
+
+    // searchtree1 a (sNode left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    return (a == x) || (searchtree1(a, left) || searchtree1(a, right));
+}
+
+template<typename T1>
+bool searchtree2(T1 arg1, stree<T1> arg2) {
+    // searchtree2 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
+
+    // searchtree2 a (sNode left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    return searchtree2(a, left) || ((a == x) || searchtree2(a, right));
+}
+
+template<typename T1>
+bool searchtree3(T1 arg1, stree<T1> arg2) {
+    // searchtree3 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
+
+    // searchtree3 a (sNode left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    return searchtree3(a, left) || (searchtree3(a, right) || (a == x));
+}
+
+template<typename T1>
+stree<T1> inserttree(T1 arg1, stree<T1> arg2) {
+    // inserttree a sTip= sNode sTip a sTip
+    if (arg2.is_sTip()) {
+        auto a = arg1;
+        auto temp0 = stree<T1>::sNode(
+            stree<T1>::sTip(),
+            a,
+            stree<T1>::sTip()
+        );
+        return temp0;
+    }
+
+    // inserttree a (sNode left x right) = (if a\<le>x then (sNode (inserttree a left) x right)  ...
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    stree<T1> temp0;
+    if (a <= x) {
+        auto temp1 = stree<T1>::sNode(
+            inserttree(a, left),
+            x,
+            right
+        );
+        temp0 = temp1;
+    } else {
+        auto temp2 = stree<T1>::sNode(
+            left,
+            x,
+            inserttree(a, right)
+        );
+        temp0 = temp2;
+    }
+    return temp0;
+}
+
+template<typename T1>
+T1 rightest(stree<T1> arg1) {
+    // rightest (sNode left x right) = (if right=sTip then x  ...
+    auto x = arg1.as_sNode().p2();
+    auto right = arg1.as_sNode().p3();
+    T1 temp0;
+    if (right.is_sTip()) {
+        temp0 = x;
+    } else {
+        temp0 = rightest(right);
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> rightestleft(stree<T1> arg1) {
+    // rightestleft sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // rightestleft (sNode left x right) =(if right=sTip then left  ...
+    auto left = arg1.as_sNode().p1();
+    auto right = arg1.as_sNode().p3();
+    stree<T1> temp0;
+    if (right.is_sTip()) {
+        temp0 = left;
+    } else {
+        temp0 = rightestleft(right);
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> deltreeroot(stree<T1> arg1) {
+    // deltreeroot sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // deltreeroot (sNode left x right) =(if right=sTip then left else if left=sTip then right else(sNode (rightestleft left)(rightest left)right ) )
+    auto left = arg1.as_sNode().p1();
+    auto right = arg1.as_sNode().p3();
+    stree<T1> temp0;
+    if (right.is_sTip()) {
+        temp0 = left;
+    } else {
+        stree<T1> temp1;
+        if (left.is_sTip()) {
+            temp1 = right;
+        } else {
+            auto temp2 = stree<T1>::sNode(
+                rightestleft(left),
+                rightest(left),
+                right
+            );
+            temp1 = temp2;
+        }
+        temp0 = temp1;
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> deltree(T1 arg1, stree<T1> arg2) {
+    // deltree a sTip = sTip
+    if (arg2.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // deltree a (sNode left x right) =( if a=x then(deltreeroot(sNode left x right)) ...
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    stree<T1> temp0;
+    if (a == x) {
+        auto temp1 = stree<T1>::sNode(
+            left,
+            x,
+            right
+        );
+        temp0 = deltreeroot(temp1);
+    } else {
+        stree<T1> temp2;
+        if (a < x) {
+            auto temp3 = stree<T1>::sNode(
+                deltree(a, left),
+                x,
+                right
+            );
+            temp2 = temp3;
+        } else {
+            auto temp4 = stree<T1>::sNode(
+                left,
+                x,
+                deltree(a, right)
+            );
+            temp2 = temp4;
+        }
+        temp0 = temp2;
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> changetree(T1 arg1, T1 arg2, stree<T1> arg3) {
+    // changetree a b sTip = sTip
+    if (arg3.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // changetree a b (sNode left x right) = ( if (a=x) then (sNode left b right) ...
+    auto a = arg1;
+    auto b = arg2;
+    auto left = arg3.as_sNode().p1();
+    auto x = arg3.as_sNode().p2();
+    auto right = arg3.as_sNode().p3();
+    stree<T1> temp0;
+    if (a == x) {
+        auto temp1 = stree<T1>::sNode(
+            left,
+            b,
+            right
+        );
+        temp0 = temp1;
+    } else {
+        stree<T1> temp2;
+        if (a < x) {
+            auto temp3 = stree<T1>::sNode(
+                changetree(a, b, left),
+                x,
+                right
+            );
+            temp2 = temp3;
+        } else {
+            auto temp4 = stree<T1>::sNode(
+                left,
+                x,
+                changetree(a, b, right)
+            );
+            temp2 = temp4;
+        }
+        temp0 = temp2;
+    }
+    return temp0;
+}
+
+
+
 
 }
+
+
 namespace defi_addr{
+
+std::uint64_t natofsnat(const snat &arg1);
+
+snat snatofnat(const std::uint64_t &arg1);
 
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
@@ -779,8 +1112,8 @@ slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
     auto a = arg1;
     auto xs = arg2;
     auto temp0 = slist<T1>::sCons(
-        a,
-        xs
+        std::move(a),
+        std::move(xs)
     );
     return temp0;
 }
@@ -937,7 +1270,7 @@ slist<T1> Modify1(const T1 &arg1, const T1 &arg2, const slist<T1> &arg3) {
     if (x == a) {
         auto temp1 = slist<T1>::sCons(
             b,
-            Modify1(std::move(a), std::move(b), std::move(xs))
+            Modify1(std::move(a), b, std::move(xs))
         );
         temp0 = std::move(temp1);
     } else {
@@ -994,7 +1327,7 @@ bool SearchList(const T1 &arg1, const slist<T1> &arg2) {
     auto x = arg2.as_sCons().p1();
     auto xs = arg2.as_sCons().p2();
     bool temp0;
-    if (a == std::move(x)) {
+    if (a == x) {
         temp0 = true;
     } else {
         temp0 = SearchList(std::move(a), std::move(xs));
@@ -1039,11 +1372,247 @@ slist<T1> Reverse(const slist<T1> &arg1) {
     return app(std::move(temp0), std::move(temp1));
 }
 
+template<typename T1>
+bool searchtree1(const T1 &arg1, const stree<T1> &arg2) {
+    // searchtree1 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
+
+    // searchtree1 a (sNode left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
+}
+
+template<typename T1>
+bool searchtree2(const T1 &arg1, const stree<T1> &arg2) {
+    // searchtree2 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
+
+    // searchtree2 a (sNode left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
+}
+
+template<typename T1>
+bool searchtree3(const T1 &arg1, const stree<T1> &arg2) {
+    // searchtree3 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
+
+    // searchtree3 a (sNode left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
+}
+
+template<typename T1>
+stree<T1> inserttree(const T1 &arg1, const stree<T1> &arg2) {
+    // inserttree a sTip= sNode sTip a sTip
+    if (arg2.is_sTip()) {
+        auto a = arg1;
+        auto temp0 = stree<T1>::sNode(
+            stree<T1>::sTip(),
+            std::move(a),
+            stree<T1>::sTip()
+        );
+        return temp0;
+    }
+
+    // inserttree a (sNode left x right) = (if a\<le>x then (sNode (inserttree a left) x right)  ...
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    stree<T1> temp0;
+    if (a <= x) {
+        auto temp1 = stree<T1>::sNode(
+            inserttree(std::move(a), std::move(left)),
+            std::move(x),
+            std::move(right)
+        );
+        temp0 = std::move(temp1);
+    } else {
+        auto temp2 = stree<T1>::sNode(
+            std::move(left),
+            std::move(x),
+            inserttree(std::move(a), std::move(right))
+        );
+        temp0 = std::move(temp2);
+    }
+    return temp0;
+}
+
+template<typename T1>
+T1 rightest(const stree<T1> &arg1) {
+    // rightest (sNode left x right) = (if right=sTip then x  ...
+    auto x = arg1.as_sNode().p2();
+    auto right = arg1.as_sNode().p3();
+    T1 temp0;
+    if (right.is_sTip()) {
+        temp0 = std::move(x);
+    } else {
+        temp0 = rightest(std::move(right));
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> rightestleft(const stree<T1> &arg1) {
+    // rightestleft sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // rightestleft (sNode left x right) =(if right=sTip then left  ...
+    auto left = arg1.as_sNode().p1();
+    auto right = arg1.as_sNode().p3();
+    stree<T1> temp0;
+    if (right.is_sTip()) {
+        temp0 = std::move(left);
+    } else {
+        temp0 = rightestleft(std::move(right));
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> deltreeroot(const stree<T1> &arg1) {
+    // deltreeroot sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // deltreeroot (sNode left x right) =(if right=sTip then left else if left=sTip then right else(sNode (rightestleft left)(rightest left)right ) )
+    auto left = arg1.as_sNode().p1();
+    auto right = arg1.as_sNode().p3();
+    stree<T1> temp0;
+    if (right.is_sTip()) {
+        temp0 = std::move(left);
+    } else {
+        stree<T1> temp1;
+        if (left.is_sTip()) {
+            temp1 = std::move(right);
+        } else {
+            auto temp2 = left;
+            auto temp3 = left;
+            auto temp4 = stree<T1>::sNode(
+                rightestleft(std::move(temp2)),
+                rightest(std::move(temp3)),
+                std::move(right)
+            );
+            temp1 = std::move(temp4);
+        }
+        temp0 = std::move(temp1);
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> deltree(const T1 &arg1, const stree<T1> &arg2) {
+    // deltree a sTip = sTip
+    if (arg2.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // deltree a (sNode left x right) =( if a=x then(deltreeroot(sNode left x right)) ...
+    auto a = arg1;
+    auto left = arg2.as_sNode().p1();
+    auto x = arg2.as_sNode().p2();
+    auto right = arg2.as_sNode().p3();
+    stree<T1> temp0;
+    if (a == x) {
+        auto temp1 = stree<T1>::sNode(
+            std::move(left),
+            std::move(x),
+            std::move(right)
+        );
+        temp0 = deltreeroot(std::move(temp1));
+    } else {
+        stree<T1> temp2;
+        if (a < x) {
+            auto temp3 = stree<T1>::sNode(
+                deltree(std::move(a), std::move(left)),
+                std::move(x),
+                std::move(right)
+            );
+            temp2 = std::move(temp3);
+        } else {
+            auto temp4 = stree<T1>::sNode(
+                std::move(left),
+                std::move(x),
+                deltree(std::move(a), std::move(right))
+            );
+            temp2 = std::move(temp4);
+        }
+        temp0 = std::move(temp2);
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> changetree(const T1 &arg1, const T1 &arg2, const stree<T1> &arg3) {
+    // changetree a b sTip = sTip
+    if (arg3.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // changetree a b (sNode left x right) = ( if (a=x) then (sNode left b right) ...
+    auto a = arg1;
+    auto b = arg2;
+    auto left = arg3.as_sNode().p1();
+    auto x = arg3.as_sNode().p2();
+    auto right = arg3.as_sNode().p3();
+    stree<T1> temp0;
+    if (a == x) {
+        auto temp1 = stree<T1>::sNode(
+            std::move(left),
+            std::move(b),
+            std::move(right)
+        );
+        temp0 = std::move(temp1);
+    } else {
+        stree<T1> temp2;
+        if (a < x) {
+            auto temp3 = stree<T1>::sNode(
+                changetree(std::move(a), std::move(b), std::move(left)),
+                std::move(x),
+                std::move(right)
+            );
+            temp2 = std::move(temp3);
+        } else {
+            auto temp4 = stree<T1>::sNode(
+                std::move(left),
+                std::move(x),
+                changetree(std::move(a), std::move(b), std::move(right))
+            );
+            temp2 = std::move(temp4);
+        }
+        temp0 = std::move(temp2);
+    }
+    return temp0;
+}
+
+
 
 }
+
+
 namespace defi_recu{
 
 std::uint64_t natofsnat(snat arg1);
+
 snat snatofnat(std::uint64_t arg1);
 
 template<typename T1>
@@ -1312,9 +1881,269 @@ slist<T1> Reverse(slist<T1> arg1) {
     return app(std::move(temp0), std::move(temp1));
 }
 
+template<typename T1>
+bool searchtree1(const T1 &arg1, const stree<T1> &arg2) {
+    auto impl = [&]() -> bool {
+        // searchtree1 a sTip=False
+        if (arg2.is_sTip()) {
+            return false;
+        }
+
+        // searchtree1 a (sNode left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+        auto a = arg1;
+        auto left = arg2.as_sNode().p1();
+        auto x = arg2.as_sNode().p2();
+        auto right = arg2.as_sNode().p3();
+        return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
+    };
+
+    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
+    auto args = std::make_tuple(arg1, arg2);
+    auto it = cache.find(args);
+    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+}
+
+template<typename T1>
+bool searchtree2(const T1 &arg1, const stree<T1> &arg2) {
+    auto impl = [&]() -> bool {
+        // searchtree2 a sTip=False
+        if (arg2.is_sTip()) {
+            return false;
+        }
+
+        // searchtree2 a (sNode left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
+        auto a = arg1;
+        auto left = arg2.as_sNode().p1();
+        auto x = arg2.as_sNode().p2();
+        auto right = arg2.as_sNode().p3();
+        return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
+    };
+
+    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
+    auto args = std::make_tuple(arg1, arg2);
+    auto it = cache.find(args);
+    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+}
+
+template<typename T1>
+bool searchtree3(const T1 &arg1, const stree<T1> &arg2) {
+    auto impl = [&]() -> bool {
+        // searchtree3 a sTip=False
+        if (arg2.is_sTip()) {
+            return false;
+        }
+
+        // searchtree3 a (sNode left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
+        auto a = arg1;
+        auto left = arg2.as_sNode().p1();
+        auto x = arg2.as_sNode().p2();
+        auto right = arg2.as_sNode().p3();
+        return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
+    };
+
+    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
+    auto args = std::make_tuple(arg1, arg2);
+    auto it = cache.find(args);
+    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+}
+
+template<typename T1>
+stree<T1> inserttree(T1 arg1, stree<T1> arg2) {
+    // inserttree a sTip= sNode sTip a sTip
+    if (arg2.is_sTip()) {
+        auto a = std::move(arg1);
+        auto temp0 = stree<T1>::sNode(
+            stree<T1>::sTip(),
+            std::move(a),
+            stree<T1>::sTip()
+        );
+        return temp0;
+    }
+
+    // inserttree a (sNode left x right) = (if a\<le>x then (sNode (inserttree a left) x right)  ...
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_sNode().p1_);
+    auto x = std::move(arg2.as_sNode().p2_);
+    auto right = std::move(*arg2.as_sNode().p3_);
+    stree<T1> temp0;
+    if (a <= x) {
+        auto temp1 = stree<T1>::sNode(
+            inserttree(std::move(a), std::move(left)),
+            std::move(x),
+            std::move(right)
+        );
+        temp0 = std::move(temp1);
+    } else {
+        auto temp2 = stree<T1>::sNode(
+            std::move(left),
+            std::move(x),
+            inserttree(std::move(a), std::move(right))
+        );
+        temp0 = std::move(temp2);
+    }
+    return temp0;
+}
+
+template<typename T1>
+T1 rightest(stree<T1> arg1) {
+    // rightest (sNode left x right) = (if right=sTip then x  ...
+    auto x = std::move(arg1.as_sNode().p2_);
+    auto right = std::move(*arg1.as_sNode().p3_);
+    T1 temp0;
+    if (right.is_sTip()) {
+        temp0 = std::move(x);
+    } else {
+        temp0 = rightest(std::move(right));
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> rightestleft(stree<T1> arg1) {
+    // rightestleft sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // rightestleft (sNode left x right) =(if right=sTip then left  ...
+    auto left = std::move(*arg1.as_sNode().p1_);
+    auto right = std::move(*arg1.as_sNode().p3_);
+    stree<T1> temp0;
+    if (right.is_sTip()) {
+        temp0 = std::move(left);
+    } else {
+        temp0 = rightestleft(std::move(right));
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> deltreeroot(const stree<T1> &arg1) {
+    // deltreeroot sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // deltreeroot (sNode left x right) =(if right=sTip then left else if left=sTip then right else(sNode (rightestleft left)(rightest left)right ) )
+    auto left = arg1.as_sNode().p1();
+    auto right = arg1.as_sNode().p3();
+    stree<T1> temp0;
+    if (right.is_sTip()) {
+        temp0 = std::move(left);
+    } else {
+        stree<T1> temp1;
+        if (left.is_sTip()) {
+            temp1 = std::move(right);
+        } else {
+            auto temp2 = left;
+            auto temp3 = left;
+            auto temp4 = stree<T1>::sNode(
+                rightestleft(std::move(temp2)),
+                rightest(std::move(temp3)),
+                std::move(right)
+            );
+            temp1 = std::move(temp4);
+        }
+        temp0 = std::move(temp1);
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> deltree(T1 arg1, stree<T1> arg2) {
+    // deltree a sTip = sTip
+    if (arg2.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // deltree a (sNode left x right) =( if a=x then(deltreeroot(sNode left x right)) ...
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_sNode().p1_);
+    auto x = std::move(arg2.as_sNode().p2_);
+    auto right = std::move(*arg2.as_sNode().p3_);
+    stree<T1> temp0;
+    if (a == x) {
+        auto temp1 = stree<T1>::sNode(
+            std::move(left),
+            std::move(x),
+            std::move(right)
+        );
+        temp0 = deltreeroot(std::move(temp1));
+    } else {
+        stree<T1> temp2;
+        if (a < x) {
+            auto temp3 = stree<T1>::sNode(
+                deltree(std::move(a), std::move(left)),
+                std::move(x),
+                std::move(right)
+            );
+            temp2 = std::move(temp3);
+        } else {
+            auto temp4 = stree<T1>::sNode(
+                std::move(left),
+                std::move(x),
+                deltree(std::move(a), std::move(right))
+            );
+            temp2 = std::move(temp4);
+        }
+        temp0 = std::move(temp2);
+    }
+    return temp0;
+}
+
+template<typename T1>
+stree<T1> changetree(T1 arg1, T1 arg2, stree<T1> arg3) {
+    // changetree a b sTip = sTip
+    if (arg3.is_sTip()) {
+        return stree<T1>::sTip();
+    }
+
+    // changetree a b (sNode left x right) = ( if (a=x) then (sNode left b right) ...
+    auto a = std::move(arg1);
+    auto b = std::move(arg2);
+    auto left = std::move(*arg3.as_sNode().p1_);
+    auto x = std::move(arg3.as_sNode().p2_);
+    auto right = std::move(*arg3.as_sNode().p3_);
+    stree<T1> temp0;
+    if (a == x) {
+        auto temp1 = stree<T1>::sNode(
+            std::move(left),
+            std::move(b),
+            std::move(right)
+        );
+        temp0 = std::move(temp1);
+    } else {
+        stree<T1> temp2;
+        if (a < x) {
+            auto temp3 = stree<T1>::sNode(
+                changetree(std::move(a), std::move(b), std::move(left)),
+                std::move(x),
+                std::move(right)
+            );
+            temp2 = std::move(temp3);
+        } else {
+            auto temp4 = stree<T1>::sNode(
+                std::move(left),
+                std::move(x),
+                changetree(std::move(a), std::move(b), std::move(right))
+            );
+            temp2 = std::move(temp4);
+        }
+        temp0 = std::move(temp2);
+    }
+    return temp0;
+}
+
+
 
 }
+
+
 namespace defi_hand{
+
+std::uint64_t natofsnat(snat arg1);
+
+snat snatofnat(std::uint64_t arg1);
 
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
@@ -1334,7 +2163,7 @@ slist<T1> AddListTail(T1 arg1, slist<T1> arg2) {
     if (arg2.is_sNil()) {
         auto a = std::move(arg1);
         auto temp0 = slist<T1>::sCons(
-            a,
+            std::move(a),
             slist<T1>::sNil()
         );
         return temp0;
@@ -1345,7 +2174,7 @@ slist<T1> AddListTail(T1 arg1, slist<T1> arg2) {
     auto x = std::move(arg2.as_sCons().p1_);
     auto xs = std::move(*arg2.as_sCons().p2_);
     auto temp0 = slist<T1>::sCons(
-        x,
+        std::move(x),
         AddListTail(std::move(a), std::move(xs))
     );
     return temp0;
@@ -1582,559 +2411,100 @@ slist<T1> Reverse(slist<T1> arg1) {
     return app(std::move(temp0), std::move(temp1));
 }
 
-
-}
-
-//for tree
-namespace defi_raw{
-
 template<typename T1>
-bool searchtree2(T1 arg1, tree<T1> arg2) {
-    // searchtree2 a Tip=False
-    if (arg2.is_Tip()) {
-        return false;
-    }
-
-    // searchtree2 a (Node left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    return searchtree2(a, left) || ((a == x) || searchtree2(a, right));
-}
-
-template<typename T1>
-bool searchtree3(T1 arg1, tree<T1> arg2) {
-    // searchtree3 a Tip=False
-    if (arg2.is_Tip()) {
-        return false;
-    }
-
-    // searchtree3 a (Node left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    return searchtree3(a, left) || (searchtree3(a, right) || (a == x));
-}
-
-template<typename T1>
-tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
-    // inserttree a Tip= Node Tip a Tip
-    if (arg2.is_Tip()) {
-        auto a = arg1;
-        auto temp0 = tree<T1>::Node(
-            tree<T1>::Tip(),
-            a,
-            tree<T1>::Tip()
-        );
-        return temp0;
-    }
-
-    // inserttree a (Node left x right) = (if a\<le>x then (Node (inserttree a left) x right)  ...
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    tree<T1> temp0;
-    if (a <= x) {
-        auto temp1 = tree<T1>::Node(
-            inserttree(a, left),
-            x,
-            right
-        );
-        temp0 = temp1;
-    } else {
-        auto temp2 = tree<T1>::Node(
-            left,
-            x,
-            inserttree(a, right)
-        );
-        temp0 = temp2;
-    }
-    return temp0;
-}
-
-template<typename T1>
-T1 rightest(tree<T1> arg1) {
-    // rightest (Node left x right) = (if right=Tip then x  ...
-    auto x = arg1.as_Node().p2();
-    auto right = arg1.as_Node().p3();
-    T1 temp0;
-    if (right.is_Tip()) {
-        temp0 = x;
-    } else {
-        temp0 = rightest(right);
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> rightestleft(tree<T1> arg1) {
-    // rightestleft Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // rightestleft (Node left x right) =(if right=Tip then left  ...
-    auto left = arg1.as_Node().p1();
-    auto right = arg1.as_Node().p3();
-    tree<T1> temp0;
-    if (right.is_Tip()) {
-        temp0 = left;
-    } else {
-        temp0 = rightestleft(right);
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> deltreeroot(tree<T1> arg1) {
-    // deltreeroot Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // deltreeroot (Node left x right) =(if right=Tip then left else if left=Tip then right else(Node (rightestleft left)(rightest left)right ) )
-    auto left = arg1.as_Node().p1();
-    auto right = arg1.as_Node().p3();
-    tree<T1> temp0;
-    if (right.is_Tip()) {
-        temp0 = left;
-    } else {
-        tree<T1> temp1;
-        if (left.is_Tip()) {
-            temp1 = right;
-        } else {
-            auto temp2 = tree<T1>::Node(
-                rightestleft(left),
-                rightest(left),
-                right
-            );
-            temp1 = temp2;
-        }
-        temp0 = temp1;
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> deltree(T1 arg1, tree<T1> arg2) {
-    // deltree a Tip = Tip
-    if (arg2.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // deltree a (Node left x right) =( if a=x then(deltreeroot(Node left x right)) ...
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    tree<T1> temp0;
-    if (a == x) {
-        auto temp1 = tree<T1>::Node(
-            left,
-            x,
-            right
-        );
-        temp0 = deltreeroot(temp1);
-    } else {
-        tree<T1> temp2;
-        if (a < x) {
-            auto temp3 = tree<T1>::Node(
-                deltree(a, left),
-                x,
-                right
-            );
-            temp2 = temp3;
-        } else {
-            auto temp4 = tree<T1>::Node(
-                left,
-                x,
-                deltree(a, right)
-            );
-            temp2 = temp4;
-        }
-        temp0 = temp2;
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
-    // changetree a b Tip = Tip
-    if (arg3.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // changetree a b (Node left x right) = ( if (a=x) then (Node left b right) ...
-    auto a = arg1;
-    auto b = arg2;
-    auto left = arg3.as_Node().p1();
-    auto x = arg3.as_Node().p2();
-    auto right = arg3.as_Node().p3();
-    tree<T1> temp0;
-    if (a == x) {
-        auto temp1 = tree<T1>::Node(
-            left,
-            b,
-            right
-        );
-        temp0 = temp1;
-    } else {
-        tree<T1> temp2;
-        if (a < x) {
-            auto temp3 = tree<T1>::Node(
-                changetree(a, b, left),
-                x,
-                right
-            );
-            temp2 = temp3;
-        } else {
-            auto temp4 = tree<T1>::Node(
-                left,
-                x,
-                changetree(a, b, right)
-            );
-            temp2 = temp4;
-        }
-        temp0 = temp2;
-    }
-    return temp0;
-}
-
-}
-namespace defi_addr{
-
-template<typename T1>
-bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
-    // searchtree1 a Tip=False
-    if (arg2.is_Tip()) {
-        return false;
-    }
-
-    // searchtree1 a (Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
-}
-
-template<typename T1>
-bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
-    // searchtree2 a Tip=False
-    if (arg2.is_Tip()) {
-        return false;
-    }
-
-    // searchtree2 a (Node left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
-}
-
-template<typename T1>
-bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
-    // searchtree3 a Tip=False
-    if (arg2.is_Tip()) {
-        return false;
-    }
-
-    // searchtree3 a (Node left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
-}
-
-template<typename T1>
-tree<T1> inserttree(const T1 &arg1, const tree<T1> &arg2) {
-    // inserttree a Tip= Node Tip a Tip
-    if (arg2.is_Tip()) {
-        auto a = arg1;
-        auto temp0 = tree<T1>::Node(
-            tree<T1>::Tip(),
-            std::move(a),
-            tree<T1>::Tip()
-        );
-        return temp0;
-    }
-
-    // inserttree a (Node left x right) = (if a\<le>x then (Node (inserttree a left) x right)  ...
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    tree<T1> temp0;
-    if (a <= x) {
-        auto temp1 = tree<T1>::Node(
-            inserttree(std::move(a), std::move(left)),
-            std::move(x),
-            std::move(right)
-        );
-        temp0 = std::move(temp1);
-    } else {
-        auto temp2 = tree<T1>::Node(
-            std::move(left),
-            std::move(x),
-            inserttree(std::move(a), std::move(right))
-        );
-        temp0 = std::move(temp2);
-    }
-    return temp0;
-}
-
-template<typename T1>
-T1 rightest(const tree<T1> &arg1) {
-    // rightest (Node left x right) = (if right=Tip then x  ...
-    auto x = arg1.as_Node().p2();
-    auto right = arg1.as_Node().p3();
-    T1 temp0;
-    if (right.is_Tip()) {
-        temp0 = std::move(x);
-    } else {
-        temp0 = rightest(std::move(right));
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> rightestleft(const tree<T1> &arg1) {
-    // rightestleft Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // rightestleft (Node left x right) =(if right=Tip then left  ...
-    auto left = arg1.as_Node().p1();
-    auto right = arg1.as_Node().p3();
-    tree<T1> temp0;
-    if (right.is_Tip()) {
-        temp0 = std::move(left);
-    } else {
-        temp0 = rightestleft(std::move(right));
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> deltreeroot(const tree<T1> &arg1) {
-    // deltreeroot Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // deltreeroot (Node left x right) =(if right=Tip then left else if left=Tip then right else(Node (rightestleft left)(rightest left)right ) )
-    auto left = arg1.as_Node().p1();
-    auto right = arg1.as_Node().p3();
-    tree<T1> temp0;
-    if (right.is_Tip()) {
-        temp0 = std::move(left);
-    } else {
-        tree<T1> temp1;
-        if (left.is_Tip()) {
-            temp1 = std::move(right);
-        } else {
-            auto temp2 = left;
-            auto temp3 = left;
-            auto temp4 = tree<T1>::Node(
-                rightestleft(std::move(temp2)),
-                rightest(std::move(temp3)),
-                std::move(right)
-            );
-            temp1 = std::move(temp4);
-        }
-        temp0 = std::move(temp1);
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> deltree(const T1 &arg1, const tree<T1> &arg2) {
-    // deltree a Tip = Tip
-    if (arg2.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // deltree a (Node left x right) =( if a=x then(deltreeroot(Node left x right)) ...
-    auto a = arg1;
-    auto left = arg2.as_Node().p1();
-    auto x = arg2.as_Node().p2();
-    auto right = arg2.as_Node().p3();
-    tree<T1> temp0;
-    if (a == x) {
-        auto temp1 = tree<T1>::Node(
-            std::move(left),
-            std::move(x),
-            std::move(right)
-        );
-        temp0 = deltreeroot(std::move(temp1));
-    } else {
-        tree<T1> temp2;
-        if (a < x) {
-            auto temp3 = tree<T1>::Node(
-                deltree(std::move(a), std::move(left)),
-                std::move(x),
-                std::move(right)
-            );
-            temp2 = std::move(temp3);
-        } else {
-            auto temp4 = tree<T1>::Node(
-                std::move(left),
-                std::move(x),
-                deltree(std::move(a), std::move(right))
-            );
-            temp2 = std::move(temp4);
-        }
-        temp0 = std::move(temp2);
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> changetree(const T1 &arg1, const T1 &arg2, const tree<T1> &arg3) {
-    // changetree a b Tip = Tip
-    if (arg3.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // changetree a b (Node left x right) = ( if (a=x) then (Node left b right) ...
-    auto a = arg1;
-    auto b = arg2;
-    auto left = arg3.as_Node().p1();
-    auto x = arg3.as_Node().p2();
-    auto right = arg3.as_Node().p3();
-    tree<T1> temp0;
-    if (a == x) {
-        auto temp1 = tree<T1>::Node(
-            std::move(left),
-            std::move(b),
-            std::move(right)
-        );
-        temp0 = std::move(temp1);
-    } else {
-        tree<T1> temp2;
-        if (a < x) {
-            auto temp3 = tree<T1>::Node(
-                changetree(std::move(a), std::move(b), std::move(left)),
-                std::move(x),
-                std::move(right)
-            );
-            temp2 = std::move(temp3);
-        } else {
-            auto temp4 = tree<T1>::Node(
-                std::move(left),
-                std::move(x),
-                changetree(std::move(a), std::move(b), std::move(right))
-            );
-            temp2 = std::move(temp4);
-        }
-        temp0 = std::move(temp2);
-    }
-    return temp0;
-}
-
-}
-namespace defi_recu{
-
-template<typename T1>
-bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
+bool searchtree1(const T1 &arg1, const stree<T1> &arg2) {
     auto impl = [&]() -> bool {
-        // searchtree1 a Tip=False
-        if (arg2.is_Tip()) {
+        // searchtree1 a sTip=False
+        if (arg2.is_sTip()) {
             return false;
         }
 
-        // searchtree1 a (Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+        // searchtree1 a (sNode left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
         auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
+        auto left = arg2.as_sNode().p1();
+        auto x = arg2.as_sNode().p2();
+        auto right = arg2.as_sNode().p3();
         return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
     };
 
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
+    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
     auto args = std::make_tuple(arg1, arg2);
     auto it = cache.find(args);
     return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
 
 template<typename T1>
-bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
+bool searchtree2(const T1 &arg1, const stree<T1> &arg2) {
     auto impl = [&]() -> bool {
-        // searchtree2 a Tip=False
-        if (arg2.is_Tip()) {
+        // searchtree2 a sTip=False
+        if (arg2.is_sTip()) {
             return false;
         }
 
-        // searchtree2 a (Node left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
+        // searchtree2 a (sNode left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
         auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
+        auto left = arg2.as_sNode().p1();
+        auto x = arg2.as_sNode().p2();
+        auto right = arg2.as_sNode().p3();
         return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
     };
 
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
+    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
     auto args = std::make_tuple(arg1, arg2);
     auto it = cache.find(args);
     return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
 
 template<typename T1>
-bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
+bool searchtree3(const T1 &arg1, const stree<T1> &arg2) {
     auto impl = [&]() -> bool {
-        // searchtree3 a Tip=False
-        if (arg2.is_Tip()) {
+        // searchtree3 a sTip=False
+        if (arg2.is_sTip()) {
             return false;
         }
 
-        // searchtree3 a (Node left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
+        // searchtree3 a (sNode left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
         auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
+        auto left = arg2.as_sNode().p1();
+        auto x = arg2.as_sNode().p2();
+        auto right = arg2.as_sNode().p3();
         return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
     };
 
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
+    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
     auto args = std::make_tuple(arg1, arg2);
     auto it = cache.find(args);
     return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
 
 template<typename T1>
-tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
-    // inserttree a Tip= Node Tip a Tip
-    if (arg2.is_Tip()) {
+stree<T1> inserttree(T1 arg1, stree<T1> arg2) {
+    // inserttree a sTip= sNode sTip a sTip
+    if (arg2.is_sTip()) {
         auto a = std::move(arg1);
-        auto temp0 = tree<T1>::Node(
-            tree<T1>::Tip(),
+        auto temp0 = stree<T1>::sNode(
+            stree<T1>::sTip(),
             std::move(a),
-            tree<T1>::Tip()
+            stree<T1>::sTip()
         );
         return temp0;
     }
 
-    // inserttree a (Node left x right) = (if a\<le>x then (Node (inserttree a left) x right)  ...
+    // inserttree a (sNode left x right) = (if a\<le>x then (sNode (inserttree a left) x right)  ...
     auto a = std::move(arg1);
-    auto left = std::move(*arg2.as_Node().p1_);
-    auto x = std::move(arg2.as_Node().p2_);
-    auto right = std::move(*arg2.as_Node().p3_);
-    tree<T1> temp0;
+    auto left = std::move(*arg2.as_sNode().p1_);
+    auto x = std::move(arg2.as_sNode().p2_);
+    auto right = std::move(*arg2.as_sNode().p3_);
+    stree<T1> temp0;
     if (a <= x) {
-        auto temp1 = tree<T1>::Node(
+        auto temp1 = stree<T1>::sNode(
             inserttree(std::move(a), std::move(left)),
             std::move(x),
             std::move(right)
         );
         temp0 = std::move(temp1);
     } else {
-        auto temp2 = tree<T1>::Node(
+        auto temp2 = stree<T1>::sNode(
             std::move(left),
             std::move(x),
             inserttree(std::move(a), std::move(right))
@@ -2145,12 +2515,12 @@ tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
 }
 
 template<typename T1>
-T1 rightest(tree<T1> arg1) {
-    // rightest (Node left x right) = (if right=Tip then x  ...
-    auto x = std::move(arg1.as_Node().p2_);
-    auto right = std::move(*arg1.as_Node().p3_);
+T1 rightest(stree<T1> arg1) {
+    // rightest (sNode left x right) = (if right=sTip then x  ...
+    auto x = std::move(arg1.as_sNode().p2_);
+    auto right = std::move(*arg1.as_sNode().p3_);
     T1 temp0;
-    if (right.is_Tip()) {
+    if (right.is_sTip()) {
         temp0 = std::move(x);
     } else {
         temp0 = rightest(std::move(right));
@@ -2159,17 +2529,17 @@ T1 rightest(tree<T1> arg1) {
 }
 
 template<typename T1>
-tree<T1> rightestleft(tree<T1> arg1) {
-    // rightestleft Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
+stree<T1> rightestleft(stree<T1> arg1) {
+    // rightestleft sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
     }
 
-    // rightestleft (Node left x right) =(if right=Tip then left  ...
-    auto left = std::move(*arg1.as_Node().p1_);
-    auto right = std::move(*arg1.as_Node().p3_);
-    tree<T1> temp0;
-    if (right.is_Tip()) {
+    // rightestleft (sNode left x right) =(if right=sTip then left  ...
+    auto left = std::move(*arg1.as_sNode().p1_);
+    auto right = std::move(*arg1.as_sNode().p3_);
+    stree<T1> temp0;
+    if (right.is_sTip()) {
         temp0 = std::move(left);
     } else {
         temp0 = rightestleft(std::move(right));
@@ -2178,26 +2548,26 @@ tree<T1> rightestleft(tree<T1> arg1) {
 }
 
 template<typename T1>
-tree<T1> deltreeroot(const tree<T1> &arg1) {
-    // deltreeroot Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
+stree<T1> deltreeroot(const stree<T1> &arg1) {
+    // deltreeroot sTip=sTip
+    if (arg1.is_sTip()) {
+        return stree<T1>::sTip();
     }
 
-    // deltreeroot (Node left x right) =(if right=Tip then left else if left=Tip then right else(Node (rightestleft left)(rightest left)right ) )
-    auto left = arg1.as_Node().p1();
-    auto right = arg1.as_Node().p3();
-    tree<T1> temp0;
-    if (right.is_Tip()) {
+    // deltreeroot (sNode left x right) =(if right=sTip then left else if left=sTip then right else(sNode (rightestleft left)(rightest left)right ) )
+    auto left = arg1.as_sNode().p1();
+    auto right = arg1.as_sNode().p3();
+    stree<T1> temp0;
+    if (right.is_sTip()) {
         temp0 = std::move(left);
     } else {
-        tree<T1> temp1;
-        if (left.is_Tip()) {
+        stree<T1> temp1;
+        if (left.is_sTip()) {
             temp1 = std::move(right);
         } else {
             auto temp2 = left;
             auto temp3 = left;
-            auto temp4 = tree<T1>::Node(
+            auto temp4 = stree<T1>::sNode(
                 rightestleft(std::move(temp2)),
                 rightest(std::move(temp3)),
                 std::move(right)
@@ -2210,36 +2580,36 @@ tree<T1> deltreeroot(const tree<T1> &arg1) {
 }
 
 template<typename T1>
-tree<T1> deltree(T1 arg1, tree<T1> arg2) {
-    // deltree a Tip = Tip
-    if (arg2.is_Tip()) {
-        return tree<T1>::Tip();
+stree<T1> deltree(T1 arg1, stree<T1> arg2) {
+    // deltree a sTip = sTip
+    if (arg2.is_sTip()) {
+        return stree<T1>::sTip();
     }
 
-    // deltree a (Node left x right) =( if a=x then(deltreeroot(Node left x right)) ...
+    // deltree a (sNode left x right) =( if a=x then(deltreeroot(sNode left x right)) ...
     auto a = std::move(arg1);
-    auto left = std::move(*arg2.as_Node().p1_);
-    auto x = std::move(arg2.as_Node().p2_);
-    auto right = std::move(*arg2.as_Node().p3_);
-    tree<T1> temp0;
+    auto left = std::move(*arg2.as_sNode().p1_);
+    auto x = std::move(arg2.as_sNode().p2_);
+    auto right = std::move(*arg2.as_sNode().p3_);
+    stree<T1> temp0;
     if (a == x) {
-        auto temp1 = tree<T1>::Node(
+        auto temp1 = stree<T1>::sNode(
             std::move(left),
             std::move(x),
             std::move(right)
         );
         temp0 = deltreeroot(std::move(temp1));
     } else {
-        tree<T1> temp2;
+        stree<T1> temp2;
         if (a < x) {
-            auto temp3 = tree<T1>::Node(
+            auto temp3 = stree<T1>::sNode(
                 deltree(std::move(a), std::move(left)),
                 std::move(x),
                 std::move(right)
             );
             temp2 = std::move(temp3);
         } else {
-            auto temp4 = tree<T1>::Node(
+            auto temp4 = stree<T1>::sNode(
                 std::move(left),
                 std::move(x),
                 deltree(std::move(a), std::move(right))
@@ -2252,37 +2622,37 @@ tree<T1> deltree(T1 arg1, tree<T1> arg2) {
 }
 
 template<typename T1>
-tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
-    // changetree a b Tip = Tip
-    if (arg3.is_Tip()) {
-        return tree<T1>::Tip();
+stree<T1> changetree(T1 arg1, T1 arg2, stree<T1> arg3) {
+    // changetree a b sTip = sTip
+    if (arg3.is_sTip()) {
+        return stree<T1>::sTip();
     }
 
-    // changetree a b (Node left x right) = ( if (a=x) then (Node left b right) ...
+    // changetree a b (sNode left x right) = ( if (a=x) then (sNode left b right) ...
     auto a = std::move(arg1);
     auto b = std::move(arg2);
-    auto left = std::move(*arg3.as_Node().p1_);
-    auto x = std::move(arg3.as_Node().p2_);
-    auto right = std::move(*arg3.as_Node().p3_);
-    tree<T1> temp0;
+    auto left = std::move(*arg3.as_sNode().p1_);
+    auto x = std::move(arg3.as_sNode().p2_);
+    auto right = std::move(*arg3.as_sNode().p3_);
+    stree<T1> temp0;
     if (a == x) {
-        auto temp1 = tree<T1>::Node(
+        auto temp1 = stree<T1>::sNode(
             std::move(left),
             std::move(b),
             std::move(right)
         );
         temp0 = std::move(temp1);
     } else {
-        tree<T1> temp2;
+        stree<T1> temp2;
         if (a < x) {
-            auto temp3 = tree<T1>::Node(
+            auto temp3 = stree<T1>::sNode(
                 changetree(std::move(a), std::move(b), std::move(left)),
                 std::move(x),
                 std::move(right)
             );
             temp2 = std::move(temp3);
         } else {
-            auto temp4 = tree<T1>::Node(
+            auto temp4 = stree<T1>::sNode(
                 std::move(left),
                 std::move(x),
                 changetree(std::move(a), std::move(b), std::move(right))
@@ -2294,263 +2664,9 @@ tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
     return temp0;
 }
 
-}
-namespace defi_hand{
-
-template<typename T1>
-bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree1 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
-
-        // searchtree1 a (Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
-    };
-
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
-}
-
-template<typename T1>
-bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree2 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
-
-        // searchtree2 a (Node left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
-    };
-
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
-}
-
-template<typename T1>
-bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree3 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
-
-        // searchtree3 a (Node left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
-    };
-
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
-}
-
-template<typename T1>
-tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
-    // inserttree a Tip= Node Tip a Tip
-    if (arg2.is_Tip()) {
-        auto a = std::move(arg1);
-        auto temp0 = tree<T1>::Node(
-            tree<T1>::Tip(),
-            std::move(a),
-            tree<T1>::Tip()
-        );
-        return temp0;
-    }
-
-    // inserttree a (Node left x right) = (if a\<le>x then (Node (inserttree a left) x right)  ...
-    auto a = std::move(arg1);
-    auto left = std::move(*arg2.as_Node().p1_);
-    auto x = std::move(arg2.as_Node().p2_);
-    auto right = std::move(*arg2.as_Node().p3_);
-    tree<T1> temp0;
-    if (a <= x) {
-        auto temp1 = tree<T1>::Node(
-            inserttree(std::move(a), std::move(left)),
-            std::move(x),
-            std::move(right)
-        );
-        temp0 = std::move(temp1);
-    } else {
-        auto temp2 = tree<T1>::Node(
-            std::move(left),
-            std::move(x),
-            inserttree(std::move(a), std::move(right))
-        );
-        temp0 = std::move(temp2);
-    }
-    return temp0;
-}
-
-template<typename T1>
-T1 rightest(tree<T1> arg1) {
-    // rightest (Node left x right) = (if right=Tip then x  ...
-    auto x = std::move(arg1.as_Node().p2_);
-    auto right = std::move(*arg1.as_Node().p3_);
-    T1 temp0;
-    if (right.is_Tip()) {
-        temp0 = std::move(x);
-    } else {
-        temp0 = rightest(std::move(right));
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> rightestleft(tree<T1> arg1) {
-    // rightestleft Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // rightestleft (Node left x right) =(if right=Tip then left  ...
-    auto left = std::move(*arg1.as_Node().p1_);
-    auto right = std::move(*arg1.as_Node().p3_);
-    tree<T1> temp0;
-    if (right.is_Tip()) {
-        temp0 = std::move(left);
-    } else {
-        temp0 = rightestleft(std::move(right));
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> deltreeroot(const tree<T1> &arg1) {
-    // deltreeroot Tip=Tip
-    if (arg1.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // deltreeroot (Node left x right) =(if right=Tip then left else if left=Tip then right else(Node (rightestleft left)(rightest left)right ) )
-    auto left = arg1.as_Node().p1();
-    auto right = arg1.as_Node().p3();
-    tree<T1> temp0;
-    if (right.is_Tip()) {
-        temp0 = std::move(left);
-    } else {
-        tree<T1> temp1;
-        if (left.is_Tip()) {
-            temp1 = std::move(right);
-        } else {
-            auto temp2 = left;
-            auto temp3 = left;
-            auto temp4 = tree<T1>::Node(
-                rightestleft(std::move(temp2)),
-                rightest(std::move(temp3)),
-                std::move(right)
-            );
-            temp1 = std::move(temp4);
-        }
-        temp0 = std::move(temp1);
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> deltree(T1 arg1, tree<T1> arg2) {
-    // deltree a Tip = Tip
-    if (arg2.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // deltree a (Node left x right) =( if a=x then(deltreeroot(Node left x right)) ...
-    auto a = std::move(arg1);
-    auto left = std::move(*arg2.as_Node().p1_);
-    auto x = std::move(arg2.as_Node().p2_);
-    auto right = std::move(*arg2.as_Node().p3_);
-    tree<T1> temp0;
-    if (a == x) {
-        auto temp1 = tree<T1>::Node(
-            std::move(left),
-            std::move(x),
-            std::move(right)
-        );
-        temp0 = deltreeroot(std::move(temp1));
-    } else {
-        tree<T1> temp2;
-        if (a < x) {
-            auto temp3 = tree<T1>::Node(
-                deltree(std::move(a), std::move(left)),
-                std::move(x),
-                std::move(right)
-            );
-            temp2 = std::move(temp3);
-        } else {
-            auto temp4 = tree<T1>::Node(
-                std::move(left),
-                std::move(x),
-                deltree(std::move(a), std::move(right))
-            );
-            temp2 = std::move(temp4);
-        }
-        temp0 = std::move(temp2);
-    }
-    return temp0;
-}
-
-template<typename T1>
-tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
-    // changetree a b Tip = Tip
-    if (arg3.is_Tip()) {
-        return tree<T1>::Tip();
-    }
-
-    // changetree a b (Node left x right) = ( if (a=x) then (Node left b right) ...
-    auto a = std::move(arg1);
-    auto b = std::move(arg2);
-    auto left = std::move(*arg3.as_Node().p1_);
-    auto x = std::move(arg3.as_Node().p2_);
-    auto right = std::move(*arg3.as_Node().p3_);
-    tree<T1> temp0;
-    if (a == x) {
-        auto temp1 = tree<T1>::Node(
-            std::move(left),
-            std::move(b),
-            std::move(right)
-        );
-        temp0 = std::move(temp1);
-    } else {
-        tree<T1> temp2;
-        if (a < x) {
-            auto temp3 = tree<T1>::Node(
-                changetree(std::move(a), std::move(b), std::move(left)),
-                std::move(x),
-                std::move(right)
-            );
-            temp2 = std::move(temp3);
-        } else {
-            auto temp4 = tree<T1>::Node(
-                std::move(left),
-                std::move(x),
-                changetree(std::move(a), std::move(b), std::move(right))
-            );
-            temp2 = std::move(temp4);
-        }
-        temp0 = std::move(temp2);
-    }
-    return temp0;
-}
 
 }
+
 
 
 
