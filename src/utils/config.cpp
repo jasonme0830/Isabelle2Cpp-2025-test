@@ -18,10 +18,9 @@ map<string, int> func_map = {
   {"test_move", 12},
   
   // base rule
-  {"Merge", 21},        {"sorttree", 62},
-  {"MergeSort", 22},    
-  {"bs", 24},           
-  {"fib", 25}
+  {"MergeSort", 22},   {"sorttree", 62},
+  {"bs", 24},          {"tolist", 63},
+  {"fib", 25},         {"tree_move", 64}
 
 };
 
