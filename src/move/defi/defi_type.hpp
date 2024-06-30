@@ -22,9 +22,7 @@ class snat {
         bool operator!=(const _sZero &) const { return false; }
         bool operator<(const _sZero &) const { return false; }
         bool operator>(const _sZero &) const { return false; }
-        bool operator<=(const _sZero &) const { 
-            cout<<" sZero <="<<endl;
-            return true; }
+        bool operator<=(const _sZero &) const { return true; }
         bool operator>=(const _sZero &) const { return true; }
     };
     struct _sSuc {
@@ -57,44 +55,44 @@ class snat {
             return *this;
         }
         
-        bool operator==(const _sZero &rhs) const {
-            return false;
-        }
+        // bool operator==(const _sZero &rhs) const {
+        //     return false;
+        // }
         bool operator==(const _sSuc &rhs) const {
             return (std::tie(*p1_) == std::tie(*rhs.p1_));
         }
 
-        bool operator!=(const _sZero &rhs) const {
-            return true;
-        }
+        // bool operator!=(const _sZero &rhs) const {
+        //     return true;
+        // }
         bool operator!=(const _sSuc &rhs) const {
             return !(std::tie(*p1_) == std::tie(*rhs.p1_));
         }
         
-        bool operator<(const _sZero &rhs) const {
-            return false;
-        }
+        // bool operator<(const _sZero &rhs) const {
+        //     return false;
+        // }
         bool operator<(const _sSuc &rhs) const {
-            return std::tie(*p1_) < std::tie(*rhs.p1_);
+            return (std::tie(*p1_) < std::tie(*rhs.p1_));
         }
         
-        bool operator>(const _sZero &rhs) const {
-            return true;
-        }
+        // bool operator>(const _sZero &rhs) const {
+        //     return true;
+        // }
         bool operator>(const _sSuc &rhs) const {
-            return std::tie(*rhs.p1_) < std::tie(*p1_);
+            return (std::tie(*rhs.p1_) < std::tie(*p1_));
         }
         
-        bool operator<=(const _sZero &rhs) const {
-            return false;
-        }
+        // bool operator<=(const _sZero &rhs) const {
+        //     return false;
+        // }
         bool operator<=(const _sSuc &rhs) const {
             return (std::tie(*p1_) <= std::tie(*rhs.p1_));
         }
         
-        bool operator>=(const _sZero &rhs) const {
-            return true;
-        }
+        // bool operator>=(const _sZero &rhs) const {
+        //     return true;
+        // }
         bool operator>=(const _sSuc &rhs) const {
             return (std::tie(*p1_) >= std::tie(*rhs.p1_));
         }
