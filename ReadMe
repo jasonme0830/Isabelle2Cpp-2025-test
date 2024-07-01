@@ -1,2 +1,66 @@
-## Excute
+## Excute style
 bin/main --base-defi --data-small --func FUNCNAME
+
+## true case
+bin/main --base-defi --data-small --func AddListHead
+bin/main --base-defi --data-small --func AddListTail
+bin/main --base-defi --data-small --func AddListI
+bin/main --base-defi --data-small --func DelListHead
+bin/main --base-defi --data-small --func DelListTail
+bin/main --base-defi --data-small --func DelListI
+bin/main --base-defi --data-small --func ChangeList
+bin/main --base-defi --data-small --func SearchList
+bin/main --base-defi --data-small --func AppList
+bin/main --base-defi --data-small --func ReverseList
+bin/main --base-defi --data-small --func TestListMove
+bin/main --base-defi --data-small --func TestListFunc
+bin/main --base-defi --data-small --func 
+
+
+bin/main --base-defi --data-small --func SearchTree1               //2
+bin/main --base-defi --data-small --func InsertTree
+bin/main --base-defi --data-small --func RightestTree
+bin/main --base-defi --data-small --func RightestleftTree
+bin/main --base-defi --data-small --func DelTreeRoot
+bin/main --base-defi --data-small --func DelTree
+bin/main --base-defi --data-small --func ChangeTree
+bin/main --base-defi --data-small --func SearchTree2               //2            
+bin/main --base-defi --data-small --func SearchTree3               //2
+bin/main --base-defi --data-small --func TestTreeFunc
+bin/main --base-defi --data-small --func TestTreeType
+bin/main --base-defi --data-small --func 
+
+
+bin/main --data-small --func addLHead
+bin/main --data-small --func addLTail
+bin/main --data-small --func addLI
+bin/main --data-small --func delLHead
+bin/main --data-small --func delLTail
+bin/main --data-small --func delLI
+bin/main --data-small --func changeL
+bin/main --data-small --func searchL
+bin/main --data-small --func appL
+bin/main --data-small --func reverseL
+bin/main --data-small --func mergeSortL
+bin/main --data-small --func bs
+bin/main --data-small --func fib
+bin/main --data-small --func testLFunc
+bin/main --data-small --func testLMove
+bin/main --data-small --func 
+
+
+bin/main --data-small --func searchT1
+bin/main --data-small --func insertT
+bin/main --data-small --func rightestT
+bin/main --data-small --func rightestleftT
+bin/main --data-small --func delTroot
+bin/main --data-small --func delT
+bin/main --data-small --func changeT
+bin/main --data-small --func searchT2
+bin/main --data-small --func searchT3
+bin/main --data-small --func sortT
+bin/main --data-small --func tolistT
+bin/main --data-small --func testTFunc
+bin/main --data-small --func testTCopy
+bin/main --data-small --func treeMove
+bin/main --data-small --func 
