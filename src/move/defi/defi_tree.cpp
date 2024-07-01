@@ -160,30 +160,60 @@ DefiTree::test_type()
     cout<<"4<=3? "<< (defi_recu::snatofnat(4) <= defi_recu::snatofnat(3))<<endl;
     cout<<endl;
 
-    cout<<"10<10? "<< (defi_recu::snatofnat(10) < defi_recu::snatofnat(10))<<endl;
-    cout<<"20<20? "<< (defi_recu::snatofnat(20) < defi_recu::snatofnat(20))<<endl;
-    cout<<"22<22? "<< (defi_recu::snatofnat(22) < defi_recu::snatofnat(22))<<endl;
-    cout<<"24<24? "<< (defi_recu::snatofnat(24) < defi_recu::snatofnat(24))<<endl;
-    cout<<"26<26? "<< (defi_recu::snatofnat(26) < defi_recu::snatofnat(26))<<endl;
-    cout<<"28<28? "<< (defi_recu::snatofnat(28) < defi_recu::snatofnat(28))<<endl;
-    cout<<"30<30? "<< (defi_recu::snatofnat(30) < defi_recu::snatofnat(30))<<endl;
+    std::cout << std::fixed << std::setprecision(float_size);
+    std::chrono::_V2::system_clock::time_point copy_start, copy_end;
+    std::chrono::duration<double> copy_elapsed;
+    double copy_seconds;
 
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_10 = (defi_recu::snatofnat(10) < defi_recu::snatofnat(10));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 10<10? " << res_10 << "  time: " << copy_seconds << " s "<<endl;
 
-    // snat copy_6 = snat_6;
-    // cout<<"copy 6: "<< defi_recu::natofsnat(snat_6)<<endl;
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_20 = (defi_recu::snatofnat(20) < defi_recu::snatofnat(20));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 20<20? " << res_20 << "  time: " << copy_seconds << " s "<<endl;
 
-    // std::deque<std::uint64_t> num_deque = generateRandomNumbers(50, 25);
-    // // std::deque<std::uint64_t> num_deque = {2, 12, 12, 36, 36, 48, 48};
-    // checkRandomDeque(num_deque);
-    // stree<snat> init_tree = stree<snat>::sTip();
-    // for(size_t i=0; i<num_deque.size(); i++){
-    //     snat temp = defi_recu::snatofnat(num_deque[i]);
-    //     init_tree = defi_recu::inserttree(temp, init_tree);
-    // }
-    // cout<<endl;
-    // stree<snat> copy_tree = init_tree;
-    // print_tree(init_tree);  cout<<endl;
-    // print_tree(copy_tree);  cout<<endl;
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_22 = (defi_recu::snatofnat(22) < defi_recu::snatofnat(22));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 22<22? " << res_22 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_24 = (defi_recu::snatofnat(24) < defi_recu::snatofnat(24));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 24<24? " << res_24 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_26 = (defi_recu::snatofnat(26) < defi_recu::snatofnat(26));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 26<26? " << res_26 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_28 = (defi_recu::snatofnat(28) < defi_recu::snatofnat(28));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 28<28? " << res_28 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_30 = (defi_recu::snatofnat(30) < defi_recu::snatofnat(30));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 30<30? " << res_30 << "  time: " << copy_seconds << " s "<<endl;
+
 
 }
 
