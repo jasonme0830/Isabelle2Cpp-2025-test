@@ -194,9 +194,8 @@ class tree {
 class RuleList{
 
   bool copy;
-  bool linklist;
-  int float_size = 10;
-  int deque_max = 50;
+  int float_size;
+  int deque_max;
   
   template<typename T1>
   void print_list(const std::deque<T1> &);
@@ -208,9 +207,10 @@ class RuleList{
 
 public:
   RuleList(){
-      copy = false;
-      linklist = false;
-  }
+        copy = false;
+        float_size = theConfig.get_float();
+        deque_max = theConfig.get_dequeMax();
+    }
 
   void test_array(int);
   void test_deque_move(int);
@@ -234,9 +234,8 @@ public:
 class RuleTree{
 
     bool copy;
-    bool linklist;
-    int float_size = 10;
-    int deque_max = 50;
+    int float_size;
+    int deque_max;
 
     void print_tree(const tree<uint64_t> &);
     tree<uint64_t> receive_tree(tree<uint64_t>);
@@ -247,7 +246,8 @@ class RuleTree{
 public:
     RuleTree(){
         copy = false;
-        linklist = false;
+        float_size = theConfig.get_float();
+        deque_max = theConfig.get_dequeMax();
     }
 
     void test_copy();

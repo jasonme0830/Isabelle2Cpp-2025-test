@@ -17,6 +17,9 @@ public:
   bool get_data() { return data_small_; }
   int get_func() { return func_num_; }
 
+  // for func set param
+  int get_float() { return float_size; }
+  int get_dequeMax() { return deque_max; }
   
 public:
   // set theConfig var
@@ -26,6 +29,10 @@ public:
   // all func param
   void trans_func(string);
 
+  // for func set param
+  void set_float(int value) { float_size = value; }
+  void set_dequeMax(int value) { deque_max = value; }
+
 private:
 
   // options for choose model
@@ -34,6 +41,10 @@ private:
   bool data_small_;
   // options for choose functions
   int func_num_;
+
+  // for func params
+  int float_size;
+  int deque_max;
 
 };
 

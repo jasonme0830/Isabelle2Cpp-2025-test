@@ -534,8 +534,8 @@ class DefiList{
 
   bool copy;
   bool linklist;
-  int float_size = 10;
-  int deque_max = 100;
+  int float_size;
+  int deque_max;
   
   void print_list(const slist<snat> &);
   slist<snat> receive_deque(slist<snat>);
@@ -546,8 +546,9 @@ class DefiList{
 
 public:
   DefiList(){
-      copy = false;
-      linklist = false;
+        copy = false;
+        float_size = theConfig.get_float();
+        deque_max = theConfig.get_dequeMax();
   }
 
   void test_array(int);
@@ -570,9 +571,8 @@ public:
 class DefiTree{
 
   bool copy;
-  bool linklist;
-  int float_size = 10;
-  int deque_max = 20;
+  int float_size;
+  int deque_max;
 
   std::deque<std::uint64_t> generateRandomNumbers(int, int);
   void checkRandomDeque(const deque<uint64_t>&);
@@ -582,12 +582,12 @@ class DefiTree{
 
 public:
   DefiTree(){
-      copy = false;
-      linklist = false;
+        copy = false;
+        float_size = theConfig.get_float();
+        deque_max = theConfig.get_dequeMax();
   }
 
-  void test_tree(int);
-  void test_tree_func();
+  void test_tree_func(int);
   void test_type();
 
   void test_tree_search(int);

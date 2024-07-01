@@ -55,18 +55,20 @@ DefiTree::print_tree(const stree<snat> &tree)
     print_tree(tree.as_sNode().p3());
 }
 
+
 void
-DefiTree::test_tree(int deque_size)
+DefiTree::test_tree_func(int deque_size)
 {
-    //测试move功能没有问题
     std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
-    // checkRandomDeque(num_deque);
+    checkRandomDeque(num_deque);
     stree<snat> init_tree = stree<snat>::sTip();
-    for(std::uint64_t num : num_deque){
-        snat temp = defi_recu::snatofnat(num);
-        init_tree = defi_recu::inserttree(temp, std::move(init_tree));
+    for(size_t i=0; i<num_deque.size(); i++){
+        snat temp = defi_recu::snatofnat(num_deque[i]);
+        init_tree = defi_recu::inserttree(temp, init_tree);
     }
-    
+    cout<<endl;    print_tree(init_tree);  cout<<endl;
+
+    //测试move功能没有问题
     auto copy_start = std::chrono::high_resolution_clock::now();
         stree<snat> copy_tree = init_tree;
         // stree<snat> copy_tree_left = init_tree.as_sNode().p1();
@@ -95,19 +97,7 @@ DefiTree::test_tree(int deque_size)
     // print_tree(move_tree);   cout<<endl;
     // print_tree(copy_tree_two);   cout<<endl;
     // print_tree(move_tree_two);   cout<<endl;
-}
 
-void
-DefiTree::test_tree_func()
-{
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(10, deque_max);
-    checkRandomDeque(num_deque);
-    stree<snat> init_tree = stree<snat>::sTip();
-    for(size_t i=0; i<num_deque.size(); i++){
-        snat temp = defi_recu::snatofnat(num_deque[i]);
-        init_tree = defi_recu::inserttree(temp, init_tree);
-    }
-    cout<<endl;    print_tree(init_tree);  cout<<endl;
 
     // for searchtree1
     snat first = defi_recu::snatofnat(num_deque.back());
@@ -141,29 +131,41 @@ DefiTree::test_type()
     snat snat_7 = defi_raw::snatofnat(std::uint64_t(37));
 
     cout<<"0<0? "<< (defi_recu::snatofnat(0) < defi_recu::snatofnat(0))<<endl;
-
     cout<<"0<1? "<< (defi_recu::snatofnat(0) < defi_recu::snatofnat(1))<<endl;
-
     cout<<"1<0? "<< (defi_recu::snatofnat(1) < defi_recu::snatofnat(0))<<endl;
+    cout<<endl;
 
     cout<<"2<3? "<< (defi_recu::snatofnat(2) < defi_recu::snatofnat(3))<<endl;
-
     cout<<"3<3? "<< (defi_recu::snatofnat(3) < defi_recu::snatofnat(3))<<endl;
-
     cout<<"4<3? "<< (defi_recu::snatofnat(4) < defi_recu::snatofnat(3))<<endl;
+    cout<<endl;
+
+    cout<<"2>3? "<< (defi_recu::snatofnat(2) > defi_recu::snatofnat(3))<<endl;
+    cout<<"3>3? "<< (defi_recu::snatofnat(3) > defi_recu::snatofnat(3))<<endl;
+    cout<<"4>3? "<< (defi_recu::snatofnat(4) > defi_recu::snatofnat(3))<<endl;
+    cout<<endl;
+
+    cout<<"2==3? "<< (defi_recu::snatofnat(2) == defi_recu::snatofnat(3))<<endl;
+    cout<<"3==3? "<< (defi_recu::snatofnat(3) == defi_recu::snatofnat(3))<<endl;
+    cout<<"4==3? "<< (defi_recu::snatofnat(4) == defi_recu::snatofnat(3))<<endl;
+    cout<<endl;
+
+    cout<<"2>=3? "<< (defi_recu::snatofnat(2) >= defi_recu::snatofnat(3))<<endl;
+    cout<<"3>=3? "<< (defi_recu::snatofnat(3) >= defi_recu::snatofnat(3))<<endl;
+    cout<<"4>=3? "<< (defi_recu::snatofnat(4) >= defi_recu::snatofnat(3))<<endl;
+    cout<<endl;
+
+    cout<<"2<=3? "<< (defi_recu::snatofnat(2) <= defi_recu::snatofnat(3))<<endl;
+    cout<<"3<=3? "<< (defi_recu::snatofnat(3) <= defi_recu::snatofnat(3))<<endl;
+    cout<<"4<=3? "<< (defi_recu::snatofnat(4) <= defi_recu::snatofnat(3))<<endl;
+    cout<<endl;
 
     cout<<"10<10? "<< (defi_recu::snatofnat(10) < defi_recu::snatofnat(10))<<endl;
-
     cout<<"20<20? "<< (defi_recu::snatofnat(20) < defi_recu::snatofnat(20))<<endl;
-
     cout<<"22<22? "<< (defi_recu::snatofnat(22) < defi_recu::snatofnat(22))<<endl;
-
     cout<<"24<24? "<< (defi_recu::snatofnat(24) < defi_recu::snatofnat(24))<<endl;
-
     cout<<"26<26? "<< (defi_recu::snatofnat(26) < defi_recu::snatofnat(26))<<endl;
-
     cout<<"28<28? "<< (defi_recu::snatofnat(28) < defi_recu::snatofnat(28))<<endl;
-
     cout<<"30<30? "<< (defi_recu::snatofnat(30) < defi_recu::snatofnat(30))<<endl;
 
 

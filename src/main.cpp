@@ -133,7 +133,7 @@ void test_defi(){
                 test_tree.test_tree_search3(size);
                 break;
             case 58:
-                test_tree.test_tree_func();
+                test_tree.test_tree_func(20);
                 exit(0);
                 break;
             default:
@@ -287,6 +287,8 @@ void test_rule(){
 int main(int argc, char* argv[]){
 
     theConfig.parse_config(argc, argv);
+    theConfig.set_float(10);
+    theConfig.set_dequeMax(20);
 
     switch (theConfig.get_base())
     {
