@@ -57,44 +57,44 @@ class snat {
             return *this;
         }
         
-        // bool operator==(const _sZero &rhs) const {
-        //     return false;
-        // }
+        bool operator==(const _sZero &rhs) const {
+            return false;
+        }
         bool operator==(const _sSuc &rhs) const {
             return (std::tie(*p1_) == std::tie(*rhs.p1_));
         }
 
-        // bool operator!=(const _sZero &rhs) const {
-        //     return true;
-        // }
+        bool operator!=(const _sZero &rhs) const {
+            return true;
+        }
         bool operator!=(const _sSuc &rhs) const {
             return !(std::tie(*p1_) == std::tie(*rhs.p1_));
         }
         
-        // bool operator<(const _sZero &rhs) const {
-        //     return false;
-        // }
+        bool operator<(const _sZero &rhs) const {
+            return false;
+        }
         bool operator<(const _sSuc &rhs) const {
             return (std::tie(*p1_) < std::tie(*rhs.p1_));
         }
         
-        // bool operator>(const _sZero &rhs) const {
-        //     return true;
-        // }
+        bool operator>(const _sZero &rhs) const {
+            return true;
+        }
         bool operator>(const _sSuc &rhs) const {
             return (std::tie(*rhs.p1_) < std::tie(*p1_));
         }
         
-        // bool operator<=(const _sZero &rhs) const {
-        //     return false;
-        // }
+        bool operator<=(const _sZero &rhs) const {
+            return false;
+        }
         bool operator<=(const _sSuc &rhs) const {
             return (std::tie(*p1_) <= std::tie(*rhs.p1_));
         }
         
-        // bool operator>=(const _sZero &rhs) const {
-        //     return true;
-        // }
+        bool operator>=(const _sZero &rhs) const {
+            return true;
+        }
         bool operator>=(const _sSuc &rhs) const {
             return (std::tie(*p1_) >= std::tie(*rhs.p1_));
         }
@@ -171,7 +171,13 @@ class snat {
         return *this; 
     }
 
-    bool operator==(const snat &rhs) const { return value_ == rhs.value_; }
+    bool operator==(const snat &rhs) const { 
+        if(value_.index() == rhs.value_.index()){
+            return value_ == rhs.value_; 
+        }else{
+            return false;
+        }
+    }
 
     bool operator<(const snat &rhs) const { return value_ < rhs.value_; }
 
@@ -553,7 +559,7 @@ public:
         deque_max = theConfig.get_dequeMax();
   }
 
-  void test_array(int);
+  void test_all_func(int);
   void test_deque_move(int);
 
   void test_AddListHead(int);
@@ -589,7 +595,7 @@ public:
         deque_max = theConfig.get_dequeMax();
   }
 
-  void test_tree_func(int);
+  void test_all_func(int);
   void test_type();
 
   void test_tree_search(int);
@@ -2160,73 +2166,50 @@ snat snatofnat(std::uint64_t arg1);
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
     // AddListHead a xs = sCons a  xs
-    auto a = arg1;
-    auto xs = arg2;
-    auto temp0 = slist<T1>::sCons(
-        std::move(a),
-        std::move(xs)
-    );
-    return temp0;
+    return slist<T1>::sCons(arg1, arg2);
 }
 
 template<typename T1>
 slist<T1> AddListTail(T1 arg1, slist<T1> arg2) {
     // AddListTail a sNil =sCons a sNil
     if (arg2.is_sNil()) {
-        auto a = std::move(arg1);
-        auto temp0 = slist<T1>::sCons(
-            std::move(a),
-            slist<T1>::sNil()
-        );
-        return temp0;
+        return slist<T1>::sCons(arg1, slist<T1>::sNil());
     }
 
     // AddListTail a (sCons x xs) = sCons x  (AddListTail a xs )
-    auto a = std::move(arg1);
-    auto x = std::move(arg2.as_sCons().p1_);
-    auto xs = std::move(*arg2.as_sCons().p2_);
-    auto temp0 = slist<T1>::sCons(
-        std::move(x),
-        AddListTail(std::move(a), std::move(xs))
+    return slist<T1>::sCons(
+        arg2.as_sCons().p1_,
+        AddListTail(std::move(arg1), std::move(*arg2.as_sCons().p2_))
     );
-    return temp0;
 }
 
 template<typename T1>
 slist<T1> AddListI(snat arg1, T1 arg2, slist<T1> arg3) {
     // AddListI i a sNil = sCons a sNil
     if (arg3.is_sNil()) {
-        auto a = std::move(arg2);
-        auto temp0 = slist<T1>::sCons(
-            std::move(a),
-            slist<T1>::sNil()
-        );
-        return temp0;
+        return slist<T1>::sCons(arg2, slist<T1>::sNil());
     }
 
     // AddListI sZero a (sCons x xs) = AddListHead a (sCons x xs)
     if (arg1.is_sZero()) {
         if (arg3.is_sCons()) {
-            auto a = std::move(arg2);
             auto x = std::move(arg3.as_sCons().p1_);
             auto xs = std::move(*arg3.as_sCons().p2_);
-            auto temp0 = std::move(a);
             auto temp1 = slist<T1>::sCons(
                 std::move(x),
                 std::move(xs)
             );
-            return AddListHead(std::move(temp0), std::move(temp1));
+            return AddListHead(std::move(arg2), std::move(temp1));
         }
     }
 
     // AddListI (sSuc i) a (sCons x xs) = sCons x  (AddListI i a xs)
     auto i = std::move(*arg1.as_sSuc().p1_);
-    auto a = std::move(arg2);
     auto x = std::move(arg3.as_sCons().p1_);
     auto xs = std::move(*arg3.as_sCons().p2_);
     auto temp0 = slist<T1>::sCons(
         std::move(x),
-        AddListI(std::move(i), std::move(a), std::move(xs))
+        AddListI(std::move(i), std::move(arg2), std::move(xs))
     );
     return temp0;
 }

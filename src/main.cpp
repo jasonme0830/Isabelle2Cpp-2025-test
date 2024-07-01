@@ -98,7 +98,7 @@ void test_defi(){
                 test_list.test_deque_move(size);  //参数中使用std::move有效
                 break;
             default:
-                test_list.test_array(20);
+                test_list.test_all_func(theConfig.get_ruleFuncSize());
                 exit(0);
                 break;
             }
@@ -136,7 +136,7 @@ void test_defi(){
                 test_tree.test_tree_search3(size);
                 break;
             case 58:
-                test_tree.test_tree_func(20);
+                test_tree.test_all_func(theConfig.get_defiFuncSize());
                 exit(0);
                 break;
             default:
@@ -223,7 +223,8 @@ void test_rule(){
                 exit(0);
                 break;    
             case 38:
-                test_list.test_array(size);
+                test_list.test_all_func(theConfig.get_ruleFuncSize());
+                exit(0);
                 break;        
             default:
                 test_list.test_deque_move(size);
@@ -270,7 +271,8 @@ void test_rule(){
                 test_tree.test_tree_tolist(size);
                 break; 
             case 77:
-                test_tree.test_tree_func();
+                test_tree.test_all_func(theConfig.get_ruleFuncSize());
+                exit(0);
                 break;
             case 79:
                 test_tree.test_tree_move(size);
@@ -293,7 +295,10 @@ int main(int argc, char* argv[]){
     theConfig.set_float(10);
     theConfig.set_dequeMax(20);
     //测试模式，有输出
-    theConfig.set_testModel(true);
+    theConfig.set_testModel(false);
+
+    theConfig.set_defiFuncSize(64);
+    theConfig.set_ruleFuncSize(64);
 
     if(theConfig.get_base())
     {

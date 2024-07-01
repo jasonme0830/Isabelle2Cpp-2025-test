@@ -57,68 +57,34 @@ DefiTree::print_tree(const stree<snat> &tree)
 
 
 void
-DefiTree::test_tree_func(int deque_size)
+DefiTree::test_all_func(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
-    checkRandomDeque(num_deque);
-    stree<snat> init_tree = stree<snat>::sTip();
-    for(size_t i=0; i<num_deque.size(); i++){
-        snat temp = defi_recu::snatofnat(num_deque[i]);
-        init_tree = defi_recu::inserttree(temp, init_tree);
-    }
-    cout<<endl;    print_tree(init_tree);  cout<<endl;
+  cout<<"SearchTree1 "<<endl;
+  test_tree_search(deque_size); cout<<endl;
 
-    //测试move功能没有问题
-    auto copy_start = std::chrono::high_resolution_clock::now();
-        stree<snat> copy_tree = init_tree;
-        // stree<snat> copy_tree_left = init_tree.as_sNode().p1();
-        // stree<snat> copy_tree_two = receive_tree(copy_tree);
-    auto copy_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
-    // 将 duration 转换为秒  
-    double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
-    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+  cout<<"InsertTree "<<endl;
+  test_tree_insert(deque_size); cout<<endl;
 
-    auto move_start = std::chrono::high_resolution_clock::now();
-        stree<snat> move_tree = std::move(init_tree);
-        // stree<snat> move_tree_left = std::move(*init_tree.as_sNode().p1_);
-        // stree<snat> move_tree_two = receive_tree(std::move(move_tree));
-    auto move_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> move_elapsed = move_end - move_start;  
-    // 将 duration 转换为秒  
-    double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
-    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** move time: " << move_seconds << " s "<<endl;
+  cout<<"RightestTree "<<endl;
+  test_tree_rightest(deque_size); cout<<endl;
 
-    // print_tree(copy_tree);   cout<<endl;
-    // print_tree(move_tree);   cout<<endl;
-    // print_tree(copy_tree_two);   cout<<endl;
-    // print_tree(move_tree_two);   cout<<endl;
+  cout<<"RightestLeft "<<endl;
+  test_tree_rightestleft(deque_size); cout<<endl;
 
+  cout<<"DelTreeRoot "<<endl;
+  test_tree_delroot(deque_size); cout<<endl;
 
-    // for searchtree1
-    snat first = defi_recu::snatofnat(num_deque.back());
-    cout<<defi_recu::searchtree1(first, init_tree)<<endl;
-    // for rightest
-    cout<<"rightesst: " << defi_recu::natofsnat(defi_recu::rightest(init_tree))<<endl;
-    // for rightestleft
-    print_tree(defi_recu::rightestleft(init_tree)); cout<<endl;
-    // for deltreeroot
-    cout<<"deltreeroot: ";
-    print_tree(defi_recu::deltreeroot(init_tree)); cout<<endl;
-    // for deltree
-    cout<<"deltree: ";
-    print_tree(defi_recu::deltree(first, init_tree));   cout<<endl;
-    // for changetree
-    snat target = defi_recu::snatofnat(num_deque.back()*10);
-    print_tree(defi_recu::changetree(first, target, init_tree));    cout<<endl;
-    // for searchtree2
-    cout<<defi_recu::searchtree2(first, init_tree)<<endl;
-    // for searchtree3
-    cout<<defi_recu::searchtree3(first, init_tree)<<endl;
+  cout<<"DelTree "<<endl;
+  test_tree_delete(deque_size); cout<<endl;
+
+  cout<<"ChangeTree "<<endl;
+  test_tree_change(deque_size); cout<<endl;
+
+  cout<<"SearchTree2 "<<endl;
+  test_tree_search2(deque_size); cout<<endl;
+
+  cout<<"SearchTree3 "<<endl;
+  test_tree_search3(deque_size); cout<<endl;
 
 }
 
@@ -180,11 +146,25 @@ DefiTree::test_type()
     std::cout << "*** 20<20? " << res_20 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
+        bool res_21 = (defi_recu::snatofnat(21) < defi_recu::snatofnat(21));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 21<21? " << res_21 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
         bool res_22 = (defi_recu::snatofnat(22) < defi_recu::snatofnat(22));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
     std::cout << "*** 22<22? " << res_22 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_23 = (defi_recu::snatofnat(23) < defi_recu::snatofnat(23));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 23<23? " << res_23 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
         bool res_24 = (defi_recu::snatofnat(24) < defi_recu::snatofnat(24));
@@ -194,6 +174,13 @@ DefiTree::test_type()
     std::cout << "*** 24<24? " << res_24 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
+        bool res_25 = (defi_recu::snatofnat(25) < defi_recu::snatofnat(25));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 25<25? " << res_25 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
         bool res_26 = (defi_recu::snatofnat(26) < defi_recu::snatofnat(26));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
@@ -201,11 +188,25 @@ DefiTree::test_type()
     std::cout << "*** 26<26? " << res_26 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
+        bool res_27 = (defi_recu::snatofnat(27) < defi_recu::snatofnat(27));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 27<27? " << res_27 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
         bool res_28 = (defi_recu::snatofnat(28) < defi_recu::snatofnat(28));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
     std::cout << "*** 28<28? " << res_28 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_29 = (defi_recu::snatofnat(29) < defi_recu::snatofnat(29));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 29<29? " << res_29 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
         bool res_30 = (defi_recu::snatofnat(30) < defi_recu::snatofnat(30));

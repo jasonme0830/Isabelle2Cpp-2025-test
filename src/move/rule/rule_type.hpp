@@ -214,7 +214,7 @@ public:
         deque_max = theConfig.get_dequeMax();
     }
 
-  void test_array(int);
+  void test_all_func(int);
   void test_deque_move(int);
 
   void test_AddListHead(int);
@@ -254,6 +254,7 @@ public:
         deque_max = theConfig.get_dequeMax();
     }
 
+    void test_all_func(int);
     void test_copy();
     void test_tree_move(int);
 
@@ -266,8 +267,6 @@ public:
     void test_tree_change(int);
     void test_tree_search2(int);
     void test_tree_search3(int);
-    void test_tree_func();
-
     void test_tree_tolist(int);
     void test_tree_sort(int);
 };

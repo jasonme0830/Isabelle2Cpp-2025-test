@@ -68,19 +68,6 @@ RuleTree::print_tree(const tree<uint64_t> &tree)
 void
 RuleTree::test_copy()
 {
-    deque<uint64_t> num_deque = generateRandomNumbers(50, 50);
-    // checkRandomDeque(num_deque);
-    tree<uint64_t> init_tree = tree<uint64_t>::Tip();
-    for(size_t i=0;i<num_deque.size();i++){
-        init_tree = rule_recu::inserttree(num_deque[i], init_tree);
-    }
-    print_tree(init_tree);
-
-
-}
-
-void
-RuleTree::test_tree_func(){
     //证明copy功能没有问题
     tree<uint64_t> init_tree = tree<uint64_t>::Tip();
 
@@ -112,6 +99,42 @@ RuleTree::test_tree_func(){
     // print_tree(left_func_tree);
     // print_tree(copy_tree);
 
+}
+
+void
+RuleTree::test_all_func(int deque_size){
+    cout<<"search1 "<<endl;
+    test_tree_search1(deque_size);  cout<<endl;
+
+    cout<<"insert "<<endl;
+    test_tree_insert(deque_size);  cout<<endl;
+
+    cout<<"rightest "<<endl;
+    test_tree_rightest(deque_size);  cout<<endl;
+
+    cout<<"rightestleft "<<endl;
+    test_tree_rightestleft(deque_size);  cout<<endl;
+
+    cout<<"delroot "<<endl;
+    test_tree_delroot(deque_size);  cout<<endl;
+
+    cout<<"delete "<<endl;
+    test_tree_delete(deque_size);  cout<<endl;
+
+    cout<<"change "<<endl;
+    test_tree_change(deque_size);  cout<<endl;
+
+    cout<<"search2 "<<endl;
+    test_tree_search2(deque_size);  cout<<endl;
+
+    cout<<"search3 "<<endl;
+    test_tree_search3(deque_size);  cout<<endl;
+
+    cout<<"tolist "<<endl;
+    test_tree_tolist(deque_size);  cout<<endl;
+
+    cout<<"sorttree "<<endl;
+    test_tree_sort(deque_size);  cout<<endl;
 }
 
 void

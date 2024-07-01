@@ -52,51 +52,37 @@ DefiList::checkRandomDeque(const std::deque<std::uint64_t> &num_deque)
 }
 
 void
-DefiList::test_array(int deque_size){
+DefiList::test_all_func(int deque_size){
 
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
-  for(size_t i=0; i<num_deque.size();i++){
-    cout<<num_deque[i]<<" ";
-  }
-  cout<<endl;
-  for(size_t i=0; i<num_deque.size();i++){
-    auto temp = defi_recu::snatofnat(num_deque[i]);
-    auto num = defi_recu::natofsnat(temp);
-    cout<<num<<" ";
-  }
-  cout<<endl;
+  cout<<"AddListHead "<<endl;
+  test_AddListHead(deque_size); cout<<endl;
 
-  std::deque<int> one_nums = {2,9,11,23,44};
-  slist<snat> one_deque = slist<snat>::sNil(); 
-  for(size_t i=0;i<one_nums.size();i++){
-    one_deque = defi_recu::AddListTail(defi_recu::snatofnat(one_nums[i]),one_deque);
-  }
-  slist<snat> two_deque = one_deque;
+  cout<<"AddListTail "<<endl;
+  test_AddListTail(deque_size); cout<<endl;
 
-  one_deque = defi_recu::AddListHead(defi_recu::snatofnat(3), one_deque);
-  print_list(one_deque);  cout<<endl;
-  one_deque = defi_recu::AddListTail(defi_recu::snatofnat(7), one_deque);
-  print_list(one_deque);  cout<<endl;
-  one_deque = defi_recu::AddListI(defi_recu::snatofnat(2), defi_recu::snatofnat(1), one_deque);
-  print_list(one_deque);  cout<<endl;
-  one_deque = defi_recu::DelListHead(one_deque);
-  print_list(one_deque);  cout<<endl;
-  one_deque = defi_recu::DelListTail(one_deque);
-  print_list(one_deque);  cout<<endl;
-  one_deque = defi_recu::DelListI(defi_recu::snatofnat(3), one_deque);
-  print_list(one_deque);  cout<<endl;
-  cout<<endl;
+  cout<<"AddListI "<<endl;
+  test_AddListI(deque_size); cout<<endl;
 
-  cout<<defi_recu::SearchList(defi_recu::snatofnat(45), one_deque)<<endl;
-  one_deque = defi_recu::Modify1(defi_recu::snatofnat(2), defi_recu::snatofnat(4), one_deque);
-  print_list(one_deque);  cout<<endl;
-  one_deque = defi_recu::Modify2(defi_recu::snatofnat(0), defi_recu::snatofnat(5), one_deque);
-  print_list(one_deque);  cout<<endl;
-  one_deque = defi_recu::Reverse(one_deque);
-  print_list(one_deque);  cout<<endl;
+  cout<<"DelListHead "<<endl;
+  test_DelListHead(deque_size); cout<<endl;
 
-  slist<snat> app_deque = defi_recu::app(one_deque, two_deque);
-  print_list(app_deque);  cout<<endl;
+  cout<<"DelListTail "<<endl;
+  test_DelListTail(deque_size); cout<<endl;
+
+  cout<<"DelListI "<<endl;
+  test_DelListI(deque_size); cout<<endl;
+
+  cout<<"ChangeList "<<endl;
+  test_change(deque_size); cout<<endl;
+
+  cout<<"SearchList "<<endl;
+  test_search(deque_size); cout<<endl;
+
+  cout<<"AppList "<<endl;
+  test_app(deque_size); cout<<endl;
+
+  cout<<"ReverseList "<<endl;
+  test_reverse(deque_size); cout<<endl;
 
 }
 
@@ -178,12 +164,24 @@ DefiList::test_AddListHead(int deque_size)
   double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();  
   // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** move time: " << recu_seconds << " s "<<endl;
+  std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+
+  slist<snat> hand_list = snat_deque;
+  auto hand_start = std::chrono::high_resolution_clock::now();
+    hand_list = defi_recu::AddListHead(end_num, hand_list);
+  auto hand_end = std::chrono::high_resolution_clock::now();  
+  std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
+  // 将 duration 转换为秒  
+  double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
+  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+  std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
   if(theConfig.get_testModel() && theConfig.get_data()){
     print_list(copy_list); cout<<endl;
     print_list(addr_list); cout<<endl;
     print_list(recu_list); cout<<endl;
+    print_list(hand_list); cout<<endl;
   }
 
 }

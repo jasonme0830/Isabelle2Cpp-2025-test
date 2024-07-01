@@ -56,45 +56,46 @@ RuleList::print_list(const deque<T1> &num_deque)
 }
 
 void
-RuleList::test_array(int deque_size){
-    std::deque<std::uint64_t> one_deque = {2,9,11,23,44};
-    std::deque<std::uint64_t> two_deque = {99,89,72,77,81};
+RuleList::test_all_func(int deque_size){
+  cout<<"addListHead "<<endl;
+  test_AddListHead(deque_size); cout<<endl;
 
-    one_deque = rule_recu::AddListHead(uint64_t(3), one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::AddListTail(uint64_t(7), one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::AddListI(uint64_t(2), uint64_t(1), one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::DelListHead(one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::DelListTail(one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::DelListI(3, one_deque);
-    print_list(one_deque);
-    cout<<endl;
+  cout<<"addListTail "<<endl;
+  test_AddListTail(deque_size); cout<<endl;
 
-    cout<<rule_recu::SearchList(uint64_t(45), one_deque)<<endl;
-    one_deque = rule_recu::Modify1(uint64_t(11), uint64_t(12), one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::Modify2(uint64_t(3), uint64_t(50), one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::Reverse2(one_deque);
-    print_list(one_deque);
-    one_deque = rule_recu::Reverse(one_deque);
-    print_list(one_deque);
-    std::deque<std::uint64_t> temp_deque = rule_recu::app(one_deque, two_deque);
-    print_list(temp_deque);
-    cout<<endl;
+  cout<<"addListI "<<endl;
+  test_AddListI(deque_size); cout<<endl;
 
-    temp_deque = rule_recu::MergeSort(temp_deque);
-    print_list(temp_deque);
-    temp_deque = rule_recu::Insert(uint64_t(56), temp_deque);
-    print_list(temp_deque);
-    one_deque = rule_recu::MergeSort(one_deque);
-    two_deque = rule_recu::MergeSort(two_deque);
-    temp_deque = rule_recu::InsertSortPart(two_deque, one_deque);
-    print_list(temp_deque);
+  cout<<"delListHead "<<endl;
+  test_DelListHead(deque_size); cout<<endl;
+
+  cout<<"delListTail "<<endl;
+  test_DelListTail(deque_size); cout<<endl;
+
+  cout<<"delListI "<<endl;
+  test_DelListI(deque_size); cout<<endl;
+
+  cout<<"changeL "<<endl;
+  test_change(deque_size); cout<<endl;
+
+  cout<<"searchL "<<endl;
+  test_search(deque_size); cout<<endl;
+
+  cout<<"appL "<<endl;
+  test_app(deque_size); cout<<endl;
+
+  cout<<"reverseL "<<endl;
+  test_reverse(deque_size); cout<<endl;
+
+  cout<<"mergeSortL "<<endl;
+  test_mergeSort(deque_size); cout<<endl;
+
+  cout<<"bs "<<endl;
+  test_bs(deque_size); cout<<endl;
+
+  // cout<<"fib "<<endl;
+  // test_fib(); cout<<endl;
+
 }
 
 void
