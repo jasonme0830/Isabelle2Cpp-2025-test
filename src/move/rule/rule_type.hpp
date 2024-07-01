@@ -195,7 +195,7 @@ class RuleList{
 
   bool copy;
   bool linklist;
-  int float_size = 18;
+  int float_size = 10;
   int deque_max = 50;
   
   template<typename T1>

@@ -58,7 +58,7 @@ void test_defi(){
         cout << endl << size << "   " << endl;
 
         // list functions
-        if(theConfig.get_func() < 50){
+        if(theConfig.get_func() < 40){
             switch (theConfig.get_func())
             {
             case 1:
@@ -91,11 +91,7 @@ void test_defi(){
             case 10:
                 test_list.test_reverse(size);      //1次递归，移动，调用其他移动函数
                 break;
-            case 11:
-                test_list.test_array(20);
-                exit(0);
-                break;
-            case 12:
+            case 18:
                 test_list.test_deque_move(size);  //参数中使用std::move有效
                 break;
             default:
@@ -104,46 +100,45 @@ void test_defi(){
                 break;
             }
         }
+        
         // tree functions
-        else{
+        if(40 < theConfig.get_func() && theConfig.get_func() < 60){
             switch (theConfig.get_func())
             {
-            case 51:
+            case 41:
                 test_tree.test_tree_search(size);
                 break;
-            case 52:
+            case 42:
                 test_tree.test_tree_insert(size);
                 break;
-            case 53:
+            case 43:
                 test_tree.test_tree_rightest(size);
                 break;
-            case 54:
+            case 44:
                 test_tree.test_tree_rightestleft(size);
                 break;
-            case 55:
+            case 45:
                 test_tree.test_tree_delroot(size);
                 break;
-            case 56:
+            case 46:
                 test_tree.test_tree_delete(size);
                 break;
-            case 57:
+            case 47:
                 test_tree.test_tree_change(size);
                 break;
-            case 58:
+            case 48:
                 test_tree.test_tree_search2(size);
                 break;
-            case 59:
+            case 49:
                 test_tree.test_tree_search3(size);
                 break;
-            case 60:
+            case 58:
                 test_tree.test_tree_func();
                 exit(0);
                 break;
-            case 61:
+            default:
                 test_tree.test_type();
                 exit(0);
-                break;
-            default:
                 break;
             }
         }
@@ -179,103 +174,100 @@ void test_rule(){
     for(int size : double_size){
         cout << endl << size << "   " << endl;
 
-        if(theConfig.get_func() < 50){
+        if(20<theConfig.get_func() && theConfig.get_func() < 40){
             switch (theConfig.get_func())
             {
-            case 1:
+            case 21:
                 test_list.test_AddListHead(size);  //0次递归，引用
                 break;
-            case 2:
+            case 22:
                 test_list.test_AddListTail(size);  //1次递归，移动
                 break;
-            case 3:
+            case 23:
                 test_list.test_AddListI(size);     //1次递归，移动
                 break;
-            case 4:
+            case 24:
                 test_list.test_DelListHead(size);  //0次递归，引用
                 break;
-            case 5:
+            case 25:
                 test_list.test_DelListTail(size);  //1次递归，移动
                 break;
-            case 6:
+            case 26:
                 test_list.test_DelListI(size);     //1次递归，移动
                 break;
-            case 7:
+            case 27:
                 test_list.test_change(size);       //1次递归，移动
                 break;
-            case 8:
+            case 28:
                 test_list.test_search(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
                 break;
-            case 9:
+            case 29:
                 test_list.test_app(size);          //1次递归，移动
                 break;
-            case 10:
+            case 30:
                 test_list.test_reverse(size);      //1次递归，移动，调用其他移动函数
                 break;
-            case 11:
-                test_list.test_array(20);
-                exit(0);
-                break;
-            case 12:
-                test_list.test_deque_move(size);  //参数中使用std::move有效
-                break;
-            case 22:
+            case 31:
                 test_list.test_mergeSort(size);
                 break;
-            case 24:
+            case 32:
                 test_list.test_bs(size);
                 break;
-            case 25:
+            case 33:
                 test_list.test_fib();
                 exit(0);
-                break;            
+                break;    
+            case 38:
+                test_list.test_array(size);
+                break;        
             default:
-                test_list.test_array(20);
+                test_list.test_deque_move(size);
                 exit(0);
                 break;
             }
         }
+
         // for tree
-        else{
+        if(60<theConfig.get_func() &&theConfig.get_func()<80){
             switch (theConfig.get_func())
             {
-            case 51:
+            case 61:
                 test_tree.test_tree_search1(size);
                 break;
-            case 52:
+            case 62:
                 test_tree.test_tree_insert(size);
                 break;
-            case 53:
+            case 63:
                 test_tree.test_tree_rightest(size);
                 break;
-            case 54:
+            case 64:
                 test_tree.test_tree_rightestleft(size);
                 break;
-            case 55:
+            case 65:
                 test_tree.test_tree_delroot(size);
                 break;
-            case 56:
+            case 66:
                 test_tree.test_tree_delete(size);
                 break;
-            case 57:
+            case 67:
                 test_tree.test_tree_change(size);
                 break;
-            case 58:
+            case 68:
                 test_tree.test_tree_search2(size);
                 break;
-            case 59:
+            case 69:
                 test_tree.test_tree_search3(size);
-                break;
-            case 60:
-                test_tree.test_tree_func();
-                exit(0);
-                break;   
-            case 62:
+                break;  
+            case 70:
                 test_tree.test_tree_sort(size);   
-            case 63:
+                break;
+            case 71:
                 test_tree.test_tree_tolist(size);
                 break; 
-            case 64:
+            case 77:
+                test_tree.test_tree_func();
+                break;
+            case 79:
                 test_tree.test_tree_move(size);
                 break;  
             default:
