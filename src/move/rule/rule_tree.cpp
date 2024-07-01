@@ -45,6 +45,16 @@ RuleTree::receive_tree(tree<uint64_t> tree)
     return tree;
 }
 
+template<typename T1>
+void
+RuleTree::print_list(const deque<T1> &num_deque)
+{
+    for(auto num : num_deque){
+        cout<<num<<" ";
+    }
+    cout<<endl;
+}
+
 void
 RuleTree::print_tree(const tree<uint64_t> &tree)
 {
@@ -143,8 +153,10 @@ RuleTree::test_tree_move(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** move time: " << hand_seconds << " s "<<endl;
 
+  if(theConfig.get_testModel() && theConfig.get_data()){
     // print_tree(copy_tree_two);   cout<<endl;
     // print_tree(hand_tree_two);   cout<<endl;
+  }
 }
 
 void
@@ -201,11 +213,12 @@ RuleTree::test_tree_insert(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    // print_tree(copy_tree);
-    // print_tree(addr_tree);
-    // print_tree(hand_tree);
-    // print_tree(hand_tree);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_tree(copy_tree);
+    print_tree(addr_tree);
+    print_tree(hand_tree);
+    print_tree(hand_tree);
+  }
 }
 
 void
@@ -264,11 +277,12 @@ RuleTree::test_tree_delete(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    // print_tree(copy_tree);
-    // print_tree(addr_tree);
-    // print_tree(recu_tree);
-    // print_tree(hand_tree);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_tree(copy_tree);  cout<<endl;
+    print_tree(addr_tree);  cout<<endl;
+    print_tree(recu_tree);  cout<<endl;
+    print_tree(hand_tree);  cout<<endl;
+  }
 }
 
 void
@@ -380,10 +394,12 @@ RuleTree::test_tree_rightestleft(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
+  if(theConfig.get_testModel() && theConfig.get_data()){
     print_tree(copy_tree);   cout<<endl;
     print_tree(addr_tree);   cout<<endl;
     print_tree(hand_tree);   cout<<endl;
     print_tree(recu_tree);   cout<<endl;
+  }
 }
 
 void
@@ -393,13 +409,14 @@ RuleTree::test_tree_change(int deque_size)
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
-    tree<uint64_t> copy_tree = tree<uint64_t>::Tip();
+    tree<uint64_t> init_tree = tree<uint64_t>::Tip();
     for(uint64_t num : num_deque){
-        copy_tree = rule_recu::inserttree(num, std::move(copy_tree));
+        init_tree = rule_recu::inserttree(num, std::move(init_tree));
     }
-    tree<uint64_t> addr_tree = copy_tree;
-    tree<uint64_t> hand_tree = copy_tree;
-    tree<uint64_t> recu_tree = copy_tree;
+    tree<uint64_t> copy_tree = init_tree;
+    tree<uint64_t> addr_tree = init_tree;
+    tree<uint64_t> hand_tree = init_tree;
+    tree<uint64_t> recu_tree = init_tree;
     // print_tree(copy_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
@@ -442,11 +459,13 @@ RuleTree::test_tree_change(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    // print_tree(copy_tree);   cout<<endl;
-    // print_tree(addr_tree);   cout<<endl;
-    // print_tree(recu_tree);   cout<<endl;
-    // print_tree(hand_tree);   cout<<endl;
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_tree(init_tree);   cout<<endl;
+    print_tree(copy_tree);   cout<<endl;
+    print_tree(addr_tree);   cout<<endl;
+    print_tree(recu_tree);   cout<<endl;
+    print_tree(hand_tree);   cout<<endl;
+  }
 }
 
 void
@@ -466,7 +485,7 @@ RuleTree::test_tree_search1(int deque_size)
     // print_tree(copy_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-        rule_raw::searchtree1(num_deque[mid_num], copy_tree);
+        bool res_raw = rule_raw::searchtree1(num_deque[mid_num], copy_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
     // 将 duration 转换为秒  
@@ -475,9 +494,8 @@ RuleTree::test_tree_search1(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
-
     auto addr_start = std::chrono::high_resolution_clock::now();
-        rule_addr::searchtree1(num_deque[mid_num], addr_tree);
+        bool res_addr = rule_addr::searchtree1(num_deque[mid_num], addr_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
     // 将 duration 转换为秒  
@@ -486,9 +504,8 @@ RuleTree::test_tree_search1(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
-
     auto recu_start = std::chrono::high_resolution_clock::now();
-        rule_recu::searchtree1(num_deque[mid_num], recu_tree);
+        bool res_recu = rule_recu::searchtree1(num_deque[mid_num], recu_tree);
     auto recu_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
     // 将 duration 转换为秒  
@@ -498,7 +515,7 @@ RuleTree::test_tree_search1(int deque_size)
     std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
 
     auto hand_start = std::chrono::high_resolution_clock::now();
-        rule_hand::searchtree1(num_deque[mid_num], hand_tree);
+        bool res_hand = rule_hand::searchtree1(num_deque[mid_num], hand_tree);
     auto hand_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
     // 将 duration 转换为秒  
@@ -507,10 +524,13 @@ RuleTree::test_tree_search1(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
+    if(theConfig.get_testModel() && theConfig.get_data()){
+        cout<< res_raw << res_addr << res_recu << res_hand <<endl;
     // print_tree(copy_tree);
     // print_tree(addr_tree);
     // print_tree(hand_tree);
     // print_tree(recu_tree);
+    }
 }
 
 void
@@ -530,7 +550,7 @@ RuleTree::test_tree_search2(int deque_size)
     // print_tree(copy_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-        rule_raw::searchtree2(num_deque[mid_num], copy_tree);
+        bool res_raw = rule_raw::searchtree2(num_deque[mid_num], copy_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
     // 将 duration 转换为秒  
@@ -541,7 +561,7 @@ RuleTree::test_tree_search2(int deque_size)
 
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        rule_addr::searchtree2(num_deque[mid_num], addr_tree);
+        bool res_addr = rule_addr::searchtree2(num_deque[mid_num], addr_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
     // 将 duration 转换为秒  
@@ -552,7 +572,7 @@ RuleTree::test_tree_search2(int deque_size)
 
 
     auto recu_start = std::chrono::high_resolution_clock::now();
-        rule_recu::searchtree2(num_deque[mid_num], recu_tree);
+        bool res_recu = rule_recu::searchtree2(num_deque[mid_num], recu_tree);
     auto recu_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
     // 将 duration 转换为秒  
@@ -562,7 +582,7 @@ RuleTree::test_tree_search2(int deque_size)
     std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
 
     auto hand_start = std::chrono::high_resolution_clock::now();
-        rule_hand::searchtree2(num_deque[mid_num], hand_tree);
+        bool res_hand = rule_hand::searchtree2(num_deque[mid_num], hand_tree);
     auto hand_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
     // 将 duration 转换为秒  
@@ -571,10 +591,13 @@ RuleTree::test_tree_search2(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
+    if(theConfig.get_testModel() && theConfig.get_data()){
+        cout<< res_raw << res_addr << res_recu << res_hand <<endl;
     // print_tree(copy_tree);
     // print_tree(addr_tree);
     // print_tree(hand_tree);
     // print_tree(recu_tree);
+    }
 }
 
 void
@@ -594,7 +617,7 @@ RuleTree::test_tree_search3(int deque_size)
     // print_tree(copy_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-        rule_raw::searchtree3(num_deque[mid_num], copy_tree);
+        bool res_raw = rule_raw::searchtree3(num_deque[mid_num], copy_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
     // 将 duration 转换为秒  
@@ -603,9 +626,8 @@ RuleTree::test_tree_search3(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
-
     auto addr_start = std::chrono::high_resolution_clock::now();
-        rule_addr::searchtree3(num_deque[mid_num], addr_tree);
+        bool res_addr = rule_addr::searchtree3(num_deque[mid_num], addr_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
     // 将 duration 转换为秒  
@@ -616,7 +638,7 @@ RuleTree::test_tree_search3(int deque_size)
 
 
     auto recu_start = std::chrono::high_resolution_clock::now();
-        rule_recu::searchtree3(num_deque[mid_num], recu_tree);
+        bool res_recu = rule_recu::searchtree3(num_deque[mid_num], recu_tree);
     auto recu_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
     // 将 duration 转换为秒  
@@ -626,7 +648,7 @@ RuleTree::test_tree_search3(int deque_size)
     std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
 
     auto hand_start = std::chrono::high_resolution_clock::now();
-        rule_hand::searchtree3(num_deque[mid_num], hand_tree);
+        bool res_hand = rule_hand::searchtree3(num_deque[mid_num], hand_tree);
     auto hand_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
     // 将 duration 转换为秒  
@@ -635,10 +657,13 @@ RuleTree::test_tree_search3(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
+    if(theConfig.get_testModel() && theConfig.get_data()){
+        cout<< res_raw << res_addr << res_recu << res_hand <<endl;
     // print_tree(copy_tree);
     // print_tree(addr_tree);
     // print_tree(hand_tree);
     // print_tree(recu_tree);
+    }
 }
 
 void
@@ -696,11 +721,12 @@ RuleTree::test_tree_delroot(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    // print_tree(copy_tree);
-    // print_tree(addr_tree);
-    // print_tree(hand_tree);
-    // print_tree(recu_tree);
-
+    if(theConfig.get_testModel() && theConfig.get_data()){
+        print_tree(copy_tree);  cout<<endl;
+        print_tree(addr_tree);  cout<<endl;
+        print_tree(recu_tree);  cout<<endl;
+        print_tree(hand_tree);  cout<<endl;
+    }
 }
 
 void
@@ -760,9 +786,13 @@ RuleTree::test_tree_tolist(int deque_size)
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
-    // print_list(copy_list);
-    // print_list(hand_list);
-    // print_list(recu_list);
+
+    if(theConfig.get_testModel() && theConfig.get_data()){
+        print_list(copy_list);
+        print_list(addr_list);
+        print_list(recu_list);
+        print_list(hand_list);
+    }
 }
 
 void
@@ -820,9 +850,10 @@ RuleTree::test_tree_sort(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    // print_list(copy_list);
-    // print_list(addr_list)
-    // print_list(hand_list);
-    // print_list(recu_list);
-
+    if(theConfig.get_testModel() && theConfig.get_data()){
+        print_list(copy_list);
+        print_list(addr_list);
+        print_list(recu_list);
+        print_list(hand_list);
+    }
 }

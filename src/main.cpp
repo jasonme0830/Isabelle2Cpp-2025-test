@@ -30,9 +30,8 @@ using namespace std;
 
 
 void test_defi(){
-    // std::deque<int> double_size = {2, 4, 8};
-    std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128};
-    // double_size.push_back(256);
+    std::deque<int> double_size = {2, 4, 8, 16, 32};
+    // std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128, 256};
     // double_size.push_back(512);
     std::deque<int> fourth_size = {2, 8, 32, 128, 512};
     // fourth_size.push_back(2048);
@@ -149,12 +148,13 @@ void test_defi(){
 
 void test_rule(){
     std::deque<int> double_size = {2, 4, 8, 16, 32};
-    // std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128};
-    // double_size.push_back(256);
+    // std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128, 256};
     // double_size.push_back(512);
-    std::deque<int> fourth_size = {2, 8, 32, 128, 512, 2048};
+    std::deque<int> fourth_size = {2, 8, 32, 128, 512};
+    fourth_size.push_back(2048);
     // fourth_size.push_back(8192);
     // fourth_size.push_back(16384);
+
 
     std::deque<int> data_deque;
 
@@ -284,6 +284,7 @@ int main(int argc, char* argv[]){
     theConfig.parse_config(argc, argv);
     theConfig.set_float(10);
     theConfig.set_dequeMax(20);
+    theConfig.set_testModel(true);
 
     if(theConfig.get_base())
     {

@@ -239,6 +239,8 @@ class RuleTree{
     int float_size;
     int deque_max;
 
+    template<typename T1>
+    void print_list(const std::deque<T1> &);
     void print_tree(const tree<uint64_t> &);
     tree<uint64_t> receive_tree(tree<uint64_t>);
 

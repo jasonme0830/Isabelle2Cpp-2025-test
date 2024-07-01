@@ -182,10 +182,12 @@ RuleList::test_AddListHead(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(recu_list);
-  // print_list(hand_list);
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(recu_list);
+    print_list(hand_list);
+  }
 }
 
 void
@@ -240,10 +242,12 @@ RuleList::test_AddListTail(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(recu_list);
-  // print_list(hand_list);
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(recu_list);
+    print_list(hand_list);
+  }
 }
 
 void
@@ -299,11 +303,12 @@ RuleList::test_AddListI(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(hand_list);
-  // print_list(recu_list);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(hand_list);
+    print_list(recu_list);
+  }
 }
 
 void
@@ -357,11 +362,12 @@ RuleList::test_DelListHead(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(recu_list);
-  // print_list(hand_list);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(recu_list);
+    print_list(hand_list);
+  }
 }
 
 void
@@ -414,10 +420,12 @@ RuleList::test_DelListTail(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(recu_list);
-  // print_list(hand_list);
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(recu_list);
+    print_list(hand_list);
+  }
 }
 
 void
@@ -472,11 +480,12 @@ RuleList::test_DelListI(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(hand_list);
-  // print_list(recu_list);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(hand_list);
+    print_list(recu_list);
+  }
 }
 
 void
@@ -530,11 +539,12 @@ RuleList::test_change(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(hand_list);
-  // print_list(recu_list);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(hand_list);
+    print_list(recu_list);
+  }
 }
 
 void
@@ -588,11 +598,12 @@ RuleList::test_search(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(recu_list);
-  // print_list(hand_list);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(recu_list);
+    print_list(hand_list);
+  }
 }
 
 void
@@ -650,10 +661,12 @@ RuleList::test_app(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(hand_list);
-  // print_list(recu_list);
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(hand_list);
+    print_list(recu_list);
+  }
 }
 
 void
@@ -672,7 +685,6 @@ RuleList::test_reverse(int deque_size)
   // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
-
 
   std::deque<std::uint64_t> addr_list = num_deque;
   auto addr_start = std::chrono::high_resolution_clock::now();
@@ -707,12 +719,13 @@ RuleList::test_reverse(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  // print_list(num_deque);
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(recu_list);
-  // print_list(hand_list);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(num_deque);
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(recu_list);
+    print_list(hand_list);
+  }
 }
 
 void
@@ -766,11 +779,12 @@ RuleList::test_mergeSort(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** recu time: " << hand_seconds << " s "<<endl;
 
-  // print_list(copy_list);
-  // print_list(addr_list);
-  // print_list(recu_list);
-  // print_list(hand_list);
-
+  if(theConfig.get_testModel() && theConfig.get_data()){
+    print_list(copy_list);
+    print_list(addr_list);
+    print_list(recu_list);
+    print_list(hand_list);
+  }
 }
 
 void

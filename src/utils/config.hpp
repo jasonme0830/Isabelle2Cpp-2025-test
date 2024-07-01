@@ -20,6 +20,7 @@ public:
   // for func set param
   int get_float() { return float_size; }
   int get_dequeMax() { return deque_max; }
+  bool get_testModel() { return test_model; }
   
 public:
   // set theConfig var
@@ -32,6 +33,7 @@ public:
   // for func set param
   void set_float(int value) { float_size = value; }
   void set_dequeMax(int value) { deque_max = value; }
+  void set_testModel(bool value) { test_model = value; }
 
 private:
 
@@ -45,6 +47,7 @@ private:
   // for func params
   int float_size;
   int deque_max;
+  bool test_model;
 
 };
 
