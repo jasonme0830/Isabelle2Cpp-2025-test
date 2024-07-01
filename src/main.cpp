@@ -54,7 +54,7 @@ void test_defi(){
     DefiList test_list;
     DefiTree test_tree;
 
-    for(int size : double_size){
+    for(int size : data_deque){
         cout << endl << size << "   " << endl;
 
         // list functions
@@ -152,26 +152,23 @@ void test_rule(){
     // std::deque<int> double_size = {2, 4, 8, 16, 32, 64, 128};
     // double_size.push_back(256);
     // double_size.push_back(512);
-    std::deque<int> fourth_size = {2, 8, 32, 128, 512};
-    // fourth_size.push_back(2048);
+    std::deque<int> fourth_size = {2, 8, 32, 128, 512, 2048};
     // fourth_size.push_back(8192);
     // fourth_size.push_back(16384);
 
     std::deque<int> data_deque;
 
-    switch (theConfig.get_data())
+    if(theConfig.get_data())
     {
-    case true:
         data_deque = double_size;
-        break;
-    default:
+    }else{
+        cout<<" big data"<<endl;
         data_deque = fourth_size;
-        break;
     }
 
     RuleList test_list;
     RuleTree test_tree;
-    for(int size : double_size){
+    for(int size : data_deque){
         cout << endl << size << "   " << endl;
 
         if(20<theConfig.get_func() && theConfig.get_func() < 40){
@@ -277,8 +274,6 @@ void test_rule(){
             }
         }
 
-
-
     }
 }
 
@@ -290,15 +285,11 @@ int main(int argc, char* argv[]){
     theConfig.set_float(10);
     theConfig.set_dequeMax(20);
 
-    switch (theConfig.get_base())
+    if(theConfig.get_base())
     {
-    case true:
         test_defi();
-        break;
-    
-    default:
+    }else{
         test_rule();
-        break;
     }
     
     return 0;

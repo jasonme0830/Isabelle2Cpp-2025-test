@@ -9,6 +9,8 @@
 #include <ostream>
 #include <iostream>
 
+#include "../../utils/config.hpp"
+
 using namespace std;
 
 class snat {
