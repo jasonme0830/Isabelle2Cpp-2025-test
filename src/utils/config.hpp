@@ -20,7 +20,6 @@ public:
   // for func set param
   int get_float() { return float_size; }
   int get_dequeMax() { return deque_max; }
-  bool get_testModel() { return test_model; }
   int get_defiFuncSize() { return defi_func_size; }
   int get_ruleFuncSize() { return rule_func_size; }
   
@@ -35,7 +34,6 @@ public:
   // for func set param
   void set_float(int value) { float_size = value; }
   void set_dequeMax(int value) { deque_max = value; }
-  void set_testModel(bool value) { test_model = value; }
   void set_defiFuncSize(int value) { defi_func_size = value; }
   void set_ruleFuncSize(int value) { rule_func_size = value; }
 
@@ -51,7 +49,6 @@ private:
   // for func params
   int float_size;
   int deque_max;
-  bool test_model;
   int defi_func_size;
   int rule_func_size;
 

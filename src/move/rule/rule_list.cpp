@@ -189,7 +189,7 @@ RuleList::test_AddListHead(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(recu_list);
@@ -249,7 +249,7 @@ RuleList::test_AddListTail(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(recu_list);
@@ -310,7 +310,7 @@ RuleList::test_AddListI(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(hand_list);
@@ -369,7 +369,7 @@ RuleList::test_DelListHead(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(recu_list);
@@ -427,7 +427,7 @@ RuleList::test_DelListTail(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(recu_list);
@@ -487,7 +487,7 @@ RuleList::test_DelListI(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(hand_list);
@@ -546,7 +546,7 @@ RuleList::test_change(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(hand_list);
@@ -605,7 +605,7 @@ RuleList::test_search(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(recu_list);
@@ -668,7 +668,7 @@ RuleList::test_app(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(hand_list);
@@ -726,7 +726,7 @@ RuleList::test_reverse(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(num_deque);
     print_list(copy_list);
     print_list(addr_list);
@@ -786,7 +786,7 @@ RuleList::test_mergeSort(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** recu time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_list(copy_list);
     print_list(addr_list);
     print_list(recu_list);

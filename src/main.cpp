@@ -30,14 +30,11 @@ using namespace std;
 
 
 void test_defi(){
-    std::deque<int> double_size;
-    if(theConfig.get_testModel()){
-        double_size = {2, 4, 8, 16, 32};
-    }else{
-        double_size = {2, 4, 8, 16, 32, 64, 128, 256};
-    }
-    // double_size.push_back(512);
-    std::deque<int> fourth_size = {2, 8, 32, 128, 512};
+    //for test func and print
+    std::deque<int> double_size = {2, 4, 8, 16, 32};
+
+    // for time
+    std::deque<int> fourth_size = {128, 1024};
     // fourth_size.push_back(2048);
     // fourth_size.push_back(8192);
     // fourth_size.push_back(16384);
@@ -98,7 +95,9 @@ void test_defi(){
                 test_list.test_deque_move(size);  //参数中使用std::move有效
                 break;
             default:
+                theConfig.set_data(false);
                 test_list.test_all_func(theConfig.get_ruleFuncSize());
+                theConfig.set_data(true);
                 exit(0);
                 break;
             }
@@ -136,7 +135,9 @@ void test_defi(){
                 test_tree.test_tree_search3(size);
                 break;
             case 58:
+                theConfig.set_data(false);
                 test_tree.test_all_func(theConfig.get_defiFuncSize());
+                theConfig.set_data(true);
                 exit(0);
                 break;
             default:
@@ -151,16 +152,11 @@ void test_defi(){
 }
 
 void test_rule(){
-    std::deque<int> double_size;
-    if(theConfig.get_testModel()){
-        double_size = {2, 4, 8, 16, 32};
-    }else{
-        double_size = {2, 4, 8, 16, 32, 64, 128, 256};
-    }
-    // double_size.push_back(512);
-    std::deque<int> fourth_size = {2, 8, 32, 128, 512};
-    fourth_size.push_back(2048);
-    // fourth_size.push_back(8192);
+    //for test func and print
+    std::deque<int> double_size = {2, 4, 8, 16, 32};
+
+    //for time
+    std::deque<int> fourth_size = {128, 1024, 8192};
     // fourth_size.push_back(16384);
 
 
@@ -223,7 +219,9 @@ void test_rule(){
                 exit(0);
                 break;    
             case 38:
+                theConfig.set_data(false);
                 test_list.test_all_func(theConfig.get_ruleFuncSize());
+                theConfig.set_data(true);
                 exit(0);
                 break;        
             default:
@@ -271,7 +269,9 @@ void test_rule(){
                 test_tree.test_tree_tolist(size);
                 break; 
             case 77:
+                theConfig.set_data(false);
                 test_tree.test_all_func(theConfig.get_ruleFuncSize());
+                theConfig.set_data(true);
                 exit(0);
                 break;
             case 79:
@@ -292,12 +292,12 @@ void test_rule(){
 int main(int argc, char* argv[]){
 
     theConfig.parse_config(argc, argv);
+    //小数点位数
     theConfig.set_float(10);
     //设置随机数的上限，0为不设上限
     theConfig.set_dequeMax(0);
-    //测试模式，有输出，数据样例小
-    theConfig.set_testModel(true);
-    //全函数测试
+
+    //全函数运行
     theConfig.set_defiFuncSize(64);
     theConfig.set_ruleFuncSize(64);
 

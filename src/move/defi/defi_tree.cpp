@@ -290,7 +290,7 @@ DefiTree::test_tree_search(int deque_size)
 
     cout<< res_copy << res_addr << res_recu << res_hand <<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(copy_tree);   cout<<endl;
     print_tree(addr_tree);   cout<<endl;
     print_tree(recu_tree);   cout<<endl;
@@ -357,7 +357,7 @@ DefiTree::test_tree_insert(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(copy_tree);   cout<<endl;
     print_tree(addr_tree);   cout<<endl;
     print_tree(move_tree);   cout<<endl;
@@ -417,7 +417,7 @@ DefiTree::test_tree_rightest(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     cout<< defi_recu::natofsnat(res_copy) << "  ";
     cout<< defi_recu::natofsnat(res_addr) << "  ";
     cout<< defi_recu::natofsnat(res_recu) << "  ";
@@ -482,7 +482,7 @@ DefiTree::test_tree_rightestleft(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(res_copy);   cout<<endl;
     print_tree(res_addr);   cout<<endl;
     print_tree(res_recu);   cout<<endl;
@@ -542,7 +542,7 @@ DefiTree::test_tree_delroot(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(res_copy);   cout<<endl;
     print_tree(res_addr);   cout<<endl;
     print_tree(res_recu);   cout<<endl;
@@ -603,7 +603,7 @@ DefiTree::test_tree_delete(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(res_copy);   cout<<endl;
     print_tree(res_addr);   cout<<endl;
     print_tree(res_recu);   cout<<endl;
@@ -665,7 +665,7 @@ DefiTree::test_tree_change(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    if(theConfig.get_testModel() && theConfig.get_data()){
+    if(theConfig.get_data()){
         print_tree(res_copy);   cout<<endl;
         print_tree(res_addr);   cout<<endl;
         print_tree(res_recu);   cout<<endl;
@@ -727,7 +727,7 @@ DefiTree::test_tree_search2(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     cout<< res_copy << res_addr << res_recu << res_hand <<endl;
 
     // print_tree(copy_tree);   cout<<endl;
@@ -791,7 +791,7 @@ DefiTree::test_tree_search3(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     cout<< res_copy << res_addr << res_recu << res_hand <<endl;
 
     // print_tree(copy_tree);   cout<<endl;

@@ -182,7 +182,7 @@ RuleTree::test_tree_move(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** move time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     // print_tree(copy_tree_two);   cout<<endl;
     // print_tree(hand_tree_two);   cout<<endl;
   }
@@ -242,7 +242,7 @@ RuleTree::test_tree_insert(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(copy_tree);
     print_tree(addr_tree);
     print_tree(hand_tree);
@@ -306,7 +306,7 @@ RuleTree::test_tree_delete(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(copy_tree);  cout<<endl;
     print_tree(addr_tree);  cout<<endl;
     print_tree(recu_tree);  cout<<endl;
@@ -423,7 +423,7 @@ RuleTree::test_tree_rightestleft(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(copy_tree);   cout<<endl;
     print_tree(addr_tree);   cout<<endl;
     print_tree(hand_tree);   cout<<endl;
@@ -488,7 +488,7 @@ RuleTree::test_tree_change(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  if(theConfig.get_testModel() && theConfig.get_data()){
+  if(theConfig.get_data()){
     print_tree(init_tree);   cout<<endl;
     print_tree(copy_tree);   cout<<endl;
     print_tree(addr_tree);   cout<<endl;
@@ -553,7 +553,7 @@ RuleTree::test_tree_search1(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    if(theConfig.get_testModel() && theConfig.get_data()){
+    if(theConfig.get_data()){
         cout<< res_raw << res_addr << res_recu << res_hand <<endl;
     // print_tree(copy_tree);
     // print_tree(addr_tree);
@@ -620,7 +620,7 @@ RuleTree::test_tree_search2(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    if(theConfig.get_testModel() && theConfig.get_data()){
+    if(theConfig.get_data()){
         cout<< res_raw << res_addr << res_recu << res_hand <<endl;
     // print_tree(copy_tree);
     // print_tree(addr_tree);
@@ -686,7 +686,7 @@ RuleTree::test_tree_search3(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    if(theConfig.get_testModel() && theConfig.get_data()){
+    if(theConfig.get_data()){
         cout<< res_raw << res_addr << res_recu << res_hand <<endl;
     // print_tree(copy_tree);
     // print_tree(addr_tree);
@@ -750,7 +750,7 @@ RuleTree::test_tree_delroot(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    if(theConfig.get_testModel() && theConfig.get_data()){
+    if(theConfig.get_data()){
         print_tree(copy_tree);  cout<<endl;
         print_tree(addr_tree);  cout<<endl;
         print_tree(recu_tree);  cout<<endl;
@@ -816,7 +816,7 @@ RuleTree::test_tree_tolist(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    if(theConfig.get_testModel() && theConfig.get_data()){
+    if(theConfig.get_data()){
         print_list(copy_list);
         print_list(addr_list);
         print_list(recu_list);
@@ -879,7 +879,7 @@ RuleTree::test_tree_sort(int deque_size)
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-    if(theConfig.get_testModel() && theConfig.get_data()){
+    if(theConfig.get_data()){
         print_list(copy_list);
         print_list(addr_list);
         print_list(recu_list);
