@@ -188,11 +188,11 @@ DefiTree::test_type()
     std::cout << "*** 26<26? " << res_26 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_27 = (defi_recu::snatofnat(27) < defi_recu::snatofnat(27));
+        bool res_27 = (defi_recu::snatofnat(26) < defi_recu::snatofnat(27));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 27<27? " << res_27 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 26<27? " << res_27 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
         bool res_28 = (defi_recu::snatofnat(28) < defi_recu::snatofnat(28));
