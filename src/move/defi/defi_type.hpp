@@ -21,10 +21,7 @@ class snat {
         _sZero& operator=(const _sZero& other) { return *this; }
         _sZero& operator=(_sZero&& other) noexcept { return *this; }
         bool operator==(const _sZero &) const { return true; }
-        bool operator!=(const _sZero &) const { return false; }
-        bool operator<(const _sZero &) const { 
-            // cout<<" # sZero "<<endl;
-            return false; }
+        bool operator<(const _sZero &) const { return false; }
         bool operator>(const _sZero &) const { return false; }
         bool operator<=(const _sZero &) const { return true; }
         bool operator>=(const _sZero &) const { return true; }
@@ -58,44 +55,20 @@ class snat {
             }
             return *this;
         }
-        
-
         bool operator==(const _sSuc &rhs) const {
-            if((*p1_).value_.index() != (*rhs.p1_).value_.index())  return false;
-            return (std::tie(*p1_) == std::tie(*rhs.p1_));
+            return std::tie(*p1_) == std::tie(*rhs.p1_);
         }
-
-        bool operator!=(const _sZero &rhs) const {
-            return true;
-        }
-        bool operator!=(const _sSuc &rhs) const {
-            return !(std::tie(*p1_) == std::tie(*rhs.p1_));
-        }
-        
         bool operator<(const _sSuc &rhs) const {
-            // cout<<" # sSuc "<<endl;
-            return (std::tie(*p1_) < std::tie(*rhs.p1_));
-        }
-        
-        bool operator>(const _sZero &rhs) const {
-            return true;
+            return std::tie(*p1_) < std::tie(*rhs.p1_);
         }
         bool operator>(const _sSuc &rhs) const {
-            return (std::tie(*rhs.p1_) < std::tie(*p1_));
-        }
-        
-        bool operator<=(const _sZero &rhs) const {
-            return false;
+            return std::tie(*p1_) > std::tie(*rhs.p1_);
         }
         bool operator<=(const _sSuc &rhs) const {
-            return (std::tie(*p1_) <= std::tie(*rhs.p1_));
-        }
-        
-        bool operator>=(const _sZero &rhs) const {
-            return true;
+            return std::tie(*p1_) <= std::tie(*rhs.p1_);
         }
         bool operator>=(const _sSuc &rhs) const {
-            return (std::tie(*p1_) >= std::tie(*rhs.p1_));
+            return std::tie(*p1_) >= std::tie(*rhs.p1_);
         }
     };
 
@@ -170,41 +143,33 @@ class snat {
         return *this; 
     }
 
-    bool operator==(const snat &rhs) const { 
+    bool operator==(const snat &rhs) const {
         if(value_.index() == rhs.value_.index()){
-            return value_ == rhs.value_; 
+             return value_ == rhs.value_;
         }else{
             return false;
         }
     }
 
-    bool operator<(const snat &rhs) const { 
+    bool operator<(const snat &rhs) const {
         if(value_ == rhs.value_) return false;
-        // cout<<" snat "<<endl;
-        if(std::holds_alternative<_sZero>(value_)){
-            if(std::holds_alternative<_sSuc>(rhs.value_)){
-                return true;
-            }
-            return false;
-        }
-        if(std::holds_alternative<_sSuc>(value_)){
-            if(std::holds_alternative<_sZero>(rhs.value_)){
-                return false;
-            }
-            if(std::holds_alternative<_sSuc>(rhs.value_)){
-                const _sSuc* this_ptr = std::get_if<_sSuc>(&value_);
-                const _sSuc* rhs_ptr = std::get_if<_sSuc>(&rhs.value_);
-                return *this_ptr < *rhs_ptr; 
-            }
-        }
-        return value_ < rhs.value_;
+        return value_ < rhs.value_; 
     }
 
-    bool operator>(const snat &rhs) const { return value_ > rhs.value_; }
+    bool operator>(const snat &rhs) const {
+        if(value_ == rhs.value_) return false;
+        return value_ > rhs.value_; 
+    }
 
-    bool operator<=(const snat &rhs) const { return value_ <= rhs.value_; }
+    bool operator<=(const snat &rhs) const {
+        if(value_ == rhs.value_) return true;
+        return value_ < rhs.value_; 
+    }
 
-    bool operator>=(const snat &rhs) const { return value_ >= rhs.value_; }
+    bool operator>=(const snat &rhs) const {
+        if(value_ == rhs.value_) return true;
+        return value_ > rhs.value_; 
+    }
 
 };
 
@@ -562,12 +527,11 @@ class DefiList{
   bool copy;
   bool linklist;
   int float_size;
-  int deque_max;
   
   void print_list(const slist<snat> &);
   slist<snat> receive_deque(slist<snat>);
 
-  std::deque<std::uint64_t> generateRandomNumbers(int, int);
+  std::deque<std::uint64_t> generateRandomNumbers(int);
   void checkRandomDeque(const std::deque<std::uint64_t>&);
 
 
@@ -575,7 +539,6 @@ public:
   DefiList(){
         copy = false;
         float_size = theConfig.get_float();
-        deque_max = theConfig.get_dequeMax();
   }
 
   void test_all_func(int);
@@ -599,9 +562,8 @@ class DefiTree{
 
   bool copy;
   int float_size;
-  int deque_max;
 
-  std::deque<std::uint64_t> generateRandomNumbers(int, int);
+  std::deque<std::uint64_t> generateRandomNumbers(int);
   void checkRandomDeque(const deque<uint64_t>&);
 
   void print_tree(const stree<snat> &);
@@ -611,7 +573,6 @@ public:
   DefiTree(){
         copy = false;
         float_size = theConfig.get_float();
-        deque_max = theConfig.get_dequeMax();
   }
 
   void test_all_func(int);

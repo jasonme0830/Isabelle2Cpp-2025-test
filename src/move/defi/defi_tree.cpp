@@ -10,7 +10,13 @@
 
 
 std::deque<std::uint64_t> 
-DefiTree::generateRandomNumbers(int count, int max) {
+DefiTree::generateRandomNumbers(int count) {
+    int max = 0;
+    if(theConfig.get_dequeMax()){
+        max = theConfig.get_dequeMax();
+    }else{
+        max = count;
+    }
     std::deque<std::uint64_t> randomNumbers;
     // randomNumbers.reserve(count); // 预分配空间以避免多次分配和重新分配
 
@@ -132,96 +138,101 @@ DefiTree::test_type()
     double copy_seconds;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_10 = (defi_recu::snatofnat(10) < defi_recu::snatofnat(10));
+        bool res_10 = (defi_recu::snatofnat(10) <= defi_recu::snatofnat(10));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
     std::cout << "*** 10<10? " << res_10 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_20 = (defi_recu::snatofnat(20) < defi_recu::snatofnat(20));
+        bool res_20 = (defi_recu::snatofnat(20) <= defi_recu::snatofnat(20));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
     std::cout << "*** 20<20? " << res_20 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_21 = (defi_recu::snatofnat(21) < defi_recu::snatofnat(21));
+        bool res_21 = (defi_recu::snatofnat(21) <= defi_recu::snatofnat(21));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
     std::cout << "*** 21<21? " << res_21 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_22 = (defi_recu::snatofnat(22) < defi_recu::snatofnat(22));
+        bool res_22 = (defi_recu::snatofnat(22) <= defi_recu::snatofnat(22));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
     std::cout << "*** 22<22? " << res_22 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_23 = (defi_recu::snatofnat(23) < defi_recu::snatofnat(23));
+        bool res_23 = (defi_recu::snatofnat(40) <= defi_recu::snatofnat(40));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 23<23? " << res_23 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 40<40? " << res_23 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_24 = (defi_recu::snatofnat(24) < defi_recu::snatofnat(24));
+        bool res_24 = (defi_recu::snatofnat(60) <= defi_recu::snatofnat(60));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 24<24? " << res_24 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 60<60? " << res_24 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_25 = (defi_recu::snatofnat(25) < defi_recu::snatofnat(25));
+        bool res_25 = (defi_recu::snatofnat(80) <= defi_recu::snatofnat(80));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 25<25? " << res_25 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 80<80? " << res_25 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_26 = (defi_recu::snatofnat(26) < defi_recu::snatofnat(26));
+        bool res_26 = (defi_recu::snatofnat(100) <= defi_recu::snatofnat(100));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 26<26? " << res_26 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 100<100? " << res_26 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_27 = (defi_recu::snatofnat(26) < defi_recu::snatofnat(27));
+        bool res_27 = (defi_recu::snatofnat(200) <= defi_recu::snatofnat(200));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 26<27? " << res_27 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 200<200? " << res_27 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_28 = (defi_recu::snatofnat(28) < defi_recu::snatofnat(28));
+        bool res_28 = (defi_recu::snatofnat(400) <= defi_recu::snatofnat(400));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 28<28? " << res_28 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 400<400? " << res_28 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_29 = (defi_recu::snatofnat(29) < defi_recu::snatofnat(29));
+        bool res_29 = (defi_recu::snatofnat(600) <= defi_recu::snatofnat(600));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 29<29? " << res_29 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 600<600? " << res_29 << "  time: " << copy_seconds << " s "<<endl;
 
     copy_start = std::chrono::high_resolution_clock::now();
-        bool res_30 = (defi_recu::snatofnat(30) < defi_recu::snatofnat(30));
+        bool res_30 = (defi_recu::snatofnat(800) <= defi_recu::snatofnat(800));
     copy_end = std::chrono::high_resolution_clock::now();  
     copy_elapsed = copy_end - copy_start;  
     copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
-    std::cout << "*** 30<30? " << res_30 << "  time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** 800<800? " << res_30 << "  time: " << copy_seconds << " s "<<endl;
 
-
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_31 = (defi_recu::snatofnat(1000) <= defi_recu::snatofnat(1000));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 1000<1000? " << res_31 << "  time: " << copy_seconds << " s "<<endl;
 }
 
 void
 DefiTree::test_tree_search(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     snat back_num = defi_recu::snatofnat(num_deque.back());
     stree<snat> init_tree = stree<snat>::sTip();
@@ -290,7 +301,7 @@ DefiTree::test_tree_search(int deque_size)
 void
 DefiTree::test_tree_insert(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     snat back_num = defi_recu::snatofnat(num_deque.back());
     num_deque.pop_back();
@@ -357,7 +368,7 @@ DefiTree::test_tree_insert(int deque_size)
 void
 DefiTree::test_tree_rightest(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     stree<snat> init_tree = stree<snat>::sTip();
     for(size_t i=0; i<num_deque.size(); i++){
@@ -422,7 +433,7 @@ DefiTree::test_tree_rightest(int deque_size)
 void 
 DefiTree::test_tree_rightestleft(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     stree<snat> init_tree = stree<snat>::sTip();
     for(size_t i=0; i<num_deque.size(); i++){
@@ -482,7 +493,7 @@ DefiTree::test_tree_rightestleft(int deque_size)
 void
 DefiTree::test_tree_delroot(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     stree<snat> init_tree = stree<snat>::sTip();
     for(size_t i=0; i<num_deque.size(); i++){
@@ -542,7 +553,7 @@ DefiTree::test_tree_delroot(int deque_size)
 void
 DefiTree::test_tree_delete(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     snat back_num = defi_recu::snatofnat(num_deque.back());
     stree<snat> init_tree = stree<snat>::sTip();
@@ -603,7 +614,7 @@ DefiTree::test_tree_delete(int deque_size)
 void
 DefiTree::test_tree_change(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     snat back_num = defi_recu::snatofnat(num_deque.back());
     snat target = defi_recu::snatofnat(num_deque.back()*10);
@@ -665,7 +676,7 @@ DefiTree::test_tree_change(int deque_size)
 void
 DefiTree::test_tree_search2(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     snat back_num = defi_recu::snatofnat(num_deque.back());
     stree<snat> init_tree = stree<snat>::sTip();
@@ -729,7 +740,7 @@ DefiTree::test_tree_search2(int deque_size)
 void 
 DefiTree::test_tree_search3(int deque_size)
 {
-    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
     snat back_num = defi_recu::snatofnat(num_deque.back());
     stree<snat> init_tree = stree<snat>::sTip();

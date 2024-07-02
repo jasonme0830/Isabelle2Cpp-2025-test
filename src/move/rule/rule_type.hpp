@@ -197,13 +197,12 @@ class RuleList{
 
   bool copy;
   int float_size;
-  int deque_max;
   
   template<typename T1>
   void print_list(const std::deque<T1> &);
   std::deque<std::uint64_t> receive_deque(std::deque<std::uint64_t>);
 
-  std::deque<std::uint64_t> generateRandomNumbers(int, int);
+  std::deque<std::uint64_t> generateRandomNumbers(int);
   void checkRandomDeque(const std::deque<std::uint64_t>&);
 
 
@@ -211,7 +210,6 @@ public:
   RuleList(){
         copy = false;
         float_size = theConfig.get_float();
-        deque_max = theConfig.get_dequeMax();
     }
 
   void test_all_func(int);
@@ -237,21 +235,19 @@ class RuleTree{
 
     bool copy;
     int float_size;
-    int deque_max;
 
     template<typename T1>
     void print_list(const std::deque<T1> &);
     void print_tree(const tree<uint64_t> &);
     tree<uint64_t> receive_tree(tree<uint64_t>);
 
-    std::deque<uint64_t> generateRandomNumbers(int, int);
+    std::deque<uint64_t> generateRandomNumbers(int);
     void checkRandomDeque(const deque<uint64_t>&);
 
 public:
     RuleTree(){
         copy = false;
         float_size = theConfig.get_float();
-        deque_max = theConfig.get_dequeMax();
     }
 
     void test_all_func(int);

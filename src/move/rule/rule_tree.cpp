@@ -9,7 +9,13 @@
 #include "rule_type.hpp"
 
 std::deque<std::uint64_t> 
-RuleTree::generateRandomNumbers(int count, int deque_max) {
+RuleTree::generateRandomNumbers(int count) {
+    int deque_max = 0;
+    if(theConfig.get_dequeMax()){
+        deque_max = theConfig.get_dequeMax();
+    }else{
+        deque_max = count;
+    }
     std::deque<std::uint64_t> randomNumbers;
     // randomNumbers.reserve(count); // 预分配空间以避免多次分配和重新分配
 
@@ -141,7 +147,7 @@ void
 RuleTree::test_tree_move(int deque_size)
 {
     //测试move功能没有问题
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
 
     tree<uint64_t> init_tree = tree<uint64_t>::Tip();
@@ -185,7 +191,7 @@ RuleTree::test_tree_move(int deque_size)
 void
 RuleTree::test_tree_insert(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
 
     tree<uint64_t> copy_tree = tree<uint64_t>::Tip();
@@ -247,7 +253,7 @@ RuleTree::test_tree_insert(int deque_size)
 void
 RuleTree::test_tree_delete(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size,deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -311,7 +317,7 @@ RuleTree::test_tree_delete(int deque_size)
 void
 RuleTree::test_tree_rightest(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     // checkRandomDeque(num_deque);
 
     tree<uint64_t> copy_tree = tree<uint64_t>::Tip();
@@ -365,7 +371,7 @@ RuleTree::test_tree_rightest(int deque_size)
 void
 RuleTree::test_tree_rightestleft(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -428,7 +434,7 @@ RuleTree::test_tree_rightestleft(int deque_size)
 void
 RuleTree::test_tree_change(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -494,7 +500,7 @@ RuleTree::test_tree_change(int deque_size)
 void
 RuleTree::test_tree_search1(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -559,7 +565,7 @@ RuleTree::test_tree_search1(int deque_size)
 void
 RuleTree::test_tree_search2(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -626,7 +632,7 @@ RuleTree::test_tree_search2(int deque_size)
 void
 RuleTree::test_tree_search3(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -692,7 +698,7 @@ RuleTree::test_tree_search3(int deque_size)
 void
 RuleTree::test_tree_delroot(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -755,7 +761,7 @@ RuleTree::test_tree_delroot(int deque_size)
 void
 RuleTree::test_tree_tolist(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 
@@ -821,7 +827,7 @@ RuleTree::test_tree_tolist(int deque_size)
 void
 RuleTree::test_tree_sort(int deque_size)
 {
-    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+    std::deque<uint64_t> num_deque = generateRandomNumbers(deque_size);
     int mid_num = deque_size /2;
     // checkRandomDeque(num_deque);
 

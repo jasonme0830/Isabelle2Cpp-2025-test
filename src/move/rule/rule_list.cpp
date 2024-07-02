@@ -15,7 +15,13 @@ RuleList::receive_deque(std::deque<std::uint64_t> exam)
 }
 
 std::deque<std::uint64_t> 
-RuleList::generateRandomNumbers(int count, int deque_max) {
+RuleList::generateRandomNumbers(int count) {
+    int deque_max = 0;
+    if(theConfig.get_dequeMax()){
+      deque_max = theConfig.get_dequeMax();
+    }else{
+      deque_max = count;
+    }
     std::deque<std::uint64_t> randomNumbers;
     // randomNumbers.reserve(count); // 预分配空间以避免多次分配和重新分配
 
@@ -101,7 +107,7 @@ RuleList::test_all_func(int deque_size){
 void
 RuleList::test_deque_move(int deque_size)
 {
-   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<std::uint64_t> copy_list;
@@ -134,7 +140,7 @@ RuleList::test_deque_move(int deque_size)
 void
 RuleList::test_AddListHead(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   std::uint64_t end_num = num_deque.back();
   num_deque.pop_back();
@@ -194,7 +200,7 @@ RuleList::test_AddListHead(int deque_size)
 void
 RuleList::test_AddListTail(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   std::uint64_t end_num = num_deque.back();
   num_deque.pop_back();
@@ -254,7 +260,7 @@ RuleList::test_AddListTail(int deque_size)
 void
 RuleList::test_AddListI(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   uint64_t mid_index = deque_size / 2;
   uint64_t end_num = num_deque.back();
   num_deque.pop_back();
@@ -316,7 +322,7 @@ void
 RuleList::test_DelListHead(int deque_size)
 {
 
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<std::uint64_t> copy_list = num_deque;
@@ -374,7 +380,7 @@ RuleList::test_DelListHead(int deque_size)
 void
 RuleList::test_DelListTail(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<std::uint64_t> copy_list = num_deque;
@@ -433,7 +439,7 @@ void
 RuleList::test_DelListI(int deque_size)
 {
 
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   uint64_t mid_index = deque_size / 2;
   // checkRandomDeque(num_deque);
 
@@ -492,7 +498,7 @@ RuleList::test_DelListI(int deque_size)
 void
 RuleList::test_change(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   uint64_t mid_index = deque_size / 2; 
   // checkRandomDeque(num_deque);
 
@@ -551,7 +557,7 @@ RuleList::test_change(int deque_size)
 void
 RuleList::test_search(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   size_t mid_index = deque_size / 2;
   // checkRandomDeque(num_deque);
 
@@ -610,8 +616,8 @@ RuleList::test_search(int deque_size)
 void
 RuleList::test_app(int deque_size)
 {
-   std::deque<std::uint64_t> num_deque_one = generateRandomNumbers(deque_size/2, deque_max);
-   std::deque<std::uint64_t> num_deque_two = generateRandomNumbers(deque_size/2, deque_max);
+   std::deque<std::uint64_t> num_deque_one = generateRandomNumbers(deque_size/2);
+   std::deque<std::uint64_t> num_deque_two = generateRandomNumbers(deque_size/2);
   // checkRandomDeque(num_deque);
 
   std::deque<std::uint64_t> copy_rule_one = num_deque_one;
@@ -673,7 +679,7 @@ RuleList::test_app(int deque_size)
 void
 RuleList::test_reverse(int deque_size)
 {
-   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<std::uint64_t> copy_list = num_deque;
@@ -732,7 +738,7 @@ RuleList::test_reverse(int deque_size)
 void
 RuleList::test_mergeSort(int deque_size)
 {
-   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
   std::deque<std::uint64_t> copy_list;
@@ -791,7 +797,7 @@ RuleList::test_mergeSort(int deque_size)
 void
 RuleList::test_bs(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   size_t mid_index = deque_size / 2;
   // checkRandomDeque(num_deque);
 

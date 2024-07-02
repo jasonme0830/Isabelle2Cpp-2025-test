@@ -293,7 +293,8 @@ int main(int argc, char* argv[]){
 
     theConfig.parse_config(argc, argv);
     theConfig.set_float(10);
-    theConfig.set_dequeMax(20);
+    //设置随机数的上限，0为不设上限
+    theConfig.set_dequeMax(0);
     //测试模式，有输出，数据样例小
     theConfig.set_testModel(true);
     //全函数测试

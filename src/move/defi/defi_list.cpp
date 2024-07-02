@@ -22,7 +22,13 @@ DefiList::receive_deque(slist<snat> exam)
 }
 
 std::deque<std::uint64_t> 
-DefiList::generateRandomNumbers(int count, int max) {
+DefiList::generateRandomNumbers(int count) {
+    int max = 0;
+    if(theConfig.get_dequeMax()){
+      max = theConfig.get_dequeMax();
+    }else{
+      max = count;
+    }
     std::deque<std::uint64_t> randomNumbers;
     // randomNumbers.reserve(count); // 预分配空间以避免多次分配和重新分配
 
@@ -87,9 +93,9 @@ DefiList::test_all_func(int deque_size){
 }
 
 void
-DefiList::test_deque_move(int size)
+DefiList::test_deque_move(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   slist<snat> one_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
@@ -124,7 +130,7 @@ DefiList::test_deque_move(int size)
 void
 DefiList::test_AddListHead(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
@@ -189,7 +195,7 @@ DefiList::test_AddListHead(int deque_size)
 void
 DefiList::test_AddListTail(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
@@ -255,7 +261,7 @@ DefiList::test_AddListTail(int deque_size)
 void
 DefiList::test_AddListI(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   int mid_index = deque_size / 2;
   snat snat_index = defi_recu::snatofnat(mid_index);
   // checkRandomDeque(num_deque);
@@ -322,7 +328,7 @@ DefiList::test_AddListI(int deque_size)
 void
 DefiList::test_DelListHead(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
@@ -385,7 +391,7 @@ DefiList::test_DelListHead(int deque_size)
 void
 DefiList::test_DelListTail(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
@@ -448,7 +454,7 @@ DefiList::test_DelListTail(int deque_size)
 void
 DefiList::test_DelListI(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   int mid_index = deque_size / 2;
   snat snat_index = defi_recu::snatofnat(mid_index);
   // checkRandomDeque(num_deque);
@@ -513,7 +519,7 @@ DefiList::test_DelListI(int deque_size)
 void
 DefiList::test_change(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   int mid_index = deque_size / 2;
   snat snat_index = defi_recu::snatofnat(mid_index);
   // checkRandomDeque(num_deque);
@@ -579,7 +585,7 @@ DefiList::test_change(int deque_size)
 void
 DefiList::test_search(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   snat end_num = defi_recu::snatofnat(num_deque.back());
   num_deque.pop_back();
@@ -645,8 +651,8 @@ void
 DefiList::test_app(int deque_size)
 {
   int mid_index = deque_size / 2;
-  std::deque<std::uint64_t> one_deque = generateRandomNumbers(mid_index, deque_max);
-  std::deque<std::uint64_t> two_deque = generateRandomNumbers(mid_index, deque_max);
+  std::deque<std::uint64_t> one_deque = generateRandomNumbers(mid_index);
+  std::deque<std::uint64_t> two_deque = generateRandomNumbers(mid_index);
   // checkRandomDeque(num_deque);
 
   slist<snat> snat_deque_one = slist<snat>::sNil(); 
@@ -707,7 +713,7 @@ DefiList::test_app(int deque_size)
 void
 DefiList::test_reverse(int deque_size)
 {
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size, deque_max);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
   slist<snat> snat_deque = slist<snat>::sNil(); 
   for(size_t i=0;i<num_deque.size();i++){
