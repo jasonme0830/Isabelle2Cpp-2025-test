@@ -2218,8 +2218,7 @@ template<typename T1>
 slist<T1> DelListHead(const slist<T1> &arg1) {
     // DelListHead (sCons x xs) = xs
     if (arg1.is_sCons()) {
-        auto xs = arg1.as_sCons().p2();
-        return xs;
+        return (*arg1.as_sCons().p2_);
     }
 
     // DelListHead sNil = sNil
@@ -2235,7 +2234,7 @@ slist<T1> DelListTail(slist<T1> arg1) {
 
     // DelListTail (sCons a sNil) = sNil
     if (arg1.is_sCons()) {
-        if (std::move(*arg1.as_sCons().p2_).is_sNil()) {
+        if ((*arg1.as_sCons().p2_).is_sNil()) {
             return slist<T1>::sNil();
         }
     }
@@ -2243,11 +2242,10 @@ slist<T1> DelListTail(slist<T1> arg1) {
     // DelListTail (sCons x xs) =  sCons x (DelListTail xs)
     auto x = std::move(arg1.as_sCons().p1_);
     auto xs = std::move(*arg1.as_sCons().p2_);
-    auto temp0 = slist<T1>::sCons(
+    return slist<T1>::sCons(
         std::move(x),
         DelListTail(std::move(xs))
     );
-    return temp0;
 }
 
 template<typename T1>
@@ -2281,11 +2279,10 @@ slist<T1> DelListI(snat arg1, slist<T1> arg2) {
     auto i = std::move(*arg1.as_sSuc().p1_);
     auto x = std::move(arg2.as_sCons().p1_);
     auto xs = std::move(*arg2.as_sCons().p2_);
-    auto temp0 = slist<T1>::sCons(
+    return slist<T1>::sCons(
         std::move(x),
         DelListI(std::move(i), std::move(xs))
     );
-    return temp0;
 }
 
 template<typename T1>
@@ -2357,14 +2354,13 @@ bool SearchList(T1 arg1, slist<T1> arg2) {
     }
 
     // SearchList a (sCons x xs) = (if a=x then True else (SearchList a xs))
-    auto a = std::move(arg1);
     auto x = std::move(arg2.as_sCons().p1_);
     auto xs = std::move(*arg2.as_sCons().p2_);
     bool temp0;
-    if (a == x) {
+    if (arg1 == x) {
         temp0 = true;
     } else {
-        temp0 = SearchList(std::move(a), std::move(xs));
+        temp0 = SearchList(std::move(arg1), std::move(xs));
     }
     return temp0;
 }
@@ -2373,19 +2369,16 @@ template<typename T1>
 slist<T1> app(slist<T1> arg1, slist<T1> arg2) {
     // app sNil as =as
     if (arg1.is_sNil()) {
-        auto as = std::move(arg2);
-        return as;
+        return arg2;
     }
 
     // app(sCons a as ) bs= sCons a (app as bs)
     auto a = std::move(arg1.as_sCons().p1_);
     auto as = std::move(*arg1.as_sCons().p2_);
-    auto bs = std::move(arg2);
-    auto temp0 = slist<T1>::sCons(
+    return slist<T1>::sCons(
         std::move(a),
-        app(std::move(as), std::move(bs))
+        app(std::move(as), std::move(arg2))
     );
-    return temp0;
 }
 
 template<typename T1>
@@ -2407,69 +2400,48 @@ slist<T1> Reverse(slist<T1> arg1) {
 }
 
 template<typename T1>
-bool searchtree1(const T1 &arg1, const stree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree1 a sTip=False
-        if (arg2.is_sTip()) {
-            return false;
-        }
+bool searchtree1(T1 arg1, stree<T1> arg2) {
+    // searchtree1 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
 
-        // searchtree1 a (sNode left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
-        auto a = arg1;
-        auto left = arg2.as_sNode().p1();
-        auto x = arg2.as_sNode().p2();
-        auto right = arg2.as_sNode().p3();
-        return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
-    };
-
-    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // searchtree1 a (sNode left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_sNode().p1_);
+    auto x = std::move(arg2.as_sNode().p2());
+    auto right = std::move(*arg2.as_sNode().p3_);
+    return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
 }
 
 template<typename T1>
-bool searchtree2(const T1 &arg1, const stree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree2 a sTip=False
-        if (arg2.is_sTip()) {
-            return false;
-        }
+bool searchtree2(T1 arg1, stree<T1> arg2) {
+    // searchtree2 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
 
-        // searchtree2 a (sNode left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
-        auto a = arg1;
-        auto left = arg2.as_sNode().p1();
-        auto x = arg2.as_sNode().p2();
-        auto right = arg2.as_sNode().p3();
-        return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
-    };
-
-    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // searchtree2 a (sNode left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_sNode().p1_);
+    auto x = std::move(arg2.as_sNode().p2_);
+    auto right = std::move(*arg2.as_sNode().p3_);
+    return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
 }
 
 template<typename T1>
 bool searchtree3(const T1 &arg1, const stree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree3 a sTip=False
-        if (arg2.is_sTip()) {
-            return false;
-        }
+    // searchtree3 a sTip=False
+    if (arg2.is_sTip()) {
+        return false;
+    }
 
-        // searchtree3 a (sNode left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
-        auto a = arg1;
-        auto left = arg2.as_sNode().p1();
-        auto x = arg2.as_sNode().p2();
-        auto right = arg2.as_sNode().p3();
-        return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
-    };
-
-    static std::map<std::tuple<T1, stree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // searchtree3 a (sNode left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_sNode().p1_);
+    auto x = std::move(arg2.as_sNode().p2_);
+    auto right = std::move(*arg2.as_sNode().p3_);
+    return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
 }
 
 template<typename T1>
@@ -2632,9 +2604,9 @@ stree<T1> changetree(T1 arg1, T1 arg2, stree<T1> arg3) {
     stree<T1> temp0;
     if (a == x) {
         auto temp1 = stree<T1>::sNode(
-            std::move(left),
-            std::move(b),
-            std::move(right)
+            left,
+            b,
+            right
         );
         temp0 = std::move(temp1);
     } else {
@@ -2642,14 +2614,14 @@ stree<T1> changetree(T1 arg1, T1 arg2, stree<T1> arg3) {
         if (a < x) {
             auto temp3 = stree<T1>::sNode(
                 changetree(std::move(a), std::move(b), std::move(left)),
-                std::move(x),
-                std::move(right)
+                x,
+                right
             );
             temp2 = std::move(temp3);
         } else {
             auto temp4 = stree<T1>::sNode(
-                std::move(left),
-                std::move(x),
+                left,
+                x,
                 changetree(std::move(a), std::move(b), std::move(right))
             );
             temp2 = std::move(temp4);

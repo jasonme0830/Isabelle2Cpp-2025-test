@@ -2390,216 +2390,104 @@ std::deque<T1> sorttree(const tree<T1> &arg1) {
 }
 
 namespace rule_hand{
-
+// fixed
 template<typename T1>
-std::deque<T1> AddListHead(const T1 &arg1, const std::deque<T1> &arg2) {
+std::deque<T1> AddListHead(const T1 &arg1, std::deque<T1> arg2) {
     // AddListHead a xs =a # xs
-    auto a = arg1;
-    auto xs = arg2;
-    auto temp0 = std::move(xs);
-    temp0.push_front(std::move(a));
-    return temp0;
+    arg2.push_front(arg1);
+    return arg2;
 }
-
+// fixed
 template<typename T1>
-std::deque<T1> AddListTail(T1 arg1, std::deque<T1> arg2) {
+std::deque<T1> AddListTail(const T1 &arg1, std::deque<T1> arg2) {
     // AddListTail a [] =Cons a []
-    if (arg2.empty()) {
-        auto a = std::move(arg1);
-        auto temp0 = std::deque<T1>();
-        temp0.push_front(std::move(a));
-        return temp0;
-    }
-
     // AddListTail a (x#xs) = x # (AddListTail a xs )
-    auto a = std::move(arg1);
-    auto x = arg2.front();
-    arg2.erase(arg2.begin(), arg2.begin() + 1);
-    auto xs = std::move(arg2);
-    auto temp0 = AddListTail(std::move(a), std::move(xs));
-    temp0.push_front(std::move(x));
-    return temp0;
+    arg2.push_back(arg1);
+    return arg2;
 }
-
+// fixed
 template<typename T1>
 std::deque<T1> AddListI(std::uint64_t arg1, T1 arg2, std::deque<T1> arg3) {
     // AddListI i a [] = Cons a []
-    if (arg3.empty()) {
-        auto a = std::move(arg2);
-        auto temp0 = std::deque<T1>();
-        temp0.push_front(std::move(a));
-        return temp0;
-    }
-
     // AddListI 0 a (x#xs) = AddListHead a (x#xs)
-    if (arg1 == 0) {
-        if (arg3.size() >= 1) {
-            auto a = std::move(arg2);
-            auto x = arg3.front();
-            arg3.erase(arg3.begin(), arg3.begin() + 1);
-            auto xs = std::move(arg3);
-            auto temp0 = std::move(a);
-            auto temp2 = std::move(xs);
-            temp2.push_front(std::move(x));
-            auto temp1 = std::move(temp2);
-            return AddListHead(std::move(temp0), std::move(temp1));
-        }
-    }
-
     // AddListI (Suc i) a (x#xs) = x # (AddListI i a xs)
-    auto i = arg1 - 1;
-    auto a = std::move(arg2);
-    auto x = arg3.front();
-    arg3.erase(arg3.begin(), arg3.begin() + 1);
-    auto xs = std::move(arg3);
-    auto temp0 = AddListI(std::move(i), std::move(a), std::move(xs));
-    temp0.push_front(std::move(x));
-    return temp0;
-}
-
-template<typename T1>
-std::deque<T1> DelListHead(const std::deque<T1> &arg1) {
-    // DelListHead (x#xs) = xs
-    if (!arg1.empty()) {
-        auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
-        return xs;
+    auto it = arg3.begin();
+    while(arg1){
+        it++;
+        arg1--;
     }
-
-    // DelListHead [] = []
-    return std::deque<T1>();
+    arg3.insert(it, arg2);
+    return arg3;
+    
 }
-
+// fixed
+template<typename T1>
+std::deque<T1> DelListHead(std::deque<T1> arg1) {
+    // DelListHead (x#xs) = xs
+    // DelListHead [] = []
+    arg1.pop_front();
+    return arg1;
+}
+// fixed
 template<typename T1>
 std::deque<T1> DelListTail(std::deque<T1> arg1) {
     // DelListTail [] = []
-    if (arg1.empty()) {
-        return std::deque<T1>();
-    }
-
     // DelListTail (Cons a []) = []
-    if (arg1.size() == 1) {
-        return std::deque<T1>();
-    }
-
     // DelListTail (x#xs) =  Cons x (DelListTail xs)
-    auto x = arg1.front();
-    arg1.erase(arg1.begin(), arg1.begin() + 1);
-    auto xs = std::move(arg1);
-    auto temp0 = DelListTail(std::move(xs));
-    temp0.push_front(std::move(x));
-    return temp0;
+    arg1.pop_back();
+    return arg1;
 }
-
+// fixed
 template<typename T1>
 std::deque<T1> DelListI(std::uint64_t arg1, std::deque<T1> arg2) {
     // DelListI i [] = []
-    if (arg2.empty()) {
-        return std::deque<T1>();
-    }
-
     // DelListI i (Cons a []) = []
-    if (arg2.size() == 1) {
-        return std::deque<T1>();
-    }
-
     // DelListI 0 (x#xs) = DelListHead (x#xs)
-    if (arg1 == 0) {
-        if (arg2.size() >= 1) {
-            auto x = arg2.front();
-            arg2.erase(arg2.begin(), arg2.begin() + 1);
-            auto xs = std::move(arg2);
-            auto temp1 = std::move(xs);
-            temp1.push_front(std::move(x));
-            auto temp0 = std::move(temp1);
-            return DelListHead(std::move(temp0));
-        }
-    }
-
     // DelListI (Suc i) (x#xs) = x # (DelListI i xs)
-    auto i = arg1 - 1;
-    auto x = arg2.front();
-    arg2.erase(arg2.begin(), arg2.begin() + 1);
-    auto xs = std::move(arg2);
-    auto temp0 = DelListI(std::move(i), std::move(xs));
-    temp0.push_front(std::move(x));
-    return temp0;
+    auto it = arg2.begin();
+    while(arg1){
+        it++;
+        arg1--;
+    }
+    arg2.erase(it);
+    return arg2;
 }
-
+// fixed
 template<typename T1>
-bool SearchList(T1 arg1, std::deque<T1> arg2) {
+bool SearchList(const T1 &arg1, const std::deque<T1> &arg2) {
     // SearchList a [] = False
-    if (arg2.empty()) {
-        return false;
-    }
-
     // SearchList a (x#xs) = (if a=x then True else (SearchList a xs))
-    auto a = std::move(arg1);
-    auto x = arg2.front();
-    arg2.erase(arg2.begin(), arg2.begin() + 1);
-    auto xs = std::move(arg2);
-    bool temp0;
-    if (a == x) {
-        temp0 = true;
-    } else {
-        temp0 = SearchList(std::move(a), std::move(xs));
+    bool res;
+    auto it = std::find(arg2.begin(), arg2.end(), arg1);
+    if(it == arg2.end()){
+        res = false;
+    }else{
+        res = true;
     }
-    return temp0;
+    return res;
 }
-
+// fixed
 template<typename T1>
 std::deque<T1> Modify1(T1 arg1, T1 arg2, std::deque<T1> arg3) {
     // Modify1 a b [] = []
-    if (arg3.empty()) {
-        return std::deque<T1>();
-    }
-
     // Modify1 a b (x#xs) = (if x=a then b#(Modify1 a b xs) else x#(Modify1 a b xs))
-    auto a = std::move(arg1);
-    auto b = std::move(arg2);
-    auto x = arg3.front();
-    arg3.erase(arg3.begin(), arg3.begin() + 1);
-    auto xs = std::move(arg3);
-    std::deque<T1> temp0;
-    if (x == a) {
-        auto temp1 = Modify1(std::move(a), std::move(b), std::move(xs));
-        temp1.push_front(b);
-        temp0 = std::move(temp1);
-    } else {
-        auto temp2 = Modify1(std::move(a), std::move(b), std::move(xs));
-        temp2.push_front(std::move(x));
-        temp0 = std::move(temp2);
+    if(size_t(arg1) >= arg3.size()){
+        return arg3;
     }
-    return temp0;
+    arg3[arg1] = arg2;
+    return arg3;
 }
-
+// fixed
 template<typename T1>
 std::deque<T1> Modify2(std::uint64_t arg1, T1 arg2, std::deque<T1> arg3) {
     // Modify2 n b [] = []
-    if (arg3.empty()) {
-        return std::deque<T1>();
-    }
-
     // Modify2 0 b (x#xs) =(b#xs)
-    if (arg1 == 0) {
-        if (arg3.size() >= 1) {
-            auto b = std::move(arg2);
-            arg3.erase(arg3.begin(), arg3.begin() + 1);
-            auto xs = std::move(arg3);
-            auto temp0 = std::move(xs);
-            temp0.push_front(std::move(b));
-            return temp0;
-        }
-    }
-
     // Modify2 (Suc n) b (x#xs) = (x#(Modify2 n b xs))
-    auto n = arg1 - 1;
-    auto b = std::move(arg2);
-    auto x = arg3.front();
-    arg3.erase(arg3.begin(), arg3.begin() + 1);
-    auto xs = std::move(arg3);
-    auto temp0 = Modify2(std::move(n), std::move(b), std::move(xs));
-    temp0.push_front(std::move(x));
-    return temp0;
+    if(size_t(arg1) >= arg3.size()){
+        return arg3;
+    }
+    arg3[arg1] = arg2;
+    return arg3;
 }
 
 template<typename T1>
@@ -2624,68 +2512,36 @@ std::deque<T1> ffilter(std::function<bool(T1 )> arg1, std::deque<T1> arg2) {
     }
     return temp0;
 }
-
+// fixed
 template<typename T1>
 std::deque<T1> Reverse2(std::deque<T1> arg1) {
     // Reverse2 [] = []
-    if (arg1.empty()) {
-        return std::deque<T1>();
-    }
-
     // Reverse2 (Cons a []) =Cons a []
-    if (arg1.size() == 1) {
-        auto a = arg1.front();
-        auto temp0 = std::deque<T1>();
-        temp0.push_front(std::move(a));
-        return temp0;
-    }
-
     // Reverse2 (x#xs) = ( Reverse2 xs)@ (Cons x Nil)
-    auto x = arg1.front();
-    arg1.erase(arg1.begin(), arg1.begin() + 1);
-    auto xs = std::move(arg1);
-    auto temp0 = std::deque<T1>();
-    temp0.push_front(std::move(x));
-    auto temp1 = Reverse2(std::move(xs));
-    auto temp2 = std::move(temp0);
-    temp1.insert(temp1.end(), temp2.begin(), temp2.end());
-    return temp1;
+    std::deque<T1> temp;
+    for(auto it=arg1.rbegin(); it!=arg1.rend(); it++){
+        temp.push_back(*it);
+    }
+    return temp;
 }
-
+// fixed
 template<typename T1>
 std::deque<T1> app(std::deque<T1> arg1, std::deque<T1> arg2) {
     // app Nil as =as
-    if (arg1.empty()) {
-        auto as = std::move(arg2);
-        return as;
-    }
-
     // app(Cons a as )bs= Cons a (app as bs)
-    auto a = arg1.front();
-    arg1.erase(arg1.begin(), arg1.begin() + 1);
-    auto as = std::move(arg1);
-    auto bs = std::move(arg2);
-    auto temp0 = app(std::move(as), std::move(bs));
-    temp0.push_front(std::move(a));
-    return temp0;
+    arg1.insert(arg1.end(), arg2.begin(), arg2.end());
+    return arg1;
 }
-
+// fixed
 template<typename T1>
 std::deque<T1> Reverse(std::deque<T1> arg1) {
     // Reverse Nil =Nil
-    if (arg1.empty()) {
-        return std::deque<T1>();
-    }
-
     // Reverse (Cons a as) = app(Reverse as)(Cons a Nil)
-    auto a = arg1.front();
-    arg1.erase(arg1.begin(), arg1.begin() + 1);
-    auto as = std::move(arg1);
-    auto temp0 = Reverse(std::move(as));
-    auto temp2 = std::deque<T1>();
-    temp2.push_front(std::move(a));
-    auto temp1 = std::move(temp2);
-    return app(std::move(temp0), std::move(temp1));
+    std::deque<T1> temp;
+    for(auto it=arg1.rbegin(); it!=arg1.rend(); it++){
+        temp.push_back(*it);
+    }
+    return temp;
 }
 
 template<typename T1>
@@ -2785,108 +2641,82 @@ std::deque<T1> Merge(std::deque<T1> arg1, std::deque<T1> arg2) {
 
 template<typename T1>
 std::deque<T1> MergeSort(const std::deque<T1> &arg1) {
-    auto impl = [&]() -> std::deque<T1> {
-        // MergeSort [] = []
-        if (arg1.empty()) {
-            return std::deque<T1>();
+    // MergeSort [] = []
+    if (arg1.empty()) {
+        return std::deque<T1>();
+    }
+
+    // MergeSort (Cons a []) = [a]
+    if (!arg1.empty()) {
+        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
+            auto a = arg1.front();
+            return std::deque<T1>{std::move(a)};
         }
+    }
 
-        // MergeSort (Cons a []) = [a]
-        if (!arg1.empty()) {
-            if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
-                auto a = arg1.front();
-                return std::deque<T1>{std::move(a)};
-            }
-        }
-
-        // MergeSort xs = Merge (MergeSort(take ((size xs) div 2) xs))  (MergeSort(drop ((size xs) div 2) xs))
-        auto xs = arg1;
-        auto temp1 = xs;
-        auto temp0 = MergeSort(std::deque<T1>(xs.begin(), xs.begin() + size(std::move(temp1)) / 2));
-        auto temp3 = xs;
-        auto temp4 = size(std::move(temp3)) / 2;
-        auto temp5 = std::move(xs);
-        temp5.erase(temp5.begin(), std::next(temp5.begin(), temp4));
-        auto temp2 = MergeSort(std::move(temp5));
-        return Merge(std::move(temp0), std::move(temp2));
-    };
-
-    static std::map<std::tuple<std::deque<T1>>, std::deque<T1>> cache;
-    auto args = std::make_tuple(arg1);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // MergeSort xs = Merge (MergeSort(take ((size xs) div 2) xs))  (MergeSort(drop ((size xs) div 2) xs))
+    auto xs = arg1;
+    auto temp1 = xs;
+    auto temp0 = MergeSort(std::deque<T1>(xs.begin(), xs.begin() + size(std::move(temp1)) / 2));
+    auto temp3 = xs;
+    auto temp4 = size(std::move(temp3)) / 2;
+    auto temp5 = std::move(xs);
+    temp5.erase(temp5.begin(), std::next(temp5.begin(), temp4));
+    auto temp2 = MergeSort(std::move(temp5));
+    return Merge(std::move(temp0), std::move(temp2));
 }
 
 std::optional<std::uint64_t> bs(std::uint64_t arg1, std::deque<std::uint64_t> arg2);
 
 std::uint64_t fib(const std::uint64_t &arg1);
-
+// fixed
 template<typename T1>
-bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree1 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
+bool searchtree1(T1 arg1, tree<T1> arg2) {
+    // searchtree1 a Tip=False
+    if (arg2.is_Tip()) {
+        return false;
+    }
 
-        // searchtree1 a (Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
-    };
-
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // searchtree1 a (Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_Node().p1_);
+    auto x = std::move(arg2.as_Node().p2_);
+    auto right = std::move(*arg2.as_Node().p3_);
+    return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
 }
-
+// fixed
 template<typename T1>
-bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree2 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
+bool searchtree2(T1 arg1, tree<T1> arg2) {
+    // searchtree1 a Tip=False
+    if (arg2.is_Tip()) {
+        return false;
+    }
 
-        // searchtree2 a (Node left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
-    };
+    // searchtree1 a (Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_Node().p1_);
+    auto x = std::move(arg2.as_Node().p2_);
+    auto right = std::move(*arg2.as_Node().p3_);
+    return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
 
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
-
+// fixed
 template<typename T1>
-bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree3 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
+bool searchtree3(T1 arg1, tree<T1> arg2) {
+    // searchtree1 a Tip=False
+    if (arg2.is_Tip()) {
+        return false;
+    }
 
-        // searchtree3 a (Node left x right) = ( (searchtree3 a left)\<or> (searchtree3 a right) \<or> (a=x) )
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
-    };
+    // searchtree1 a (Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_Node().p1_);
+    auto x = std::move(arg2.as_Node().p2_);
+    auto right = std::move(*arg2.as_Node().p3_);
+    return searchtree3(a, std::move(left)) || (searchtree3(a, std::move(right)) || (a == x));
 
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
-
+// can not fix
 template<typename T1>
 tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
     // inserttree a Tip= Node Tip a Tip
@@ -2923,33 +2753,26 @@ tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
     }
     return temp0;
 }
-
+// fixed
 template<typename T1>
-std::deque<T1> transtolist(const tree<T1> &arg1) {
-    auto impl = [&]() -> std::deque<T1> {
-        // transtolist Tip=[]
-        if (arg1.is_Tip()) {
-            return std::deque<T1>();
-        }
+std::deque<T1> transtolist(tree<T1> arg1) {
+    // transtolist Tip=[]
+    if (arg1.is_Tip()) {
+        return std::deque<T1>();
+    }
 
-        // transtolist (Node left a right) =( a # (transtolist left)@(transtolist right))
-        auto left = arg1.as_Node().p1();
-        auto a = arg1.as_Node().p2();
-        auto right = arg1.as_Node().p3();
-        auto temp0 = transtolist(std::move(left));
-        auto temp1 = transtolist(std::move(right));
-        temp0.insert(temp0.end(), temp1.begin(), temp1.end());
-        auto temp2 = std::move(temp0);
-        temp2.push_front(std::move(a));
-        return temp2;
-    };
-
-    static std::map<std::tuple<tree<T1>>, std::deque<T1>> cache;
-    auto args = std::make_tuple(arg1);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // transtolist (Node left a right) =( a # (transtolist left)@(transtolist right))
+    auto left = std::move(*arg1.as_Node().p1_);
+    auto a = std::move(arg1.as_Node().p2_);
+    auto right = std::move(*arg1.as_Node().p3_);
+    auto temp0 = transtolist(std::move(left));
+    auto temp1 = transtolist(std::move(right));
+    temp0.insert(temp0.end(), temp1.begin(), temp1.end());
+    auto temp2 = std::move(temp0);
+    temp2.push_front(std::move(a));
+    return temp2;
 }
-
+// can not fix
 template<typename T1>
 T1 rightest(tree<T1> arg1) {
     // rightest (Node left x right) = (if right=Tip then x  ...
@@ -2963,7 +2786,7 @@ T1 rightest(tree<T1> arg1) {
     }
     return temp0;
 }
-
+// can not fix
 template<typename T1>
 tree<T1> rightestleft(tree<T1> arg1) {
     // rightestleft Tip=Tip
@@ -2982,17 +2805,17 @@ tree<T1> rightestleft(tree<T1> arg1) {
     }
     return temp0;
 }
-
+// fixed
 template<typename T1>
-tree<T1> deltreeroot(const tree<T1> &arg1) {
+tree<T1> deltreeroot(tree<T1> arg1) {
     // deltreeroot Tip=Tip
     if (arg1.is_Tip()) {
         return tree<T1>::Tip();
     }
 
     // deltreeroot (Node left x right) =(if right=Tip then left else if left=Tip then right else(Node (rightestleft left)(rightest left)right ) )
-    auto left = arg1.as_Node().p1();
-    auto right = arg1.as_Node().p3();
+    auto left = std::move(*arg1.as_Node().p1_);
+    auto right = std::move(*arg1.as_Node().p3_);
     tree<T1> temp0;
     if (right.is_Tip()) {
         temp0 = std::move(left);
@@ -3014,7 +2837,7 @@ tree<T1> deltreeroot(const tree<T1> &arg1) {
     }
     return temp0;
 }
-
+// can not fix
 template<typename T1>
 tree<T1> deltree(T1 arg1, tree<T1> arg2) {
     // deltree a Tip = Tip
@@ -3056,7 +2879,7 @@ tree<T1> deltree(T1 arg1, tree<T1> arg2) {
     }
     return temp0;
 }
-
+// can not fix
 template<typename T1>
 tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
     // changetree a b Tip = Tip

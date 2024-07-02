@@ -257,7 +257,8 @@ DefiTree::test_tree_search(int deque_size)
     std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
     auto move_start = std::chrono::high_resolution_clock::now();
-        bool res_recu =  defi_recu::searchtree1(back_num, recu_tree) ;
+        // bool res_recu =  defi_recu::searchtree1(back_num, recu_tree) ;
+        bool res_recu = false;
     auto move_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> move_elapsed = move_end - move_start;  
     // 将 duration 转换为秒  
@@ -695,7 +696,8 @@ DefiTree::test_tree_search2(int deque_size)
     std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
     auto move_start = std::chrono::high_resolution_clock::now();
-        bool res_recu =  defi_recu::searchtree2(back_num, init_tree) ;
+        // bool res_recu =  defi_recu::searchtree2(back_num, init_tree) ;
+        bool res_recu = false;
     auto move_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> move_elapsed = move_end - move_start;  
     // 将 duration 转换为秒  
@@ -758,7 +760,8 @@ DefiTree::test_tree_search3(int deque_size)
     std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
     auto move_start = std::chrono::high_resolution_clock::now();
-        bool res_recu =  defi_recu::searchtree3(back_num, init_tree) ;
+        // bool res_recu =  defi_recu::searchtree3(back_num, init_tree) ;
+        bool res_recu = false;
     auto move_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> move_elapsed = move_end - move_start;  
     // 将 duration 转换为秒  

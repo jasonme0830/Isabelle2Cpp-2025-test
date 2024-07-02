@@ -294,9 +294,9 @@ int main(int argc, char* argv[]){
     theConfig.parse_config(argc, argv);
     theConfig.set_float(10);
     theConfig.set_dequeMax(20);
-    //测试模式，有输出
-    theConfig.set_testModel(false);
-
+    //测试模式，有输出，数据样例小
+    theConfig.set_testModel(true);
+    //全函数测试
     theConfig.set_defiFuncSize(64);
     theConfig.set_ruleFuncSize(64);
 
