@@ -1603,66 +1603,55 @@ tree<T1> changetree(T1 arg1, T1 arg2, tree<T1> arg3) {
 
 
 namespace defi_hand{
-
+// fixed
 template<typename T1>
 slist<T1> AddListHead(const T1 &arg1, const slist<T1> &arg2) {
     // AddListHead a xs = sCons a  xs
-    auto a = arg1;
-    auto xs = arg2;
-    auto temp0 = slist<T1>::sCons(
-        std::move(a),
-        std::move(xs)
+    return slist<T1>::sCons(
+        arg1,
+        arg2
     );
-    return temp0;
 }
-
+// fixed
 template<typename T1>
 slist<T1> AddListTail(T1 arg1, slist<T1> arg2) {
     // AddListTail a sNil =sCons a sNil
     if (arg2.is_sNil()) {
-        auto a = std::move(arg1);
-        auto temp0 = slist<T1>::sCons(
-            std::move(a),
+        return slist<T1>::sCons(
+            arg1,
             slist<T1>::sNil()
         );
-        return temp0;
     }
 
     // AddListTail a (sCons x xs) = sCons x  (AddListTail a xs )
-    auto a = std::move(arg1);
     auto x = std::move(arg2.as_sCons().p1_);
     auto xs = std::move(*arg2.as_sCons().p2_);
-    auto temp0 = slist<T1>::sCons(
+    return slist<T1>::sCons(
         std::move(x),
-        AddListTail(std::move(a), std::move(xs))
+        AddListTail(arg1, std::move(xs))
     );
-    return temp0;
 }
-
+// fixed
 template<typename T1>
 slist<T1> AddListI(std::uint64_t arg1, T1 arg2, slist<T1> arg3) {
     // AddListI i a sNil = sCons a sNil
     if (arg3.is_sNil()) {
-        auto a = std::move(arg2);
-        auto temp0 = slist<T1>::sCons(
-            std::move(a),
+        return slist<T1>::sCons(
+            arg2,
             slist<T1>::sNil()
         );
-        return temp0;
     }
 
     // AddListI Zero a (sCons x xs) = AddListHead a (sCons x xs)
     if (arg1 == 0) {
         if (arg3.is_sCons()) {
-            auto a = std::move(arg2);
             auto x = std::move(arg3.as_sCons().p1_);
             auto xs = std::move(*arg3.as_sCons().p2_);
-            auto temp0 = std::move(a);
             auto temp1 = slist<T1>::sCons(
                 std::move(x),
                 std::move(xs)
             );
-            return AddListHead(std::move(temp0), std::move(temp1));
+            return AddListHead(std::move(arg2), std::move(temp1));
         }
     }
 
@@ -1869,49 +1858,35 @@ slist<T1> Reverse(slist<T1> arg1) {
     );
     return app(std::move(temp0), std::move(temp1));
 }
-
+// fixed
 template<typename T1>
-bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree1 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
+bool searchtree1(T1 arg1, tree<T1> arg2) {
+    // searchtree1 a Tip=False
+    if (arg2.is_Tip()) {
+        return false;
+    }
 
-        // searchtree1 a ( Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
-    };
-
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // searchtree1 a ( Node left x right) = (a= x \<or> (searchtree1 a left)\<or> (searchtree1 a right))
+    auto a = std::move(arg1);
+    auto left = std::move(*arg2.as_Node().p1_);
+    auto x = std::move(arg2.as_Node().p2());
+    auto right = std::move(*arg2.as_Node().p3_);
+    return (a == x) || (searchtree1(a, std::move(left)) || searchtree1(std::move(a), std::move(right)));
 }
-
+// fixed
 template<typename T1>
 bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
-    auto impl = [&]() -> bool {
-        // searchtree2 a Tip=False
-        if (arg2.is_Tip()) {
-            return false;
-        }
+    // searchtree2 a Tip=False
+    if (arg2.is_Tip()) {
+        return false;
+    }
 
-        // searchtree2 a ( Node left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
-        auto a = arg1;
-        auto left = arg2.as_Node().p1();
-        auto x = arg2.as_Node().p2();
-        auto right = arg2.as_Node().p3();
-        return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
-    };
-
-    static std::map<std::tuple<T1, tree<T1>>, bool> cache;
-    auto args = std::make_tuple(arg1, arg2);
-    auto it = cache.find(args);
-    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+    // searchtree2 a ( Node left x right) = ( (searchtree2 a left) \<or> (a=x) \<or>  (searchtree2 a right))
+    auto a = arg1;
+    auto left = arg2.as_Node().p1();
+    auto x = arg2.as_Node().p2();
+    auto right = arg2.as_Node().p3();
+    return searchtree2(a, std::move(left)) || ((a == x) || searchtree2(std::move(a), std::move(right)));
 }
 
 template<typename T1>

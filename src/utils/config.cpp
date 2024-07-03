@@ -64,7 +64,6 @@ Config::parse_config(int argc, char* argv[]){
 
 void Config::trans_base(string base)
 {
-  cout<<"base: "<<base<<endl;
   if(base_map.count(base)){
     theConfig.set_base(base_map[base]);
   }else{
@@ -74,7 +73,6 @@ void Config::trans_base(string base)
 }
 void Config::trans_type(string type)
 {
-  cout<<"type: "<<type<<endl;
   if(type_map.count(type)){
     theConfig.set_type(type_map[type]);
   }else{
@@ -84,7 +82,6 @@ void Config::trans_type(string type)
 }
 void Config::trans_data(string data)
 {
-  cout<<"data: "<<data<<endl;
   if(data_map.count(data)){
     theConfig.set_data(data_map[data]);
   }else{
@@ -94,7 +91,6 @@ void Config::trans_data(string data)
 }
 void Config::trans_func(string func_name)
 {
-  cout<<"func: "<<func_name<<endl;
   if(func_map.count(func_name)){
     theConfig.set_func(func_map[func_name]);
   }else{

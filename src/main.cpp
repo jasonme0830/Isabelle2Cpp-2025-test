@@ -53,7 +53,7 @@ int main(int argc, char* argv[]){
 std::deque<int> get_data_deque()
 {
     std::deque<int> print_data = {2, 4, 8, 16, 32};
-    std::deque<int> small_data = {128, 512, 2048};
+    std::deque<int> small_data = {128, 256, 512};
     std::deque<int> big_data = {128, 1024, 8192};
 
     std::deque<int> data_deque;
