@@ -158,6 +158,7 @@ std::uint64_t fib(const std::uint64_t &arg1) {
     return fib(n - 1) + fib(n - 2);
 }
 
+
 }
 
 namespace rule_recu{
@@ -246,6 +247,7 @@ std::uint64_t fib(const std::uint64_t &arg1) {
     auto it = cache.find(args);
     return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
+
 
 }
 

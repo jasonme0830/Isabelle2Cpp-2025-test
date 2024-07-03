@@ -2,14 +2,494 @@
 #include <deque>
 #include <string>
 
-
-#include "move/defi/defi_type.hpp"
-#include "move/rule/rule_type.hpp"
+#include "move/Asnat/snat_type.hpp"
+#include "move/Bdefi/defi_type.hpp"
+#include "move/Crule/rule_type.hpp"
 // #include "move/test_other.hpp"
 
 #include "utils/config.hpp"
 
 using namespace std;
+
+std::deque<int> get_data_deque();
+
+void test_snat();
+void test_defi();
+void test_rule();
+void test_snat_list();
+void test_snat_tree();
+void test_defi_list();
+void test_defi_tree();
+void test_rule_list();
+void test_rule_tree();
+
+int main(int argc, char* argv[]){
+
+    theConfig.parse_config(argc, argv);
+    //小数点位数
+    theConfig.set_float(10);
+    //设置随机数的上限，0为不设上限
+    theConfig.set_dequeMax(0);
+
+    //全函数运行测试正确性
+    theConfig.set_allFuncSize(32);
+
+    switch (theConfig.get_base())
+    {
+    case 1:
+        test_snat();
+        break;
+    case 2:
+        test_defi();
+        break;
+    default:
+        test_rule();
+        break;
+    }
+    
+    return 0;
+}
+
+std::deque<int> get_data_deque()
+{
+    std::deque<int> print_data = {2, 4, 8, 16, 32};
+    std::deque<int> small_data = {128, 512, 2048};
+    std::deque<int> big_data = {128, 1024, 8192};
+
+    std::deque<int> data_deque;
+    switch (theConfig.get_data())
+    {
+    case 1:
+        data_deque = small_data;
+        break;
+    case 2:
+        data_deque = big_data;
+        break;
+    default:
+        data_deque = print_data;
+        break;
+    }
+    return data_deque;
+}
+
+void test_snat(){
+    switch (theConfig.get_type())
+    {
+    case 0:
+        test_snat_list();
+        break;
+    default:
+        test_snat_tree();
+        break;
+    }
+}
+void test_snat_list(){
+    std::deque<int> data_deque = get_data_deque();
+
+    SnatList test_list;
+
+    for(int size : data_deque){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 1:
+            test_list.test_AddListHead(size);  //0次递归，引用
+            break;
+        case 2:
+            test_list.test_AddListTail(size);  //1次递归，移动
+            break;
+        case 3:
+            test_list.test_AddListI(size);     //1次递归，移动
+            break;
+        case 4:
+            test_list.test_DelListHead(size);  //0次递归，引用
+            break;
+        case 5:
+            test_list.test_DelListTail(size);  //1次递归，移动
+            break;
+        case 6:
+            test_list.test_DelListI(size);     //1次递归，移动
+            break;
+        case 7:
+            test_list.test_SearchList(size);       //1次递归，移动
+            break;
+        case 8:
+            test_list.test_Modify1(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
+            break;
+        case 9:
+            test_list.test_Modify2(size);          //1次递归，移动
+            break;
+        case 10:
+            cout<<"snat list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 11:
+            test_list.test_App(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 12:
+            test_list.test_Reverse(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 13:
+            cout<<"snat list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 14:
+            cout<<"snat list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 15:
+            cout<<"snat list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 18:
+            test_list.test_deque_move(size);  //参数中使用std::move有效
+            break;
+        default:
+            test_list.test_list_func(theConfig.get_allFuncSize());
+            exit(0);
+            break;
+        }    
+    }
+}
+void test_snat_tree(){
+    std::deque<int> data_deque = get_data_deque();
+
+    SnatTree test_tree;
+
+    for(int size : data_deque){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 41:
+            test_tree.test_searchTree1(size);
+            break;
+        case 42:
+            test_tree.test_searchTree2(size);
+            break;
+        case 43:
+            test_tree.test_searchTree3(size);
+            break;
+        case 44:
+            test_tree.test_insertTree(size);
+            break;
+        case 45:
+            cout<<"snat tree no func"<<endl;
+            exit(0);
+            break;
+        case 46:
+            test_tree.test_rightest(size);
+            break;
+        case 47:
+            test_tree.test_rightestleft(size);
+            break;
+        case 48:
+            test_tree.test_delroot(size);
+            break;
+        case 49:
+            test_tree.test_delete(size);
+            break;  
+        case 50:
+            test_tree.test_changeTree(size);   
+            break;
+        case 51:
+            cout<<"snat tree no func"<<endl;
+            exit(0);
+            break; 
+        case 59:
+            test_tree.test_tree_type();
+            exit(0);
+            break;
+        case 60:
+            test_tree.test_tree_move(size);
+            break;  
+        default:
+            test_tree.test_tree_func(theConfig.get_allFuncSize());
+            exit(0);
+            break;
+        }    
+    }
+}
+
+
+void test_defi(){
+    switch (theConfig.get_type())
+    {
+    case 0:
+        test_defi_list();
+        break;
+    default:
+        test_defi_tree();
+        break;
+    }
+
+}
+void test_defi_list(){
+    std::deque<int> data_deque = get_data_deque();
+
+    DefiList test_list;
+
+    for(int size : data_deque){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 1:
+            test_list.test_AddListHead(size);  //0次递归，引用
+            break;
+        case 2:
+            test_list.test_AddListTail(size);  //1次递归，移动
+            break;
+        case 3:
+            test_list.test_AddListI(size);     //1次递归，移动
+            break;
+        case 4:
+            test_list.test_DelListHead(size);  //0次递归，引用
+            break;
+        case 5:
+            test_list.test_DelListTail(size);  //1次递归，移动
+            break;
+        case 6:
+            test_list.test_DelListI(size);     //1次递归，移动
+            break;
+        case 7:
+            test_list.test_SearchList(size);       //1次递归，移动
+            break;
+        case 8:
+            test_list.test_Modify1(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
+            break;
+        case 9:
+            test_list.test_Modify2(size);          //1次递归，移动
+            break;
+        case 10:
+            cout<<"defi list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 11:
+            test_list.test_App(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 12:
+            test_list.test_Reverse(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 13:
+            cout<<"defi list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 14:
+            cout<<"defi list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 15:
+            cout<<"defi list no func"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
+            break;
+        case 18:
+            test_list.test_deque_move(size);  //参数中使用std::move有效
+            break;
+        default:
+            test_list.test_list_func(theConfig.get_allFuncSize());
+            exit(0);
+            break;
+        }
+    }
+}
+void test_defi_tree(){
+    std::deque<int> data_deque = get_data_deque();
+
+    DefiTree test_tree;
+
+    for(int size : data_deque){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 41:
+            test_tree.test_searchTree1(size);
+            break;
+        case 42:
+            test_tree.test_searchTree2(size);
+            break;
+        case 43:
+            test_tree.test_searchTree3(size);
+            break;
+        case 44:
+            test_tree.test_insertTree(size);
+            break;
+        case 45:
+            cout<<" defi tree no func"<<endl;
+            exit(0);
+            break;
+        case 46:
+            test_tree.test_rightest(size);
+            break;
+        case 47:
+            test_tree.test_rightestleft(size);
+            break;
+        case 48:
+            test_tree.test_delroot(size);
+            break;
+        case 49:
+            test_tree.test_delete(size);
+            break;  
+        case 50:
+            test_tree.test_changeTree(size);   
+            break;
+        case 51:
+            cout<<" defi tree no func"<<endl;
+            exit(0);
+            break; 
+        case 59:
+            cout<<" defi tree no func"<<endl;
+            exit(0);
+            break;
+        case 60:
+            test_tree.test_tree_move(size);
+            break;  
+        default:
+            test_tree.test_tree_func(theConfig.get_allFuncSize());
+            exit(0);
+            break;
+        }    
+    }
+}
+
+
+void test_rule(){
+    switch (theConfig.get_type())
+    {
+    case 0:
+        test_rule_list();
+        break;
+    default:
+        test_rule_tree();
+        break;
+    }
+
+}
+void test_rule_list(){
+    std::deque<int> data_deque = get_data_deque();
+
+    RuleList test_list;
+
+    for(int size : data_deque){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 1:
+            test_list.test_AddListHead(size);  //0次递归，引用
+            break;
+        case 2:
+            test_list.test_AddListTail(size);  //1次递归，移动
+            break;
+        case 3:
+            test_list.test_AddListI(size);     //1次递归，移动
+            break;
+        case 4:
+            test_list.test_DelListHead(size);  //0次递归，引用
+            break;
+        case 5:
+            test_list.test_DelListTail(size);  //1次递归，移动
+            break;
+        case 6:
+            test_list.test_DelListI(size);     //1次递归，移动
+            break;
+        case 7:
+            test_list.test_SearchList(size);       //1次递归，移动
+            break;
+        case 8:
+            test_list.test_Modify1(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
+            break;
+        case 9:
+            test_list.test_Modify2(size);          //1次递归，移动
+            break;
+        case 10:
+            test_list.test_Reverse2(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 11:
+            test_list.test_App(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 12:
+            test_list.test_Reverse(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 13:
+            test_list.test_MergeSort(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 14:
+            test_list.test_Bs(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 15:
+            test_list.test_Fib();      //1次递归，移动，调用其他移动函数
+            exit(0);
+            break;
+        case 18:
+            test_list.test_deque_move(size);  //参数中使用std::move有效
+            break;
+        default:
+            test_list.test_list_func(theConfig.get_allFuncSize());
+            exit(0);
+            break;
+        }
+    }
+}
+void test_rule_tree(){
+    std::deque<int> data_deque = get_data_deque();
+
+    RuleTree test_tree;
+
+    for(int size : data_deque){
+        cout << endl << size << "   " << endl;
+
+        switch (theConfig.get_func())
+        {
+        case 41:
+            test_tree.test_searchTree1(size);
+            break;
+        case 42:
+            test_tree.test_searchTree2(size);
+            break;
+        case 43:
+            test_tree.test_searchTree3(size);
+            break;
+        case 44:
+            test_tree.test_insertTree(size);
+            break;
+        case 45:
+            test_tree.test_transtolist(size);
+            break;
+        case 46:
+            test_tree.test_rightest(size);
+            break;
+        case 47:
+            test_tree.test_rightestleft(size);
+            break;
+        case 48:
+            test_tree.test_delroot(size);
+            break;
+        case 49:
+            test_tree.test_delete(size);
+            break;  
+        case 50:
+            test_tree.test_changeTree(size);   
+            break;
+        case 51:
+            test_tree.test_sortTree(size);
+            break; 
+        case 59:
+            cout<<" rule tree no func"<<endl;
+            exit(0);
+            break;
+        case 60:
+            test_tree.test_tree_move(size);
+            break;  
+        default:
+            test_tree.test_tree_func(theConfig.get_allFuncSize());
+            exit(0);
+            break;
+        }
+    }
+}
 
 // void test_for_other()
 // {
@@ -29,284 +509,3 @@ using namespace std;
 // }
 
 
-void test_defi(){
-    //for test func and print
-    std::deque<int> double_size = {2, 4, 8, 16, 32};
-
-    // for time
-    std::deque<int> fourth_size = {128, 1024};
-    // fourth_size.push_back(2048);
-    // fourth_size.push_back(8192);
-    // fourth_size.push_back(16384);
-
-    std::deque<int> data_deque;
-
-    switch (theConfig.get_data())
-    {
-    case true:
-        data_deque = double_size;
-        break;
-    default:
-        data_deque = fourth_size;
-        break;
-    }
-
-    DefiList test_list;
-    DefiTree test_tree;
-
-    for(int size : data_deque){
-        cout << endl << size << "   " << endl;
-
-        // list functions
-        if(theConfig.get_func() < 40){
-            switch (theConfig.get_func())
-            {
-            case 1:
-                test_list.test_AddListHead(size);  //0次递归，引用
-                break;
-            case 2:
-                test_list.test_AddListTail(size);  //1次递归，移动
-                break;
-            case 3:
-                test_list.test_AddListI(size);     //1次递归，移动
-                break;
-            case 4:
-                test_list.test_DelListHead(size);  //0次递归，引用
-                break;
-            case 5:
-                test_list.test_DelListTail(size);  //1次递归，移动
-                break;
-            case 6:
-                test_list.test_DelListI(size);     //1次递归，移动
-                break;
-            case 7:
-                test_list.test_change(size);       //1次递归，移动
-                break;
-            case 8:
-                test_list.test_search(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
-                break;
-            case 9:
-                test_list.test_app(size);          //1次递归，移动
-                break;
-            case 10:
-                test_list.test_reverse(size);      //1次递归，移动，调用其他移动函数
-                break;
-            case 18:
-                test_list.test_deque_move(size);  //参数中使用std::move有效
-                break;
-            default:
-                theConfig.set_data(false);
-                test_list.test_all_func(theConfig.get_ruleFuncSize());
-                theConfig.set_data(true);
-                exit(0);
-                break;
-            }
-        }
-        
-        // tree functions
-        if(40 < theConfig.get_func() && theConfig.get_func() < 60){
-            switch (theConfig.get_func())
-            {
-            case 41:
-                test_tree.test_tree_search(size);
-                break;
-            case 42:
-                test_tree.test_tree_insert(size);
-                break;
-            case 43:
-                test_tree.test_tree_rightest(size);
-                break;
-            case 44:
-                test_tree.test_tree_rightestleft(size);
-                break;
-            case 45:
-                test_tree.test_tree_delroot(size);
-                break;
-            case 46:
-                test_tree.test_tree_delete(size);
-                break;
-            case 47:
-                test_tree.test_tree_change(size);
-                break;
-            case 48:
-                test_tree.test_tree_search2(size);
-                break;
-            case 49:
-                test_tree.test_tree_search3(size);
-                break;
-            case 58:
-                theConfig.set_data(false);
-                test_tree.test_all_func(theConfig.get_defiFuncSize());
-                theConfig.set_data(true);
-                exit(0);
-                break;
-            default:
-                test_tree.test_type();
-                exit(0);
-                break;
-            }
-        }
-
-    }
-
-}
-
-void test_rule(){
-    //for test func and print
-    std::deque<int> double_size = {2, 4, 8, 16, 32};
-
-    //for time
-    std::deque<int> fourth_size = {128, 1024, 8192};
-    // fourth_size.push_back(16384);
-
-
-    std::deque<int> data_deque;
-
-    if(theConfig.get_data())
-    {
-        data_deque = double_size;
-    }else{
-        cout<<" big data"<<endl;
-        data_deque = fourth_size;
-    }
-
-    RuleList test_list;
-    RuleTree test_tree;
-    for(int size : data_deque){
-        cout << endl << size << "   " << endl;
-
-        if(20<theConfig.get_func() && theConfig.get_func() < 40){
-            switch (theConfig.get_func())
-            {
-            case 21:
-                test_list.test_AddListHead(size);  //0次递归，引用
-                break;
-            case 22:
-                test_list.test_AddListTail(size);  //1次递归，移动
-                break;
-            case 23:
-                test_list.test_AddListI(size);     //1次递归，移动
-                break;
-            case 24:
-                test_list.test_DelListHead(size);  //0次递归，引用
-                break;
-            case 25:
-                test_list.test_DelListTail(size);  //1次递归，移动
-                break;
-            case 26:
-                test_list.test_DelListI(size);     //1次递归，移动
-                break;
-            case 27:
-                test_list.test_change(size);       //1次递归，移动
-                break;
-            case 28:
-                test_list.test_search(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
-                break;
-            case 29:
-                test_list.test_app(size);          //1次递归，移动
-                break;
-            case 30:
-                test_list.test_reverse(size);      //1次递归，移动，调用其他移动函数
-                break;
-            case 31:
-                test_list.test_mergeSort(size);
-                break;
-            case 32:
-                test_list.test_bs(size);
-                break;
-            case 33:
-                test_list.test_fib();
-                exit(0);
-                break;    
-            case 38:
-                theConfig.set_data(false);
-                test_list.test_all_func(theConfig.get_ruleFuncSize());
-                theConfig.set_data(true);
-                exit(0);
-                break;        
-            default:
-                test_list.test_deque_move(size);
-                exit(0);
-                break;
-            }
-        }
-
-        // for tree
-        if(60<theConfig.get_func() &&theConfig.get_func()<80){
-            switch (theConfig.get_func())
-            {
-            case 61:
-                test_tree.test_tree_search1(size);
-                break;
-            case 62:
-                test_tree.test_tree_insert(size);
-                break;
-            case 63:
-                test_tree.test_tree_rightest(size);
-                break;
-            case 64:
-                test_tree.test_tree_rightestleft(size);
-                break;
-            case 65:
-                test_tree.test_tree_delroot(size);
-                break;
-            case 66:
-                test_tree.test_tree_delete(size);
-                break;
-            case 67:
-                test_tree.test_tree_change(size);
-                break;
-            case 68:
-                test_tree.test_tree_search2(size);
-                break;
-            case 69:
-                test_tree.test_tree_search3(size);
-                break;  
-            case 70:
-                test_tree.test_tree_sort(size);   
-                break;
-            case 71:
-                test_tree.test_tree_tolist(size);
-                break; 
-            case 77:
-                theConfig.set_data(false);
-                test_tree.test_all_func(theConfig.get_ruleFuncSize());
-                theConfig.set_data(true);
-                exit(0);
-                break;
-            case 79:
-                test_tree.test_tree_move(size);
-                break;  
-            default:
-                test_tree.test_copy();
-                exit(0);
-                break;
-            }
-        }
-
-    }
-}
-
-
-
-int main(int argc, char* argv[]){
-
-    theConfig.parse_config(argc, argv);
-    //小数点位数
-    theConfig.set_float(10);
-    //设置随机数的上限，0为不设上限
-    theConfig.set_dequeMax(0);
-
-    //全函数运行
-    theConfig.set_defiFuncSize(64);
-    theConfig.set_ruleFuncSize(64);
-
-    if(theConfig.get_base())
-    {
-        test_defi();
-    }else{
-        test_rule();
-    }
-    
-    return 0;
-}

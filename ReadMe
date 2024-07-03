@@ -2,68 +2,101 @@
 bin/main --base-defi --data-small --func FUNCNAME
 
 ## true case
-### for defi slist
-bin/main --base-defi --data-small --func AddListHead
-bin/main --base-defi --data-small --func AddListTail
-bin/main --base-defi --data-small --func AddListI
-bin/main --base-defi --data-small --func DelListHead
-bin/main --base-defi --data-small --func DelListTail
-bin/main --base-defi --data-small --func DelListI
-bin/main --base-defi --data-small --func ChangeList
-bin/main --base-defi --data-small --func SearchList
-bin/main --base-defi --data-small --func AppList
-bin/main --base-defi --data-small --func ReverseList
-bin/main --base-defi --data-small --func TestListMove
-bin/main --base-defi --data-small --func 
-bin/main --base-defi --data-small --func TestListFunc
+### for snat list
+bin/main snat list print AddListHead
+bin/main snat list print AddListTail
+bin/main snat list print AddListI
+bin/main snat list print DelListHead
+bin/main snat list print DelListTail
+bin/main snat list print DelListI
+bin/main snat list print SearchList
+bin/main snat list print Modify1
+bin/main snat list print Modify2
+bin/main snat list print Reverse2
+bin/main snat list print App
+bin/main snat list print Reverse
+bin/main snat list print MergeSort
+bin/main snat list print Bs
+bin/main snat list print Fib
+bin/main snat list print TestListMove
+bin/main snat list print TestListFunc
+### for snat tree
+bin/main snat tree print searchTree1
+bin/main snat tree print searchTree2
+bin/main snat tree print searchTree3
+bin/main snat tree print insertTree
+bin/main snat tree print transtolist
+bin/main snat tree print rightest
+bin/main snat tree print rightestleft
+bin/main snat tree print delTreeRoot
+bin/main snat tree print delTree
+bin/main snat tree print changeTree
+bin/main snat tree print sortTree
+bin/main snat tree print TestTreeFunc
+bin/main snat tree print testTreeMove
 
-### for defi stree
-bin/main --base-defi --data-small --func SearchTree1               //2
-bin/main --base-defi --data-small --func InsertTree
-bin/main --base-defi --data-small --func RightestTree
-bin/main --base-defi --data-small --func RightestleftTree
-bin/main --base-defi --data-small --func DelTreeRoot
-bin/main --base-defi --data-small --func DelTree
-bin/main --base-defi --data-small --func ChangeTree
-bin/main --base-defi --data-small --func SearchTree2               //2            
-bin/main --base-defi --data-small --func SearchTree3               //2
-bin/main --base-defi --data-small --func TestTreeType
-bin/main --base-defi --data-small --func 
-bin/main --base-defi --data-small --func TestTreeFunc
+### for defi list
+bin/main defi list print AddListHead
+bin/main defi list print AddListTail
+bin/main defi list print AddListI
+bin/main defi list print DelListHead
+bin/main defi list print DelListTail
+bin/main defi list print DelListI
+bin/main defi list print SearchList
+bin/main defi list print Modify1
+bin/main defi list print Modify2
+bin/main defi list print Reverse2
+bin/main defi list print App
+bin/main defi list print Reverse
+bin/main defi list print MergeSort
+bin/main defi list print Bs
+bin/main defi list print Fib
+bin/main defi list print TestListMove
+bin/main defi list print TestListFunc
+### for defi tree
+bin/main defi tree print searchTree1
+bin/main defi tree print searchTree2
+bin/main defi tree print searchTree3
+bin/main defi tree print insertTree
+bin/main defi tree print transtolist
+bin/main defi tree print rightest
+bin/main defi tree print rightestleft
+bin/main defi tree print delTreeRoot
+bin/main defi tree print delTree
+bin/main defi tree print changeTree
+bin/main defi tree print sortTree
+bin/main defi tree print TestTreeFunc
+bin/main defi tree print testTreeMove
 
 ### for rule list
-bin/main --data-small --func addLHead
-bin/main --data-small --func addLTail
-bin/main --data-small --func addLI
-bin/main --data-small --func delLHead
-bin/main --data-small --func delLTail
-bin/main --data-small --func delLI
-bin/main --data-small --func changeL
-bin/main --data-small --func searchL
-bin/main --data-small --func appL
-bin/main --data-small --func reverseL
-bin/main --data-small --func mergeSortL
-bin/main --data-small --func bs
-bin/main --data-small --func fib
-bin/main --data-small --func testLMove
-bin/main --data-small --func 
-bin/main --data-small --func testLFunc
-
+bin/main rule list print AddListHead
+bin/main rule list print AddListTail
+bin/main rule list print AddListI
+bin/main rule list print DelListHead
+bin/main rule list print DelListTail
+bin/main rule list print DelListI
+bin/main rule list print SearchList
+bin/main rule list print Modify1
+bin/main rule list print Modify2
+bin/main rule list print Reverse2
+bin/main rule list print App
+bin/main rule list print Reverse
+bin/main rule list print MergeSort
+bin/main rule list print Bs
+bin/main rule list print Fib
+bin/main rule list print TestListMove
+bin/main rule list print TestListFunc
 ### for rule tree
-bin/main --data-small --func searchT1
-bin/main --data-small --func insertT
-bin/main --data-small --func rightestT
-bin/main --data-small --func rightestleftT
-bin/main --data-small --func delTroot
-bin/main --data-small --func delT
-bin/main --data-small --func changeT
-bin/main --data-small --func searchT2
-bin/main --data-small --func searchT3
-bin/main --data-small --func sortT
-bin/main --data-small --func tolistT
-bin/main --data-small --func testTCopy
-bin/main --data-small --func treeMove
-bin/main --data-small --func 
-bin/main --data-small --func testTFunc
-
-
+bin/main rule tree print searchTree1
+bin/main rule tree print searchTree2
+bin/main rule tree print searchTree3
+bin/main rule tree print insertTree
+bin/main rule tree print transtolist
+bin/main rule tree print rightest
+bin/main rule tree print rightestleft
+bin/main rule tree print delTreeRoot
+bin/main rule tree print delTree
+bin/main rule tree print changeTree
+bin/main rule tree print sortTree
+bin/main rule tree print TestTreeFunc
+bin/main rule tree print testTreeMove

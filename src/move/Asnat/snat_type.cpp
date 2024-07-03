@@ -1,7 +1,8 @@
-#include "defi_type.hpp"
+#include "snat_type.hpp"
 
 
-namespace defi_raw{
+
+namespace snat_raw{
 
 std::uint64_t natofsnat(snat arg1) {
     // natofsnat sZero = 0
@@ -27,11 +28,10 @@ snat snatofnat(std::uint64_t arg1) {
     );
     return temp0;
 }
-
 }
 
 
-namespace defi_addr{
+namespace snat_addr{
 
 std::uint64_t natofsnat(const snat &arg1) {
     // natofsnat sZero = 0
@@ -57,11 +57,10 @@ snat snatofnat(const std::uint64_t &arg1) {
     );
     return temp0;
 }
-
 }
 
 
-namespace defi_recu{
+namespace snat_recu{
 
 std::uint64_t natofsnat(snat arg1) {
     // natofsnat sZero = 0
@@ -87,11 +86,10 @@ snat snatofnat(std::uint64_t arg1) {
     );
     return temp0;
 }
-
 }
 
 
-namespace defi_hand{
+namespace snat_hand{
 
 std::uint64_t natofsnat(snat arg1) {
     // natofsnat sZero = 0
@@ -117,5 +115,4 @@ snat snatofnat(std::uint64_t arg1) {
     );
     return temp0;
 }
-
 }

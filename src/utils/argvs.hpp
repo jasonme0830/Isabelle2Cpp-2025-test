@@ -70,13 +70,6 @@ class ArgumentParser
 public:
   ArgumentParser() = default;
   ArgumentParser(std::string program);
-  void add_help();
-  void add_base();
-  void add_data();
-  void add_defi_list();
-  void add_defi_tree();
-  void add_rule_list();
-  void add_rule_tree();
   
   void parse(int argc, char* argv[])
   {

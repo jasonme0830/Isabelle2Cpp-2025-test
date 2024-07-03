@@ -1,7 +1,8 @@
 #include "config.hpp"
 
-
-
+map<string, int> base_map = { {"snat", 1}, {"defi", 2}, {"rule", 3} };
+map<string, int> type_map = { {"list", 0}, {"tree", 1} };
+map<string, int> data_map = { {"print", 0}, {"small", 1}, {"big", 2} };
 map<string, int> func_map = {
   // for defi list
   {"AddListHead",  1},  //0次递归，引用
@@ -10,64 +11,35 @@ map<string, int> func_map = {
   {"DelListHead",  4},  //0次递归，引用
   {"DelListTail",  5},  //1次递归，移动
   {"DelListI",     6},  //1次递归，移动
-  {"ChangeList",   7},  //1次递归，移动 
-  {"SearchList",   8},  //1次递归，移动 
-  {"AppList",      9},  //1次递归，移动    
-  {"ReverseList",  10}, //1次递归，移动
+  {"SearchList",   7},  //1次递归，移动 
+  {"Modify1",      8},
+  {"Modify2",      9},
+  {"Reverse2",     10}, //1次递归，移动    
+  {"App",          11}, //1次递归，移动
+  {"Reverse",      12},
+  {"MergeSort",    13},
+  {"Bs",           14},
+  {"Fib",          15},
 
   {"TestListMove", 18},
   {"TestListFunc", 19},
 
   // for defi tree
-  {"SearchTree1",       41},
-  {"InsertTree",        42},
-  {"RightestTree",      43},
-  {"RightestleftTree",  44},
-  {"DelTreeRoot",       45},
-  {"DelTree",           46},
-  {"ChangeTree",        47},
-  {"SearchTree2",       48},
-  {"SearchTree3",       49},
+  {"searchTree1",       41},
+  {"searchTree2",       42},
+  {"searchTree3",       43},
+  {"insertTree",        44},
+  {"transtolist",       45},
+  {"rightest",          46},
+  {"rightestleft",      47},
+  {"delTreeRoot",       48},
+  {"delTree",           49},
+  {"changeTree",        50},
+  {"sortTree",          51},
 
   {"TestTreeFunc",      58},
   {"TestTreeType",      59},
-
-  // for rule list
-  {"addLHead",   21},  
-  {"addLTail",   22},  
-  {"addLI",      23},     
-  {"delLHead",   24},  
-  {"delLTail",   25},  
-  {"delLI",      26},     
-  {"changeL",    27},       
-  {"searchL",    28},       
-  {"appL",       29},          
-  {"reverseL",   30},     
-  {"mergeSortL", 31},   
-  {"bs",         32},          
-  {"fib",        33}, 
-
-  {"testLFunc",  38},  
-  {"testLMove",  39},       
-
-  // for rule tree
-  {"searchT1",      61},
-  {"insertT",       62},
-  {"rightestT",     63},
-  {"rightestleftT", 64},
-  {"delTroot",      65},
-  {"delT",          66},
-  {"changeT",       67},
-  {"searchT2",      68},
-  {"searchT3",      69},
-  {"sortT",         70},
-  {"tolistT",       71},
-
-  {"testTFunc",     77},
-  {"testTCopy",     78},
-  {"treeMove",      79}
-
-
+  {"testTreeMove",      60}
 
 };
 
@@ -82,15 +54,47 @@ Config::parse_config(int argc, char* argv[]){
     exit(0);
   }
 
+  theConfig.trans_base(arg_parser.get<string>("base"));
+  theConfig.trans_type(arg_parser.get<string>("type"));
+  theConfig.trans_data(arg_parser.get<string>("data"));
   theConfig.trans_func(arg_parser.get<string>("func"));
-  theConfig.set_base(arg_parser.get<bool>("base-defi"));
-  theConfig.set_data(arg_parser.get<bool>("data-small"));
+
 
 }
 
-
+void Config::trans_base(string base)
+{
+  cout<<"base: "<<base<<endl;
+  if(base_map.count(base)){
+    theConfig.set_base(base_map[base]);
+  }else{
+    cout<<"!!! error base model" <<endl;
+    exit(EXIT_SUCCESS);
+  }
+}
+void Config::trans_type(string type)
+{
+  cout<<"type: "<<type<<endl;
+  if(type_map.count(type)){
+    theConfig.set_type(type_map[type]);
+  }else{
+    cout<<"!!! error base model" <<endl;
+    exit(EXIT_SUCCESS);
+  }
+}
+void Config::trans_data(string data)
+{
+  cout<<"data: "<<data<<endl;
+  if(data_map.count(data)){
+    theConfig.set_data(data_map[data]);
+  }else{
+    cout<<"!!! error base model" <<endl;
+    exit(EXIT_SUCCESS);
+  }
+}
 void Config::trans_func(string func_name)
 {
+  cout<<"func: "<<func_name<<endl;
   if(func_map.count(func_name)){
     theConfig.set_func(func_map[func_name]);
   }else{
