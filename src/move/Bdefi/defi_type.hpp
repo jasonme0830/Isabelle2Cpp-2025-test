@@ -1666,19 +1666,18 @@ slist<T1> AddListI(std::uint64_t arg1, T1 arg2, slist<T1> arg3) {
     );
     return temp0;
 }
-
+// fixed
 template<typename T1>
 slist<T1> DelListHead(const slist<T1> &arg1) {
     // DelListHead (sCons x xs) = xs
     if (arg1.is_sCons()) {
-        auto xs = arg1.as_sCons().p2();
-        return xs;
+        return arg1.as_sCons().p2();
     }
 
     // DelListHead sNil = sNil
     return slist<T1>::sNil();
 }
-
+// fixed
 template<typename T1>
 slist<T1> DelListTail(slist<T1> arg1) {
     // DelListTail sNil = sNil
@@ -1694,15 +1693,13 @@ slist<T1> DelListTail(slist<T1> arg1) {
     }
 
     // DelListTail (sCons x xs) =  sCons x (DelListTail xs)
-    auto x = std::move(arg1.as_sCons().p1_);
     auto xs = std::move(*arg1.as_sCons().p2_);
-    auto temp0 = slist<T1>::sCons(
-        std::move(x),
+    return slist<T1>::sCons(
+        std::move(arg1.as_sCons().p1_),
         DelListTail(std::move(xs))
     );
-    return temp0;
 }
-
+// fixed
 template<typename T1>
 slist<T1> DelListI(std::uint64_t arg1, slist<T1> arg2) {
     // DelListI i sNil = sNil
@@ -1720,11 +1717,9 @@ slist<T1> DelListI(std::uint64_t arg1, slist<T1> arg2) {
     // DelListI Zero (sCons x xs) = DelListHead (sCons x xs)
     if (arg1 == 0) {
         if (arg2.is_sCons()) {
-            auto x = std::move(arg2.as_sCons().p1_);
-            auto xs = std::move(*arg2.as_sCons().p2_);
             auto temp0 = slist<T1>::sCons(
-                std::move(x),
-                std::move(xs)
+                std::move(arg2.as_sCons().p1_),
+                std::move(*arg2.as_sCons().p2_)
             );
             return DelListHead(std::move(temp0));
         }
@@ -1732,15 +1727,14 @@ slist<T1> DelListI(std::uint64_t arg1, slist<T1> arg2) {
 
     // DelListI (Suc i) (sCons x xs) = sCons x  (DelListI i xs)
     auto i = arg1 - 1;
-    auto x = std::move(arg2.as_sCons().p1_);
     auto xs = std::move(*arg2.as_sCons().p2_);
     auto temp0 = slist<T1>::sCons(
-        std::move(x),
+        std::move(arg2.as_sCons().p1_),
         DelListI(std::move(i), std::move(xs))
     );
     return temp0;
 }
-
+// fixed
 template<typename T1>
 slist<T1> Modify1(T1 arg1, T1 arg2, slist<T1> arg3) {
     // Modify1 a b sNil = sNil
@@ -1749,9 +1743,9 @@ slist<T1> Modify1(T1 arg1, T1 arg2, slist<T1> arg3) {
     }
 
     // Modify1 a b (sCons x xs) = (if x=a then (sCons b (Modify1 a b xs)) else (sCons x (Modify1 a b xs)))
+    auto x = std::move(arg3.as_sCons().p1_);
     auto a = std::move(arg1);
     auto b = std::move(arg2);
-    auto x = std::move(arg3.as_sCons().p1_);
     auto xs = std::move(*arg3.as_sCons().p2_);
     slist<T1> temp0;
     if (x == a) {
@@ -1769,7 +1763,7 @@ slist<T1> Modify1(T1 arg1, T1 arg2, slist<T1> arg3) {
     }
     return temp0;
 }
-
+// fixed
 template<typename T1>
 slist<T1> Modify2(std::uint64_t arg1, T1 arg2, slist<T1> arg3) {
     // Modify2 n b sNil = sNil
@@ -1780,28 +1774,24 @@ slist<T1> Modify2(std::uint64_t arg1, T1 arg2, slist<T1> arg3) {
     // Modify2 Zero b (sCons x xs) =(sCons b xs)
     if (arg1 == 0) {
         if (arg3.is_sCons()) {
-            auto b = std::move(arg2);
-            auto xs = std::move(*arg3.as_sCons().p2_);
-            auto temp0 = slist<T1>::sCons(
-                std::move(b),
-                std::move(xs)
+            return slist<T1>::sCons(
+                std::move(arg2),
+                *arg3.as_sCons().p2_
             );
-            return temp0;
         }
     }
 
     // Modify2 (Suc n) b (sCons x xs) = (sCons x (Modify2 n b xs))
     auto n = arg1 - 1;
     auto b = std::move(arg2);
-    auto x = std::move(arg3.as_sCons().p1_);
     auto xs = std::move(*arg3.as_sCons().p2_);
     auto temp0 = slist<T1>::sCons(
-        std::move(x),
+        arg3.as_sCons().p1_,
         Modify2(std::move(n), std::move(b), std::move(xs))
     );
     return temp0;
 }
-
+// fixed
 template<typename T1>
 bool SearchList(T1 arg1, slist<T1> arg2) {
     // SearchList a sNil = False
@@ -1821,7 +1811,7 @@ bool SearchList(T1 arg1, slist<T1> arg2) {
     }
     return temp0;
 }
-
+// fixed
 template<typename T1>
 slist<T1> app(slist<T1> arg1, slist<T1> arg2) {
     // app sNil as =as
@@ -1831,14 +1821,12 @@ slist<T1> app(slist<T1> arg1, slist<T1> arg2) {
     }
 
     // app(sCons a as ) bs= sCons a (app as bs)
-    auto a = std::move(arg1.as_sCons().p1_);
     auto as = std::move(*arg1.as_sCons().p2_);
     auto bs = std::move(arg2);
-    auto temp0 = slist<T1>::sCons(
-        std::move(a),
+    return slist<T1>::sCons(
+        arg1.as_sCons().p1_,
         app(std::move(as), std::move(bs))
     );
-    return temp0;
 }
 
 template<typename T1>

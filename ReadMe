@@ -15,9 +15,6 @@ bin/main snat list print Modify2
 bin/main snat list print Reverse2
 bin/main snat list print App
 bin/main snat list print Reverse
-bin/main snat list print MergeSort
-bin/main snat list print Bs
-bin/main snat list print Fib
 bin/main snat list print TestListMove
 bin/main snat list print TestListFunc
 ### for snat tree
@@ -34,6 +31,7 @@ bin/main snat tree print changeTree
 bin/main snat tree print sortTree
 bin/main snat tree print TestTreeFunc
 bin/main snat tree print testTreeMove
+bin/main snat tree print TestTreeType
 
 ### for defi list
 bin/main defi list print AddListHead          // 0

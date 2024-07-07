@@ -899,7 +899,7 @@ RuleList::test_Bs(int deque_size)
 void
 RuleList::test_Fib()
 {
-  for(uint64_t i=2; i<20; i++){
+  for(uint64_t i=2; i<25; i++){
     cout<<i<<endl;
     auto copy_start = std::chrono::high_resolution_clock::now();
       rule_raw::fib(i);
@@ -911,15 +911,15 @@ RuleList::test_Fib()
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
-    auto addr_start = std::chrono::high_resolution_clock::now();
-      rule_addr::fib(i);
-    auto addr_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
-    // 将 duration 转换为秒  
-    double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
-    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
+    // auto addr_start = std::chrono::high_resolution_clock::now();
+    //   rule_addr::fib(i);
+    // auto addr_end = std::chrono::high_resolution_clock::now();  
+    // std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
+    // // 将 duration 转换为秒  
+    // double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
+    // // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    // std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+    // std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
     auto recu_start = std::chrono::high_resolution_clock::now();
       rule_recu::fib(i);
@@ -931,15 +931,15 @@ RuleList::test_Fib()
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
 
-    auto hand_start = std::chrono::high_resolution_clock::now();
-      rule_hand::fib(i);
-    auto hand_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
-    // 将 duration 转换为秒  
-    double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
-    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
+    // auto hand_start = std::chrono::high_resolution_clock::now();
+    //   rule_hand::fib(i);
+    // auto hand_end = std::chrono::high_resolution_clock::now();  
+    // std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
+    // // 将 duration 转换为秒  
+    // double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
+    // // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    // std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+    // std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
     cout<<endl;
   }
 

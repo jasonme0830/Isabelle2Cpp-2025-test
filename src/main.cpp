@@ -29,10 +29,10 @@ int main(int argc, char* argv[]){
     //小数点位数
     theConfig.set_float(10);
     //设置随机数的上限，0为不设上限
-    theConfig.set_dequeMax(0);
+    theConfig.set_dequeMax(2048);
 
     //全函数运行测试正确性
-    theConfig.set_allFuncSize(32);
+    theConfig.set_allFuncSize(256);
 
     switch (theConfig.get_base())
     {
@@ -54,7 +54,7 @@ std::deque<int> get_data_deque()
 {
     std::deque<int> print_data = {2, 4, 8, 16, 32};
     std::deque<int> small_data = {128, 256, 512};
-    std::deque<int> big_data = {128, 1024, 8192};
+    std::deque<int> big_data = {2,8,32,128,512,2048};
 
     std::deque<int> data_deque;
     switch (theConfig.get_data())
