@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 
 #include "../../utils/config.hpp"
 #include "../datatype.hpp"
@@ -32,9 +33,18 @@ public:
     void test_SearchList(int);
     void test_Modify1(int);
     void test_Modify2(int);
-    void test_Reverse2(int);
+
     void test_App(int);
     void test_Reverse(int);
+    void test_Reverse2(int);
+    void test_Insert(int);
+    void test_InsertSortPart(int);
+    void test_InsertSort(int);
+    void test_Ssize(int);
+    void test_Slength(int);
+    void test_Stake(int);
+    void test_Sdrop(int);
+
     void test_MergeSort(int);
     void test_Bs(int);
     void test_Fib();
@@ -307,34 +317,6 @@ std::deque<T1> ffilter(std::function<bool(T1 )> arg1, std::deque<T1> arg2) {
 }
 
 template<typename T1>
-std::deque<T1> Reverse2(std::deque<T1> arg1) {
-    // Reverse2 [] = []
-    if (arg1.empty()) {
-        return std::deque<T1>();
-    }
-
-    // Reverse2 (Cons a []) =Cons a []
-    if (!arg1.empty()) {
-        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
-            auto a = arg1.front();
-            auto temp0 = std::deque<T1>();
-            temp0.push_front(a);
-            return temp0;
-        }
-    }
-
-    // Reverse2 (x#xs) = ( Reverse2 xs)@ (Cons x Nil)
-    auto x = arg1.front();
-    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
-    auto temp0 = std::deque<T1>();
-    temp0.push_front(x);
-    auto temp1 = Reverse2(xs);
-    auto temp2 = temp0;
-    temp1.insert(temp1.end(), temp2.begin(), temp2.end());
-    return temp1;
-}
-
-template<typename T1>
 std::deque<T1> app(std::deque<T1> arg1, std::deque<T1> arg2) {
     // app Nil as =as
     if (arg1.empty()) {
@@ -364,6 +346,34 @@ std::deque<T1> Reverse(std::deque<T1> arg1) {
     auto temp0 = std::deque<T1>();
     temp0.push_front(a);
     return app(Reverse(as), temp0);
+}
+
+template<typename T1>
+std::deque<T1> Reverse2(std::deque<T1> arg1) {
+    // Reverse2 [] = []
+    if (arg1.empty()) {
+        return std::deque<T1>();
+    }
+
+    // Reverse2 (Cons a []) =Cons a []
+    if (!arg1.empty()) {
+        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
+            auto a = arg1.front();
+            auto temp0 = std::deque<T1>();
+            temp0.push_front(a);
+            return temp0;
+        }
+    }
+
+    // Reverse2 (x#xs) = ( Reverse2 xs)@ (Cons x Nil)
+    auto x = arg1.front();
+    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
+    auto temp0 = std::deque<T1>();
+    temp0.push_front(x);
+    auto temp1 = Reverse2(xs);
+    auto temp2 = temp0;
+    temp1.insert(temp1.end(), temp2.begin(), temp2.end());
+    return temp1;
 }
 
 template<typename T1>
@@ -415,6 +425,88 @@ std::deque<T1> InsertSort(std::deque<T1> arg1) {
     // InsertSort xs = InsertSortPart xs Nil
     auto xs = arg1;
     return InsertSortPart(xs, std::deque<T1>());
+}
+
+template<typename T1>
+std::uint64_t ssize(std::deque<T1> arg1) {
+    // ssize Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // ssize (Cons x Nil) = (Suc 0)
+    if (!arg1.empty()) {
+        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
+            return 0 + 1;
+        }
+    }
+
+    // ssize (Cons x xs) = Suc (ssize xs)
+    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
+    return ssize(xs) + 1;
+}
+
+template<typename T1>
+std::uint64_t slength(std::deque<T1> arg1) {
+    // slength Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // slength (Cons x Nil) = (Suc 0)
+    if (!arg1.empty()) {
+        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
+            return 0 + 1;
+        }
+    }
+
+    // slength (Cons x xs) = (Suc (slength xs))
+    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
+    return slength(xs) + 1;
+}
+
+template<typename T1>
+std::deque<T1> stake(std::uint64_t arg1, std::deque<T1> arg2) {
+    // stake 0 xs = Nil
+    if (arg1 == 0) {
+        return std::deque<T1>();
+    }
+
+    // stake (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // stake (Suc n) (Cons x xs) =(Cons x (stake n xs))
+    auto n = arg1 - 1;
+    auto x = arg2.front();
+    auto xs = std::deque<T1>(arg2.begin() + 1, arg2.end());
+    auto temp0 = stake(n, xs);
+    temp0.push_front(x);
+    return temp0;
+}
+
+template<typename T1>
+std::deque<T1> sdrop(std::uint64_t arg1, std::deque<T1> arg2) {
+    // sdrop 0 xs = xs
+    if (arg1 == 0) {
+        auto xs = arg2;
+        return xs;
+    }
+
+    // sdrop (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // sdrop (Suc n) (Cons x xs) = (sdrop n xs)
+    auto n = arg1 - 1;
+    auto xs = std::deque<T1>(arg2.begin() + 1, arg2.end());
+    return sdrop(n, xs);
 }
 
 template<typename T1>
@@ -479,7 +571,7 @@ std::uint64_t fib(std::uint64_t arg1);
 
 template<typename T1>
 bool searchtree1(T1 arg1, tree<T1> arg2) {
-    // searchtree1 a Tip=False
+    // searchtree1 a Tip = False
     if (arg2.is_Tip()) {
         return false;
     }
@@ -494,7 +586,7 @@ bool searchtree1(T1 arg1, tree<T1> arg2) {
 
 template<typename T1>
 bool searchtree2(T1 arg1, tree<T1> arg2) {
-    // searchtree2 a Tip=False
+    // searchtree2 a Tip = False
     if (arg2.is_Tip()) {
         return false;
     }
@@ -509,7 +601,7 @@ bool searchtree2(T1 arg1, tree<T1> arg2) {
 
 template<typename T1>
 bool searchtree3(T1 arg1, tree<T1> arg2) {
-    // searchtree3 a Tip=False
+    // searchtree3 a Tip = False
     if (arg2.is_Tip()) {
         return false;
     }
@@ -524,7 +616,7 @@ bool searchtree3(T1 arg1, tree<T1> arg2) {
 
 template<typename T1>
 tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
-    // inserttree a Tip= Node Tip a Tip
+    // inserttree a Tip = Node Tip a Tip
     if (arg2.is_Tip()) {
         auto a = arg1;
         auto temp0 = tree<T1>::Node(
@@ -561,7 +653,7 @@ tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
 
 template<typename T1>
 std::deque<T1> transtolist(tree<T1> arg1) {
-    // transtolist Tip=[]
+    // transtolist Tip = []
     if (arg1.is_Tip()) {
         return std::deque<T1>();
     }
@@ -594,7 +686,7 @@ T1 rightest(tree<T1> arg1) {
 
 template<typename T1>
 tree<T1> rightestleft(tree<T1> arg1) {
-    // rightestleft Tip=Tip
+    // rightestleft Tip = Tip
     if (arg1.is_Tip()) {
         return tree<T1>::Tip();
     }
@@ -613,7 +705,7 @@ tree<T1> rightestleft(tree<T1> arg1) {
 
 template<typename T1>
 tree<T1> deltreeroot(tree<T1> arg1) {
-    // deltreeroot Tip=Tip
+    // deltreeroot Tip = Tip
     if (arg1.is_Tip()) {
         return tree<T1>::Tip();
     }
@@ -754,6 +846,7 @@ std::deque<T1> sorttree(tree<T1> arg1) {
     );
     return MergeSort(transtolist(temp0));
 }
+
 
 }
 
@@ -987,34 +1080,6 @@ std::deque<T1> ffilter(const std::function<bool(const T1 &)> &arg1, const std::d
 }
 
 template<typename T1>
-std::deque<T1> Reverse2(const std::deque<T1> &arg1) {
-    // Reverse2 [] = []
-    if (arg1.empty()) {
-        return std::deque<T1>();
-    }
-
-    // Reverse2 (Cons a []) =Cons a []
-    if (!arg1.empty()) {
-        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
-            auto a = arg1.front();
-            auto temp0 = std::deque<T1>();
-            temp0.push_front(std::move(a));
-            return temp0;
-        }
-    }
-
-    // Reverse2 (x#xs) = ( Reverse2 xs)@ (Cons x Nil)
-    auto x = arg1.front();
-    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
-    auto temp0 = std::deque<T1>();
-    temp0.push_front(std::move(x));
-    auto temp1 = Reverse2(std::move(xs));
-    auto temp2 = std::move(temp0);
-    temp1.insert(temp1.end(), temp2.begin(), temp2.end());
-    return temp1;
-}
-
-template<typename T1>
 std::deque<T1> app(const std::deque<T1> &arg1, const std::deque<T1> &arg2) {
     // app Nil as =as
     if (arg1.empty()) {
@@ -1046,6 +1111,34 @@ std::deque<T1> Reverse(const std::deque<T1> &arg1) {
     temp2.push_front(std::move(a));
     auto temp1 = std::move(temp2);
     return app(std::move(temp0), std::move(temp1));
+}
+
+template<typename T1>
+std::deque<T1> Reverse2(const std::deque<T1> &arg1) {
+    // Reverse2 [] = []
+    if (arg1.empty()) {
+        return std::deque<T1>();
+    }
+
+    // Reverse2 (Cons a []) =Cons a []
+    if (!arg1.empty()) {
+        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
+            auto a = arg1.front();
+            auto temp0 = std::deque<T1>();
+            temp0.push_front(std::move(a));
+            return temp0;
+        }
+    }
+
+    // Reverse2 (x#xs) = ( Reverse2 xs)@ (Cons x Nil)
+    auto x = arg1.front();
+    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
+    auto temp0 = std::deque<T1>();
+    temp0.push_front(std::move(x));
+    auto temp1 = Reverse2(std::move(xs));
+    auto temp2 = std::move(temp0);
+    temp1.insert(temp1.end(), temp2.begin(), temp2.end());
+    return temp1;
 }
 
 template<typename T1>
@@ -1101,6 +1194,88 @@ std::deque<T1> InsertSort(const std::deque<T1> &arg1) {
     auto temp0 = std::move(xs);
     auto temp1 = std::deque<T1>();
     return InsertSortPart(std::move(temp0), std::move(temp1));
+}
+
+template<typename T1>
+std::uint64_t ssize(const std::deque<T1> &arg1) {
+    // ssize Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // ssize (Cons x Nil) = (Suc 0)
+    if (!arg1.empty()) {
+        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
+            return 0 + 1;
+        }
+    }
+
+    // ssize (Cons x xs) = Suc (ssize xs)
+    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
+    return ssize(std::move(xs)) + 1;
+}
+
+template<typename T1>
+std::uint64_t slength(const std::deque<T1> &arg1) {
+    // slength Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // slength (Cons x Nil) = (Suc 0)
+    if (!arg1.empty()) {
+        if (std::deque<T1>(arg1.begin() + 1, arg1.end()).empty()) {
+            return 0 + 1;
+        }
+    }
+
+    // slength (Cons x xs) = (Suc (slength xs))
+    auto xs = std::deque<T1>(arg1.begin() + 1, arg1.end());
+    return slength(std::move(xs)) + 1;
+}
+
+template<typename T1>
+std::deque<T1> stake(const std::uint64_t &arg1, const std::deque<T1> &arg2) {
+    // stake 0 xs = Nil
+    if (arg1 == 0) {
+        return std::deque<T1>();
+    }
+
+    // stake (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // stake (Suc n) (Cons x xs) =(Cons x (stake n xs))
+    auto n = arg1 - 1;
+    auto x = arg2.front();
+    auto xs = std::deque<T1>(arg2.begin() + 1, arg2.end());
+    auto temp0 = stake(std::move(n), std::move(xs));
+    temp0.push_front(std::move(x));
+    return temp0;
+}
+
+template<typename T1>
+std::deque<T1> sdrop(const std::uint64_t &arg1, const std::deque<T1> &arg2) {
+    // sdrop 0 xs = xs
+    if (arg1 == 0) {
+        auto xs = arg2;
+        return xs;
+    }
+
+    // sdrop (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // sdrop (Suc n) (Cons x xs) = (sdrop n xs)
+    auto n = arg1 - 1;
+    auto xs = std::deque<T1>(arg2.begin() + 1, arg2.end());
+    return sdrop(std::move(n), std::move(xs));
 }
 
 template<typename T1>
@@ -1172,7 +1347,7 @@ std::uint64_t fib(const std::uint64_t &arg1);
 
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
-    // searchtree1 a Tip=False
+    // searchtree1 a Tip = False
     if (arg2.is_Tip()) {
         return false;
     }
@@ -1187,7 +1362,7 @@ bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
 
 template<typename T1>
 bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
-    // searchtree2 a Tip=False
+    // searchtree2 a Tip = False
     if (arg2.is_Tip()) {
         return false;
     }
@@ -1202,7 +1377,7 @@ bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
 
 template<typename T1>
 bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
-    // searchtree3 a Tip=False
+    // searchtree3 a Tip = False
     if (arg2.is_Tip()) {
         return false;
     }
@@ -1217,7 +1392,7 @@ bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
 
 template<typename T1>
 tree<T1> inserttree(const T1 &arg1, const tree<T1> &arg2) {
-    // inserttree a Tip= Node Tip a Tip
+    // inserttree a Tip = Node Tip a Tip
     if (arg2.is_Tip()) {
         auto a = arg1;
         auto temp0 = tree<T1>::Node(
@@ -1254,7 +1429,7 @@ tree<T1> inserttree(const T1 &arg1, const tree<T1> &arg2) {
 
 template<typename T1>
 std::deque<T1> transtolist(const tree<T1> &arg1) {
-    // transtolist Tip=[]
+    // transtolist Tip = []
     if (arg1.is_Tip()) {
         return std::deque<T1>();
     }
@@ -1287,7 +1462,7 @@ T1 rightest(const tree<T1> &arg1) {
 
 template<typename T1>
 tree<T1> rightestleft(const tree<T1> &arg1) {
-    // rightestleft Tip=Tip
+    // rightestleft Tip = Tip
     if (arg1.is_Tip()) {
         return tree<T1>::Tip();
     }
@@ -1306,7 +1481,7 @@ tree<T1> rightestleft(const tree<T1> &arg1) {
 
 template<typename T1>
 tree<T1> deltreeroot(const tree<T1> &arg1) {
-    // deltreeroot Tip=Tip
+    // deltreeroot Tip = Tip
     if (arg1.is_Tip()) {
         return tree<T1>::Tip();
     }
@@ -1450,6 +1625,7 @@ std::deque<T1> sorttree(const tree<T1> &arg1) {
     auto temp0 = transtolist(std::move(temp1));
     return MergeSort(std::move(temp0));
 }
+
 
 }
 
@@ -1690,33 +1866,6 @@ std::deque<T1> ffilter(std::function<bool(T1 )> arg1, std::deque<T1> arg2) {
 }
 
 template<typename T1>
-std::deque<T1> Reverse2(std::deque<T1> arg1) {
-    // Reverse2 [] = []
-    if (arg1.empty()) {
-        return std::deque<T1>();
-    }
-
-    // Reverse2 (Cons a []) =Cons a []
-    if (arg1.size() == 1) {
-        auto a = arg1.front();
-        auto temp0 = std::deque<T1>();
-        temp0.push_front(std::move(a));
-        return temp0;
-    }
-
-    // Reverse2 (x#xs) = ( Reverse2 xs)@ (Cons x Nil)
-    auto x = arg1.front();
-    arg1.erase(arg1.begin(), arg1.begin() + 1);
-    auto xs = std::move(arg1);
-    auto temp0 = std::deque<T1>();
-    temp0.push_front(std::move(x));
-    auto temp1 = Reverse2(std::move(xs));
-    auto temp2 = std::move(temp0);
-    temp1.insert(temp1.end(), temp2.begin(), temp2.end());
-    return temp1;
-}
-
-template<typename T1>
 std::deque<T1> app(std::deque<T1> arg1, std::deque<T1> arg2) {
     // app Nil as =as
     if (arg1.empty()) {
@@ -1750,6 +1899,33 @@ std::deque<T1> Reverse(std::deque<T1> arg1) {
     temp2.push_front(std::move(a));
     auto temp1 = std::move(temp2);
     return app(std::move(temp0), std::move(temp1));
+}
+
+template<typename T1>
+std::deque<T1> Reverse2(std::deque<T1> arg1) {
+    // Reverse2 [] = []
+    if (arg1.empty()) {
+        return std::deque<T1>();
+    }
+
+    // Reverse2 (Cons a []) =Cons a []
+    if (arg1.size() == 1) {
+        auto a = arg1.front();
+        auto temp0 = std::deque<T1>();
+        temp0.push_front(std::move(a));
+        return temp0;
+    }
+
+    // Reverse2 (x#xs) = ( Reverse2 xs)@ (Cons x Nil)
+    auto x = arg1.front();
+    arg1.erase(arg1.begin(), arg1.begin() + 1);
+    auto xs = std::move(arg1);
+    auto temp0 = std::deque<T1>();
+    temp0.push_front(std::move(x));
+    auto temp1 = Reverse2(std::move(xs));
+    auto temp2 = std::move(temp0);
+    temp1.insert(temp1.end(), temp2.begin(), temp2.end());
+    return temp1;
 }
 
 template<typename T1>
@@ -1807,6 +1983,88 @@ std::deque<T1> InsertSort(const std::deque<T1> &arg1) {
     auto temp0 = std::move(xs);
     auto temp1 = std::deque<T1>();
     return InsertSortPart(std::move(temp0), std::move(temp1));
+}
+
+template<typename T1>
+std::uint64_t ssize(std::deque<T1> arg1) {
+    // ssize Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // ssize (Cons x Nil) = (Suc 0)
+    if (arg1.size() == 1) {
+        return 0 + 1;
+    }
+
+    // ssize (Cons x xs) = Suc (ssize xs)
+    arg1.erase(arg1.begin(), arg1.begin() + 1);
+    auto xs = std::move(arg1);
+    return ssize(std::move(xs)) + 1;
+}
+
+template<typename T1>
+std::uint64_t slength(std::deque<T1> arg1) {
+    // slength Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // slength (Cons x Nil) = (Suc 0)
+    if (arg1.size() == 1) {
+        return 0 + 1;
+    }
+
+    // slength (Cons x xs) = (Suc (slength xs))
+    arg1.erase(arg1.begin(), arg1.begin() + 1);
+    auto xs = std::move(arg1);
+    return slength(std::move(xs)) + 1;
+}
+
+template<typename T1>
+std::deque<T1> stake(std::uint64_t arg1, std::deque<T1> arg2) {
+    // stake 0 xs = Nil
+    if (arg1 == 0) {
+        return std::deque<T1>();
+    }
+
+    // stake (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // stake (Suc n) (Cons x xs) =(Cons x (stake n xs))
+    auto n = arg1 - 1;
+    auto x = arg2.front();
+    arg2.erase(arg2.begin(), arg2.begin() + 1);
+    auto xs = std::move(arg2);
+    auto temp0 = stake(std::move(n), std::move(xs));
+    temp0.push_front(std::move(x));
+    return temp0;
+}
+
+template<typename T1>
+std::deque<T1> sdrop(std::uint64_t arg1, std::deque<T1> arg2) {
+    // sdrop 0 xs = xs
+    if (arg1 == 0) {
+        auto xs = std::move(arg2);
+        return xs;
+    }
+
+    // sdrop (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // sdrop (Suc n) (Cons x xs) = (sdrop n xs)
+    auto n = arg1 - 1;
+    arg2.erase(arg2.begin(), arg2.begin() + 1);
+    auto xs = std::move(arg2);
+    return sdrop(std::move(n), std::move(xs));
 }
 
 template<typename T1>
@@ -1888,7 +2146,7 @@ std::uint64_t fib(const std::uint64_t &arg1);
 template<typename T1>
 bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
     auto impl = [&]() -> bool {
-        // searchtree1 a Tip=False
+        // searchtree1 a Tip = False
         if (arg2.is_Tip()) {
             return false;
         }
@@ -1910,7 +2168,7 @@ bool searchtree1(const T1 &arg1, const tree<T1> &arg2) {
 template<typename T1>
 bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
     auto impl = [&]() -> bool {
-        // searchtree2 a Tip=False
+        // searchtree2 a Tip = False
         if (arg2.is_Tip()) {
             return false;
         }
@@ -1932,7 +2190,7 @@ bool searchtree2(const T1 &arg1, const tree<T1> &arg2) {
 template<typename T1>
 bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
     auto impl = [&]() -> bool {
-        // searchtree3 a Tip=False
+        // searchtree3 a Tip = False
         if (arg2.is_Tip()) {
             return false;
         }
@@ -1953,7 +2211,7 @@ bool searchtree3(const T1 &arg1, const tree<T1> &arg2) {
 
 template<typename T1>
 tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
-    // inserttree a Tip= Node Tip a Tip
+    // inserttree a Tip = Node Tip a Tip
     if (arg2.is_Tip()) {
         auto a = std::move(arg1);
         auto temp0 = tree<T1>::Node(
@@ -1991,7 +2249,7 @@ tree<T1> inserttree(T1 arg1, tree<T1> arg2) {
 template<typename T1>
 std::deque<T1> transtolist(const tree<T1> &arg1) {
     auto impl = [&]() -> std::deque<T1> {
-        // transtolist Tip=[]
+        // transtolist Tip = []
         if (arg1.is_Tip()) {
             return std::deque<T1>();
         }
@@ -2030,7 +2288,7 @@ T1 rightest(tree<T1> arg1) {
 
 template<typename T1>
 tree<T1> rightestleft(tree<T1> arg1) {
-    // rightestleft Tip=Tip
+    // rightestleft Tip = Tip
     if (arg1.is_Tip()) {
         return tree<T1>::Tip();
     }
@@ -2049,7 +2307,7 @@ tree<T1> rightestleft(tree<T1> arg1) {
 
 template<typename T1>
 tree<T1> deltreeroot(const tree<T1> &arg1) {
-    // deltreeroot Tip=Tip
+    // deltreeroot Tip = Tip
     if (arg1.is_Tip()) {
         return tree<T1>::Tip();
     }
@@ -2194,6 +2452,7 @@ std::deque<T1> sorttree(const tree<T1> &arg1) {
     return MergeSort(std::move(temp0));
 }
 
+
 }
 
 namespace rule_hand{
@@ -2278,10 +2537,11 @@ template<typename T1>
 std::deque<T1> Modify1(T1 arg1, T1 arg2, std::deque<T1> arg3) {
     // Modify1 a b [] = []
     // Modify1 a b (x#xs) = (if x=a then b#(Modify1 a b xs) else x#(Modify1 a b xs))
-    if(size_t(arg1) >= arg3.size()){
-        return arg3;
+
+    auto it = std::find(arg3.begin(), arg3.end(), arg1);
+    if(it != arg3.end()){
+        *it = arg2;
     }
-    arg3[arg1] = arg2;
     return arg3;
 }
 // fixed
@@ -2406,6 +2666,88 @@ std::deque<T1> InsertSort(const std::deque<T1> &arg1) {
     auto temp0 = std::move(xs);
     auto temp1 = std::deque<T1>();
     return InsertSortPart(std::move(temp0), std::move(temp1));
+}
+
+template<typename T1>
+std::uint64_t ssize(std::deque<T1> arg1) {
+    // ssize Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // ssize (Cons x Nil) = (Suc 0)
+    if (arg1.size() == 1) {
+        return 0 + 1;
+    }
+
+    // ssize (Cons x xs) = Suc (ssize xs)
+    arg1.erase(arg1.begin(), arg1.begin() + 1);
+    auto xs = std::move(arg1);
+    return ssize(std::move(xs)) + 1;
+}
+
+template<typename T1>
+std::uint64_t slength(std::deque<T1> arg1) {
+    // slength Nil = 0
+    if (arg1.empty()) {
+        return 0;
+    }
+
+    // slength (Cons x Nil) = (Suc 0)
+    if (arg1.size() == 1) {
+        return 0 + 1;
+    }
+
+    // slength (Cons x xs) = (Suc (slength xs))
+    arg1.erase(arg1.begin(), arg1.begin() + 1);
+    auto xs = std::move(arg1);
+    return slength(std::move(xs)) + 1;
+}
+
+template<typename T1>
+std::deque<T1> stake(std::uint64_t arg1, std::deque<T1> arg2) {
+    // stake 0 xs = Nil
+    if (arg1 == 0) {
+        return std::deque<T1>();
+    }
+
+    // stake (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // stake (Suc n) (Cons x xs) =(Cons x (stake n xs))
+    auto n = arg1 - 1;
+    auto x = arg2.front();
+    arg2.erase(arg2.begin(), arg2.begin() + 1);
+    auto xs = std::move(arg2);
+    auto temp0 = stake(std::move(n), std::move(xs));
+    temp0.push_front(std::move(x));
+    return temp0;
+}
+
+template<typename T1>
+std::deque<T1> sdrop(std::uint64_t arg1, std::deque<T1> arg2) {
+    // sdrop 0 xs = xs
+    if (arg1 == 0) {
+        auto xs = std::move(arg2);
+        return xs;
+    }
+
+    // sdrop (Suc n) Nil = Nil
+    if (arg1 != 0) {
+        if (arg2.empty()) {
+            return std::deque<T1>();
+        }
+    }
+
+    // sdrop (Suc n) (Cons x xs) = (sdrop n xs)
+    auto n = arg1 - 1;
+    arg2.erase(arg2.begin(), arg2.begin() + 1);
+    auto xs = std::move(arg2);
+    return sdrop(std::move(n), std::move(xs));
 }
 
 template<typename T1>

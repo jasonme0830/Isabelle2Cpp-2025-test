@@ -14,15 +14,24 @@ map<string, int> func_map = {
   {"SearchList",   7},  //1次递归，移动 
   {"Modify1",      8},
   {"Modify2",      9},
-  {"Reverse2",     10}, //1次递归，移动    
-  {"App",          11}, //1次递归，移动
-  {"Reverse",      12},
-  {"MergeSort",    13},
-  {"Bs",           14},
-  {"Fib",          15},
+  {"Ffilter",     10}, //1次递归，移动    
+  {"App",            11}, //1次递归，移动
+  {"Reverse",        12},
+  {"Reverse2",       13},
+  {"Insert",         14},
+  {"InsertSortPart", 15},
+  {"InsertSort",     16},
+  {"Ssize",       17},
+  {"Slength",     18},
+  {"Stake",       19},
+  {"Sdrop",       20},
+  {"Merge",       21},
+  {"MergeSort",   22},
+  {"bs",          23},
+  {"fib",         24},
 
-  {"TestListMove", 18},
-  {"TestListFunc", 19},
+  {"TestListMove",  28},
+  {"TestListFunc",  29},
 
   // for defi tree
   {"searchTree1",       41},

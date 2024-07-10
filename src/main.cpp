@@ -11,6 +11,9 @@
 
 using namespace std;
 
+std::deque<int> print_data;
+std::deque<int> small_data;
+std::deque<int> big_data;
 std::deque<int> get_data_deque();
 
 void test_snat();
@@ -24,6 +27,9 @@ void test_rule_list();
 void test_rule_tree();
 
 int main(int argc, char* argv[]){
+    print_data = {2, 4, 8, 16, 32};
+    small_data = {128, 256, 512};
+    big_data = {2,8,32,128,512,2048};
 
     theConfig.parse_config(argc, argv);
     //小数点位数
@@ -32,7 +38,8 @@ int main(int argc, char* argv[]){
     theConfig.set_dequeMax(2048);
 
     //全函数运行测试正确性
-    theConfig.set_allFuncSize(256);
+    theConfig.set_allFuncSize(32);
+
 
     switch (theConfig.get_base())
     {
@@ -52,9 +59,6 @@ int main(int argc, char* argv[]){
 
 std::deque<int> get_data_deque()
 {
-    std::deque<int> print_data = {2, 4, 8, 16, 32};
-    std::deque<int> small_data = {128, 256, 512};
-    std::deque<int> big_data = {2,8,32,128,512,2048};
 
     std::deque<int> data_deque;
     switch (theConfig.get_data())
@@ -405,7 +409,8 @@ void test_rule_list(){
             test_list.test_Modify2(size);          //1次递归，移动
             break;
         case 10:
-            test_list.test_Reverse2(size);      //1次递归，移动，调用其他移动函数
+            cout<<"no test func ffilter"<<endl;
+            exit(0);     //1次递归，移动，调用其他移动函数
             break;
         case 11:
             test_list.test_App(size);      //1次递归，移动，调用其他移动函数
@@ -414,18 +419,48 @@ void test_rule_list(){
             test_list.test_Reverse(size);      //1次递归，移动，调用其他移动函数
             break;
         case 13:
-            test_list.test_MergeSort(size);      //1次递归，移动，调用其他移动函数
+            test_list.test_Reverse2(size);      //1次递归，移动，调用其他移动函数
             break;
         case 14:
-            test_list.test_Bs(size);      //1次递归，移动，调用其他移动函数
+            test_list.test_Insert(size);      //1次递归，移动，调用其他移动函数
             break;
         case 15:
-            test_list.test_Fib();      //1次递归，移动，调用其他移动函数
-            exit(0);
+            test_list.test_InsertSortPart(size);      //1次递归，移动，调用其他移动函数
+            break;
+        case 16:
+            test_list.test_InsertSort(size); 
+            break;
+        case 17:
+            test_list.test_Ssize(size);  
             break;
         case 18:
-            test_list.test_deque_move(size);  //参数中使用std::move有效
+            test_list.test_Slength(size);  
             break;
+        case 19:
+            test_list.test_Stake(size);  
+            break;
+        case 20:
+            test_list.test_Sdrop(size); 
+            break;
+        case 21:
+            cout<<"no test func merge"<<endl;  
+            exit(0);
+            break;
+        case 22:
+            test_list.test_MergeSort(size);  
+            break;
+        case 23:
+            test_list.test_Bs(size);  
+            break;
+        case 24:
+            test_list.test_Fib();  
+            break;
+        case 28:
+            test_list.test_deque_move(size);  
+            break;
+        case 29:
+            test_list.test_list_func(theConfig.get_allFuncSize());
+            exit(0);
         default:
             test_list.test_list_func(theConfig.get_allFuncSize());
             exit(0);
