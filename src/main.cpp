@@ -267,7 +267,7 @@ void test_defi_list(){
             test_list.test_Modify2(size);          //1次递归，移动
             break;
         case 10:
-            cout<<"defi list no func"<<endl;
+            cout<<"defi list no Ffilter"<<endl;
             exit(0);      //1次递归，移动，调用其他移动函数
             break;
         case 11:
@@ -277,20 +277,59 @@ void test_defi_list(){
             test_list.test_Reverse(size);      //1次递归，移动，调用其他移动函数
             break;
         case 13:
-            cout<<"defi list no func"<<endl;
+            cout<<"defi list no Reverse2"<<endl;
             exit(0);      //1次递归，移动，调用其他移动函数
             break;
         case 14:
-            cout<<"defi list no func"<<endl;
+            cout<<"defi list no insert"<<endl;
             exit(0);      //1次递归，移动，调用其他移动函数
             break;
         case 15:
-            cout<<"defi list no func"<<endl;
+            cout<<"defi list no insertSortPart"<<endl;
             exit(0);      //1次递归，移动，调用其他移动函数
             break;
-        case 18:
-            test_list.test_deque_move(size);  //参数中使用std::move有效
+        case 16:
+            cout<<"defi list no insertSort"<<endl;
+            exit(0);      //1次递归，移动，调用其他移动函数
             break;
+        case 17:
+            cout<<"defi list no Ssize"<<endl;
+            exit(0);      
+            break;            
+        case 18:
+            cout<<"defi list no Slength"<<endl;
+            exit(0);  
+            break;
+        case 19:
+            cout<<"defi list no Stake"<<endl;
+            exit(0); 
+            break;
+        case 20:
+            cout<<"defi list no Sdrop"<<endl;
+            exit(0); 
+            break;
+        case 21:
+            cout<<"no test func merge"<<endl;  
+            exit(0);
+            break;
+        case 22:
+            cout<<"defi list no mergeSort"<<endl;
+            exit(0);  
+            break;
+        case 23:
+            cout<<"defi list no bs"<<endl;
+            exit(0);  
+            break;
+        case 24:
+            cout<<"defi list no fib"<<endl;
+            exit(0);  
+            break;
+        case 28:
+            test_list.test_deque_move(size);  
+            break;
+        case 29:
+            test_list.test_list_func(theConfig.get_allFuncSize());
+            exit(0);
         default:
             test_list.test_list_func(theConfig.get_allFuncSize());
             exit(0);
