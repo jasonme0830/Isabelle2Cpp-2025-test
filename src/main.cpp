@@ -492,7 +492,8 @@ void test_rule_list(){
             test_list.test_Bs(size);  
             break;
         case 24:
-            test_list.test_Fib();  
+            test_list.test_Fib(theConfig.get_allFuncSize());
+            exit(0);
             break;
         case 28:
             test_list.test_deque_move(size);  

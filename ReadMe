@@ -48,7 +48,7 @@ bin/main defi list print App
 bin/main defi list print Reverse
 bin/main defi list print MergeSort
 bin/main defi list print Bs
-bin/main defi list print Fib
+bin/main defi list print fib
 bin/main defi list print TestListMove
 bin/main defi list print TestListFunc
 ### for defi tree
@@ -81,7 +81,7 @@ bin/main rule list print App
 bin/main rule list print Reverse
 bin/main rule list print MergeSort        // 2
 bin/main rule list print Bs
-bin/main rule list print Fib
+bin/main rule list print fib
 bin/main rule list print TestListMove
 bin/main rule list print TestListFunc
 ### for rule tree

@@ -47,7 +47,7 @@ public:
 
     void test_MergeSort(int);
     void test_Bs(int);
-    void test_Fib();
+    void test_Fib(int);
 
     void test_deque_move(int);
     void test_list_func(int);

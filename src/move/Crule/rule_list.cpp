@@ -1330,9 +1330,9 @@ RuleList::test_Bs(int deque_size)
 }
 
 void
-RuleList::test_Fib()
+RuleList::test_Fib(int deque_size)
 {
-  for(uint64_t i=2; i<25; i++){
+  for(uint64_t i=2; i<uint64_t(deque_size); i++){
     cout<<i<<endl;
     auto copy_start = std::chrono::high_resolution_clock::now();
       rule_raw::fib(i);
