@@ -34,8 +34,8 @@ public:
     void test_Reverse(int);
 
     void test_deque_move(int);
+    void test_list_compare();
     void test_list_func(int);
-
 };
 
 
@@ -67,7 +67,7 @@ public:
     void test_changeTree(int);
 
     void test_tree_func(int);
-    void test_tree_type();
+    void test_tree_compare();
     void test_tree_move(int);
 
 };

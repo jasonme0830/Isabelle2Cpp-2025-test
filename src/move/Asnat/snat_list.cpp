@@ -767,6 +767,155 @@ SnatList::test_Reverse(int deque_size)
 }
 
 void
+SnatList::test_list_compare()
+{
+    snat snat_4 = snat_raw::snatofnat(std::uint64_t(24));
+    snat snat_5 = snat_raw::snatofnat(std::uint64_t(5));
+    snat snat_6 = snat_raw::snatofnat(std::uint64_t(16));
+    snat snat_7 = snat_raw::snatofnat(std::uint64_t(37));
+
+    // cout<<"0<0? "<< (snat_recu::snatofnat(0) < snat_recu::snatofnat(0))<<endl;
+    // cout<<"0<1? "<< (snat_recu::snatofnat(0) < snat_recu::snatofnat(1))<<endl;
+    // cout<<"1<0? "<< (snat_recu::snatofnat(1) < snat_recu::snatofnat(0))<<endl;
+    // cout<<endl;
+
+    // cout<<"2<3? "<< (snat_recu::snatofnat(2) < snat_recu::snatofnat(3))<<endl;
+    // cout<<"3<3? "<< (snat_recu::snatofnat(3) < snat_recu::snatofnat(3))<<endl;
+    // cout<<"4<3? "<< (snat_recu::snatofnat(4) < snat_recu::snatofnat(3))<<endl;
+    // cout<<endl;
+
+    // cout<<"2>3? "<< (snat_recu::snatofnat(2) > snat_recu::snatofnat(3))<<endl;
+    // cout<<"3>3? "<< (snat_recu::snatofnat(3) > snat_recu::snatofnat(3))<<endl;
+    // cout<<"4>3? "<< (snat_recu::snatofnat(4) > snat_recu::snatofnat(3))<<endl;
+    // cout<<endl;
+
+    // cout<<"2==3? "<< (snat_recu::snatofnat(2) == snat_recu::snatofnat(3))<<endl;
+    // cout<<"3==3? "<< (snat_recu::snatofnat(3) == snat_recu::snatofnat(3))<<endl;
+    // cout<<"4==3? "<< (snat_recu::snatofnat(4) == snat_recu::snatofnat(3))<<endl;
+    // cout<<endl;
+
+    // cout<<"2>=3? "<< (snat_recu::snatofnat(2) >= snat_recu::snatofnat(3))<<endl;
+    // cout<<"3>=3? "<< (snat_recu::snatofnat(3) >= snat_recu::snatofnat(3))<<endl;
+    // cout<<"4>=3? "<< (snat_recu::snatofnat(4) >= snat_recu::snatofnat(3))<<endl;
+    // cout<<endl;
+
+    // cout<<"2<=3? "<< (snat_recu::snatofnat(2) <= snat_recu::snatofnat(3))<<endl;
+    // cout<<"3<=3? "<< (snat_recu::snatofnat(3) <= snat_recu::snatofnat(3))<<endl;
+    // cout<<"4<=3? "<< (snat_recu::snatofnat(4) <= snat_recu::snatofnat(3))<<endl;
+    cout<<endl;
+
+    std::cout << std::fixed << std::setprecision(float_size);
+    std::chrono::_V2::system_clock::time_point copy_start, copy_end;
+    std::chrono::duration<double> copy_elapsed;
+    double copy_seconds;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_10 = (snat_recu::snatofnat(10) < snat_recu::snatofnat(10));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 10<10? " << res_10 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_20 = (snat_recu::snatofnat(20) < snat_recu::snatofnat(20));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 20<20? " << res_20 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_30 = (snat_recu::snatofnat(30) <= snat_recu::snatofnat(30));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 30<30? " << res_30 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_40 = (snat_recu::snatofnat(40) < snat_recu::snatofnat(40));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 40<40? " << res_40 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_50 = (snat_recu::snatofnat(50) < snat_recu::snatofnat(50));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 50<50? " << res_50 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_60 = (snat_recu::snatofnat(60) < snat_recu::snatofnat(60));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 60<60? " << res_60 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_70 = (snat_recu::snatofnat(70) < snat_recu::snatofnat(70));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 70<70? " << res_70 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_80 = (snat_recu::snatofnat(80) < snat_recu::snatofnat(80));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 80<80? " << res_80 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_90 = (snat_recu::snatofnat(90) < snat_recu::snatofnat(90));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 90<90? " << res_90 << "  time: " << copy_seconds << " s "<<endl;
+
+    copy_start = std::chrono::high_resolution_clock::now();
+        bool res_26 = (snat_recu::snatofnat(100) < snat_recu::snatofnat(100));
+    copy_end = std::chrono::high_resolution_clock::now();  
+    copy_elapsed = copy_end - copy_start;  
+    copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    std::cout << "*** 100<100? " << res_26 << "  time: " << copy_seconds << " s "<<endl;
+
+    // copy_start = std::chrono::high_resolution_clock::now();
+    //     bool res_27 = (snat_recu::snatofnat(200) <= snat_recu::snatofnat(200));
+    // copy_end = std::chrono::high_resolution_clock::now();  
+    // copy_elapsed = copy_end - copy_start;  
+    // copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    // std::cout << "*** 200<200? " << res_27 << "  time: " << copy_seconds << " s "<<endl;
+
+    // copy_start = std::chrono::high_resolution_clock::now();
+    //     bool res_28 = (snat_recu::snatofnat(400) <= snat_recu::snatofnat(400));
+    // copy_end = std::chrono::high_resolution_clock::now();  
+    // copy_elapsed = copy_end - copy_start;  
+    // copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    // std::cout << "*** 400<400? " << res_28 << "  time: " << copy_seconds << " s "<<endl;
+
+    // copy_start = std::chrono::high_resolution_clock::now();
+    //     bool res_29 = (snat_recu::snatofnat(600) <= snat_recu::snatofnat(600));
+    // copy_end = std::chrono::high_resolution_clock::now();  
+    // copy_elapsed = copy_end - copy_start;  
+    // copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    // std::cout << "*** 600<600? " << res_29 << "  time: " << copy_seconds << " s "<<endl;
+
+    // copy_start = std::chrono::high_resolution_clock::now();
+    //     bool res_30 = (snat_recu::snatofnat(800) <= snat_recu::snatofnat(800));
+    // copy_end = std::chrono::high_resolution_clock::now();  
+    // copy_elapsed = copy_end - copy_start;  
+    // copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    // std::cout << "*** 800<800? " << res_30 << "  time: " << copy_seconds << " s "<<endl;
+
+    // copy_start = std::chrono::high_resolution_clock::now();
+    //     bool res_31 = (snat_recu::snatofnat(1000) <= snat_recu::snatofnat(1000));
+    // copy_end = std::chrono::high_resolution_clock::now();  
+    // copy_elapsed = copy_end - copy_start;  
+    // copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();    
+    // std::cout << "*** 1000<1000? " << res_31 << "  time: " << copy_seconds << " s "<<endl;
+}
+
+void
 SnatList::test_list_func(int deque_size){
 
   cout<<"AddListHead "<<endl;

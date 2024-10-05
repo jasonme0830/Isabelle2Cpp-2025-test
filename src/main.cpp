@@ -29,7 +29,7 @@ void test_rule_tree();
 int main(int argc, char* argv[]){
     print_data = {2, 4, 8, 16, 32};
     small_data = {128, 256, 512};
-    big_data = {2,8,32,128,512,2048};
+    big_data = {2,4,8,16,32,64,128,256,512,1024,2048,4096};
 
     theConfig.parse_config(argc, argv);
     //小数点位数
@@ -146,6 +146,10 @@ void test_snat_list(){
             cout<<"snat list no func"<<endl;
             exit(0);      //1次递归，移动，调用其他移动函数
             break;
+        case 30:
+            test_list.test_list_compare();
+            exit(0);
+            break;
         case 18:
             test_list.test_deque_move(size);  //参数中使用std::move有效
             break;
@@ -202,7 +206,7 @@ void test_snat_tree(){
             exit(0);
             break; 
         case 59:
-            test_tree.test_tree_type();
+            test_tree.test_tree_compare();
             exit(0);
             break;
         case 60:
@@ -322,6 +326,10 @@ void test_defi_list(){
             break;
         case 24:
             cout<<"defi list no fib"<<endl;
+            exit(0);  
+            break;
+        case 30:
+            cout<<"defi list no compare"<<endl;
             exit(0);  
             break;
         case 28:
@@ -494,6 +502,10 @@ void test_rule_list(){
         case 24:
             test_list.test_Fib(theConfig.get_allFuncSize());
             exit(0);
+            break;
+        case 30:
+            cout<<"rule list no compare"<<endl;
+            exit(0);  
             break;
         case 28:
             test_list.test_deque_move(size);  

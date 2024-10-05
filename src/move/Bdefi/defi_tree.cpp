@@ -677,6 +677,16 @@ DefiTree::test_tree_move(int deque_size)
         init_tree = defi_recu::inserttree(temp, init_tree);
     }
 
+    auto func_start = std::chrono::high_resolution_clock::now();
+        tree<uint64_t> func_tree =  defi_raw::copy_tree(init_tree) ;
+    auto func_end = std::chrono::high_resolution_clock::now();  
+    std::chrono::duration<double> func_elapsed = func_end - func_start;  
+    // 将 duration 转换为秒  
+    double func_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(func_elapsed).count();  
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+    std::cout << "*** func time: " << func_seconds << " s "<<endl;
+
     auto copy_start = std::chrono::high_resolution_clock::now();
         tree<uint64_t> copy_tree = init_tree;
     auto copy_end = std::chrono::high_resolution_clock::now();  
@@ -685,20 +695,21 @@ DefiTree::test_tree_move(int deque_size)
     double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+    std::cout << "*** copy time: " << copy_seconds << " s "<<endl;
 
-    auto addr_start = std::chrono::high_resolution_clock::now();
+    auto move_start = std::chrono::high_resolution_clock::now();
         tree<uint64_t> move_tree =  std::move(init_tree) ;
-    auto addr_end = std::chrono::high_resolution_clock::now();  
-    std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
+    auto move_end = std::chrono::high_resolution_clock::now();  
+    std::chrono::duration<double> move_elapsed = move_end - move_start;  
     // 将 duration 转换为秒  
-    double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
+    double move_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(move_elapsed).count();  
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
     std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-    std::cout << "*** move time: " << addr_seconds << " s "<<endl;
+    std::cout << "*** move time: " << move_seconds << " s "<<endl;
 
     if(theConfig.get_data() == 0){
-        print_tree(copy_tree);  cout<<endl;
-        print_tree(move_tree);  cout<<endl;
+        print_tree(func_tree);        cout << endl;
+        print_tree(copy_tree);        cout << endl;
+        print_tree(move_tree);        cout<<endl;
     }   
 }

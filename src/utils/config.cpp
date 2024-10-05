@@ -32,6 +32,7 @@ map<string, int> func_map = {
 
   {"TestListMove",  28},
   {"TestListFunc",  29},
+  {"TestListCompare", 30},
 
   // for defi tree
   {"searchTree1",       41},
@@ -47,7 +48,7 @@ map<string, int> func_map = {
   {"sortTree",          51},
 
   {"TestTreeFunc",      58},
-  {"TestTreeType",      59},
+  {"TestTreeCompare",      59},
   {"testTreeMove",      60}
 
 };

@@ -340,6 +340,26 @@ slist<T1> Reverse(slist<T1> arg1) {
     return app(Reverse(as), temp0);
 }
 
+
+template<typename T1>
+tree<T1> copy_tree(tree<T1> arg1) {
+    // copy_tree (Node left x right) = Node (copy_tree left) x (copy_tree right)
+    if (arg1.is_Node()) {
+        auto left = arg1.as_Node().p1();
+        auto x = arg1.as_Node().p2();
+        auto right = arg1.as_Node().p3();
+        auto temp0 = tree<T1>::Node(
+            copy_tree(left),
+            x,
+            copy_tree(right)
+        );
+        return temp0;
+    }
+
+    // copy_tree Tip = Tip
+    return tree<T1>::Tip();
+}
+
 template<typename T1>
 bool searchtree1(T1 arg1, tree<T1> arg2) {
     // searchtree1 a Tip=False
