@@ -971,64 +971,6 @@ RuleList::test_InsertSort(int deque_size)
   }
 }
 
-void
-RuleList::test_Ssize(int deque_size)
-{
-  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
-  // checkRandomDeque(num_deque);
-
-  std::deque<std::uint64_t> copy_list = num_deque;
-  auto copy_start = std::chrono::high_resolution_clock::now();
-    uint64_t copy_num = rule_raw::ssize(copy_list);
-  auto copy_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
-  // 将 duration 转换为秒  
-  double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> addr_list = num_deque;
-  auto addr_start = std::chrono::high_resolution_clock::now();
-    uint64_t addr_num = rule_addr::ssize(addr_list);
-  auto addr_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
-  // 将 duration 转换为秒  
-  double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> recu_list = num_deque;
-  auto recu_start = std::chrono::high_resolution_clock::now();
-    uint64_t recu_num = rule_recu::ssize(recu_list);
-  auto recu_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
-  // 将 duration 转换为秒  
-  double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> hand_list = num_deque;
-  auto hand_start = std::chrono::high_resolution_clock::now();
-    uint64_t hand_num = rule_hand::ssize(hand_list);
-  auto hand_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
-  // 将 duration 转换为秒  
-  double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
-
-  cout<< copy_num <<" "<<addr_num<<" "<<recu_num<<" "<<hand_num<<endl;
-  if(theConfig.get_data() == 0){
-    // print_list(copy_list);
-    // print_list(addr_list);
-    // print_list(recu_list);
-    // print_list(hand_list);
-  }
-}
 
 void
 RuleList::test_Slength(int deque_size)
@@ -1036,9 +978,8 @@ RuleList::test_Slength(int deque_size)
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   // checkRandomDeque(num_deque);
 
-  std::deque<std::uint64_t> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    uint64_t copy_num = rule_raw::slength(copy_list);
+    uint64_t copy_num = rule_raw::slength(num_deque);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -1047,31 +988,8 @@ RuleList::test_Slength(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
-  std::deque<std::uint64_t> addr_list = num_deque;
-  auto addr_start = std::chrono::high_resolution_clock::now();
-    uint64_t addr_num = rule_addr::slength(addr_list);
-  auto addr_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
-  // 将 duration 转换为秒  
-  double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> recu_list = num_deque;
-  auto recu_start = std::chrono::high_resolution_clock::now();
-    uint64_t recu_num = rule_recu::slength(recu_list);
-  auto recu_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
-  // 将 duration 转换为秒  
-  double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> hand_list = num_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    uint64_t hand_num = rule_hand::slength(hand_list);
+    uint64_t hand_num = rule_hand::slength(num_deque);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -1080,12 +998,9 @@ RuleList::test_Slength(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
-  cout<< copy_num <<" "<<addr_num<<" "<<recu_num<<" "<<hand_num<<endl;
+  cout<< copy_num <<" "<<hand_num<<endl;
   if(theConfig.get_data() == 0){
-    // print_list(copy_list);
-    // print_list(addr_list);
-    // print_list(recu_list);
-    // print_list(hand_list);
+    cout << "length: " << copy_num << " " << hand_num << endl;
   }
 }
 
@@ -1096,9 +1011,8 @@ RuleList::test_Stake(int deque_size)
   uint64_t mid_index = deque_size / 2;
   // checkRandomDeque(num_deque);
 
-  std::deque<std::uint64_t> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = rule_raw::stake(mid_index, copy_list);
+    auto copy_list = rule_raw::stake(mid_index, num_deque);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -1107,31 +1021,8 @@ RuleList::test_Stake(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
-  std::deque<std::uint64_t> addr_list = num_deque;
-  auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = rule_addr::stake(mid_index, addr_list);
-  auto addr_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
-  // 将 duration 转换为秒  
-  double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> recu_list = num_deque;
-  auto recu_start = std::chrono::high_resolution_clock::now();
-    recu_list = rule_recu::stake(mid_index, recu_list);
-  auto recu_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
-  // 将 duration 转换为秒  
-  double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> hand_list = num_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = rule_hand::stake(mid_index, hand_list);
+    auto hand_list = rule_hand::stake(mid_index, num_deque);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -1143,9 +1034,7 @@ RuleList::test_Stake(int deque_size)
   if(theConfig.get_data() == 0){
     print_list(num_deque);
     print_list(copy_list);
-    print_list(addr_list);
     print_list(hand_list);
-    print_list(recu_list);
   }
 }
 
@@ -1156,9 +1045,8 @@ RuleList::test_Sdrop(int deque_size)
   uint64_t mid_index = deque_size / 2;
   // checkRandomDeque(num_deque);
 
-  std::deque<std::uint64_t> copy_list = num_deque;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = rule_raw::sdrop(mid_index, copy_list);
+    auto copy_list = rule_raw::sdrop(mid_index, num_deque);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -1167,31 +1055,8 @@ RuleList::test_Sdrop(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
-  std::deque<std::uint64_t> addr_list = num_deque;
-  auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = rule_addr::sdrop(mid_index, addr_list);
-  auto addr_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
-  // 将 duration 转换为秒  
-  double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> recu_list = num_deque;
-  auto recu_start = std::chrono::high_resolution_clock::now();
-    recu_list = rule_recu::sdrop(mid_index, recu_list);
-  auto recu_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
-  // 将 duration 转换为秒  
-  double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> hand_list = num_deque;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = rule_hand::sdrop(mid_index, hand_list);
+    auto hand_list = rule_hand::sdrop(mid_index, num_deque);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
@@ -1203,21 +1068,20 @@ RuleList::test_Sdrop(int deque_size)
   if(theConfig.get_data() == 0){
     print_list(num_deque);
     print_list(copy_list);
-    print_list(addr_list);
     print_list(hand_list);
-    print_list(recu_list);
   }
 }
 
 void
-RuleList::test_MergeSort(int deque_size)
+RuleList::test_Supto(int deque_size)
 {
-   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(4);
+  uint64_t start_num = num_deque.front();
+  uint64_t end_num = start_num + deque_size;
   // checkRandomDeque(num_deque);
 
-  std::deque<std::uint64_t> copy_list;
   auto copy_start = std::chrono::high_resolution_clock::now();
-    copy_list = rule_raw::MergeSort(num_deque);
+    auto copy_list = rule_raw::supto(start_num, end_num);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
   // 将 duration 转换为秒  
@@ -1226,48 +1090,132 @@ RuleList::test_MergeSort(int deque_size)
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
   std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
 
-  std::deque<std::uint64_t> addr_list;
-  auto addr_start = std::chrono::high_resolution_clock::now();
-    addr_list = rule_addr::MergeSort(num_deque);
-  auto addr_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
-  // 将 duration 转换为秒  
-  double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
-
-  std::deque<std::uint64_t> recu_list;
-  auto recu_start = std::chrono::high_resolution_clock::now();
-    recu_list = rule_recu::MergeSort(num_deque);
-  auto recu_end = std::chrono::high_resolution_clock::now();  
-  std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
-  // 将 duration 转换为秒  
-  double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();  
-  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
-  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
-
-
-  std::deque<std::uint64_t> hand_list;
   auto hand_start = std::chrono::high_resolution_clock::now();
-    hand_list = rule_hand::MergeSort(num_deque);
+    auto hand_list = rule_hand::supto(start_num, end_num);
   auto hand_end = std::chrono::high_resolution_clock::now();  
   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
   // 将 duration 转换为秒  
   double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
   // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
-  std::cout << "*** recu time: " << hand_seconds << " s "<<endl;
+  std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
   if(theConfig.get_data() == 0){
-    print_list(num_deque);
     print_list(copy_list);
-    print_list(addr_list);
-    print_list(recu_list);
     print_list(hand_list);
   }
 }
+
+void
+RuleList::test_Snth(int deque_size)
+{
+  std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
+  uint64_t mid_index = deque_size / 2;
+  // checkRandomDeque(num_deque);
+
+  auto copy_start = std::chrono::high_resolution_clock::now();
+    auto copy_num = rule_raw::snth(num_deque, mid_index);
+  auto copy_end = std::chrono::high_resolution_clock::now();  
+  std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+  // 将 duration 转换为秒  
+  double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+  std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+
+  auto hand_start = std::chrono::high_resolution_clock::now();
+    auto hand_num = rule_hand::snth(num_deque, mid_index);
+  auto hand_end = std::chrono::high_resolution_clock::now();  
+  std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
+  // 将 duration 转换为秒  
+  double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
+  // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+  std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+  std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
+
+  if(theConfig.get_data() == 0){
+    cout << "num: " << copy_num << " " << hand_num << endl;
+  }
+}
+
+void
+RuleList::test_fiveRuleFunc(int deque_size)
+{
+  cout << endl << "length: " << endl;
+  test_Slength(deque_size);
+
+  cout << endl << "take: " << endl;
+  test_Stake(deque_size);
+
+  cout << endl << "drop: " << endl;
+  test_Sdrop(deque_size);
+
+  cout << endl << "upto: " << endl;
+  test_Supto(deque_size);
+
+  cout << endl << "nth: " << endl;
+  test_Snth(deque_size);
+}
+
+// void
+// RuleList::test_MergeSort(int deque_size)
+// {
+//    std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
+//   // checkRandomDeque(num_deque);
+
+//   std::deque<std::uint64_t> copy_list;
+//   auto copy_start = std::chrono::high_resolution_clock::now();
+//     copy_list = rule_raw::MergeSort(num_deque);
+//   auto copy_end = std::chrono::high_resolution_clock::now();  
+//   std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+//   // 将 duration 转换为秒  
+//   double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+//   // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+//   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+//   std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+
+//   std::deque<std::uint64_t> addr_list;
+//   auto addr_start = std::chrono::high_resolution_clock::now();
+//     addr_list = rule_addr::MergeSort(num_deque);
+//   auto addr_end = std::chrono::high_resolution_clock::now();  
+//   std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
+//   // 将 duration 转换为秒  
+//   double addr_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(addr_elapsed).count();  
+//   // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+//   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+//   std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
+
+//   std::deque<std::uint64_t> recu_list;
+//   auto recu_start = std::chrono::high_resolution_clock::now();
+//     recu_list = rule_recu::MergeSort(num_deque);
+//   auto recu_end = std::chrono::high_resolution_clock::now();  
+//   std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+//   // 将 duration 转换为秒  
+//   double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();  
+//   // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+//   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+//   std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+
+
+//   std::deque<std::uint64_t> hand_list;
+//   auto hand_start = std::chrono::high_resolution_clock::now();
+//     hand_list = rule_hand::MergeSort(num_deque);
+//   auto hand_end = std::chrono::high_resolution_clock::now();  
+//   std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
+//   // 将 duration 转换为秒  
+//   double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
+//   // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+//   std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
+//   std::cout << "*** recu time: " << hand_seconds << " s "<<endl;
+
+//   if(theConfig.get_data() == 0){
+//     print_list(num_deque);
+//     print_list(copy_list);
+//     print_list(addr_list);
+//     print_list(recu_list);
+//     print_list(hand_list);
+//   }
+// }
 
 void
 RuleList::test_Bs(int deque_size)
@@ -1332,10 +1280,10 @@ RuleList::test_Bs(int deque_size)
 void
 RuleList::test_Fib(int deque_size)
 {
-  for(uint64_t i=2; i<uint64_t(deque_size); i++){
-    cout<<i<<endl;
+  // for(uint64_t i=2; i<uint64_t(deque_size); i++){
+    cout<<deque_size<<endl;
     auto copy_start = std::chrono::high_resolution_clock::now();
-      rule_raw::fib(i);
+      rule_raw::fib(deque_size);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
     // 将 duration 转换为秒  
@@ -1355,7 +1303,7 @@ RuleList::test_Fib(int deque_size)
     // std::cout << "*** addr time: " << addr_seconds << " s "<<endl;
 
     auto recu_start = std::chrono::high_resolution_clock::now();
-      rule_recu::fib(i);
+      rule_recu::fib(deque_size);
     auto recu_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
     // 将 duration 转换为秒  
@@ -1374,21 +1322,21 @@ RuleList::test_Fib(int deque_size)
     // std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数 
     // std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
     cout<<endl;
-  }
+  // }
 
 }
 
 void
 RuleList::test_list_func(int deque_size){
-  cout<<"addListHead "<<endl;
-  test_AddListHead(deque_size); cout<<endl;
+  // cout<<"addListHead "<<endl;
+  // test_AddListHead(deque_size); cout<<endl;
   cout<<"addListTail "<<endl;
   test_AddListTail(deque_size); cout<<endl;
   cout<<"addListI "<<endl;
   test_AddListI(deque_size); cout<<endl;
 
-  cout<<"delListHead "<<endl;
-  test_DelListHead(deque_size); cout<<endl;
+  // cout<<"delListHead "<<endl;
+  // test_DelListHead(deque_size); cout<<endl;
   cout<<"delListTail "<<endl;
   test_DelListTail(deque_size); cout<<endl;
   cout<<"delListI "<<endl;
@@ -1396,8 +1344,8 @@ RuleList::test_list_func(int deque_size){
 
   cout<<"SearchList "<<endl;
   test_SearchList(deque_size); cout<<endl;
-  cout<<"Modify1 "<<endl;
-  test_Modify1(deque_size); cout<<endl;
+  // cout<<"Modify1 "<<endl;
+  // test_Modify1(deque_size); cout<<endl;
   cout<<"Modify2 "<<endl;
   test_Modify2(deque_size); cout<<endl;
 
@@ -1406,22 +1354,22 @@ RuleList::test_list_func(int deque_size){
   test_App(deque_size); cout<<endl;
   cout<<"reverse1 "<<endl;
   test_Reverse(deque_size); cout<<endl;
-  cout<<"reverse2 "<<endl;
-  test_Reverse2(deque_size); cout<<endl;
+  // cout<<"reverse2 "<<endl;
+  // test_Reverse2(deque_size); cout<<endl;
   cout<<"insertSort"<<endl;
   test_InsertSort(deque_size); cout<<endl;
 
-  cout<<"ssize"<<endl;
-  test_Ssize(deque_size); cout<<endl;
-  cout<<"slength"<<endl;
-  test_Slength(deque_size); cout<<endl;
-  cout<<"stake"<<endl;
-  test_Stake(deque_size); cout<<endl;
-  cout<<"sdrop"<<endl;
-  test_Sdrop(deque_size); cout<<endl;
+  // cout<<"ssize"<<endl;
+  // test_Ssize(deque_size); cout<<endl;
+  // cout<<"slength"<<endl;
+  // test_Slength(deque_size); cout<<endl;
+  // cout<<"stake"<<endl;
+  // test_Stake(deque_size); cout<<endl;
+  // cout<<"sdrop"<<endl;
+  // test_Sdrop(deque_size); cout<<endl;
 
-  cout<<"mergeSortL "<<endl;
-  test_MergeSort(deque_size); cout<<endl;
+  // cout<<"mergeSortL "<<endl;
+  // test_MergeSort(deque_size); cout<<endl;
 
   cout<<"bs "<<endl;
   test_Bs(deque_size); cout<<endl;

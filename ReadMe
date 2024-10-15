@@ -35,34 +35,39 @@ bin/main snat tree print testTreeMove
 bin/main snat tree print TestTreeCompare
 
 ### for defi list
-bin/main defi list print AddListHead          // 0
+bin/main defi list print AddListHead          
+bin/main defi list print DelListHead          
+
 bin/main defi list print AddListTail
 bin/main defi list print AddListI
-bin/main defi list print DelListHead          // 0
 bin/main defi list print DelListTail
 bin/main defi list print DelListI
 bin/main defi list print SearchList
-bin/main defi list print Modify1
-bin/main defi list print Modify2
+bin/main defi list print ModifyValue
+bin/main defi list print ModifyIndex
 bin/main defi list print Reverse2
 bin/main defi list print App
 bin/main defi list print Reverse
+
 bin/main defi list print MergeSort
 bin/main defi list print Bs
 bin/main defi list print fib
 bin/main defi list print TestListMove
 bin/main defi list print TestListFunc
 ### for defi tree
-bin/main defi tree print searchTree1          // 2
-bin/main defi tree print searchTree2          // 2 
-bin/main defi tree print searchTree3          // 2
+bin/main defi tree print delTreeRoot          
+bin/main defi tree print addTreeRoot
+
+bin/main defi tree print searchTree1          
+bin/main defi tree print searchTree2          
+bin/main defi tree print searchTree3          
 bin/main defi tree print insertTree
+bin/main defi tree print delTree
+bin/main defi tree print changeTree
+
 bin/main defi tree print transtolist
 bin/main defi tree print rightest
 bin/main defi tree print rightestleft
-bin/main defi tree print delTreeRoot          // 0
-bin/main defi tree print delTree
-bin/main defi tree print changeTree
 bin/main defi tree print sortTree
 bin/main defi tree print TestTreeFunc
 bin/main defi tree print testTreeMove
@@ -80,9 +85,17 @@ bin/main rule list print Modify2
 bin/main rule list print Reverse2
 bin/main rule list print App
 bin/main rule list print Reverse
-bin/main rule list print MergeSort        // 2
+bin/main rule list print MergeSort        
 bin/main rule list print Bs
 bin/main rule list print fib
+
+bin/main rule list print Slength
+bin/main rule list print Stake
+bin/main rule list print Sdrop
+bin/main rule list print Supto
+bin/main rule list print Snth
+
+bin/main rule list print FiveRuleFunc
 bin/main rule list print TestListMove
 bin/main rule list print TestListFunc
 ### for rule tree

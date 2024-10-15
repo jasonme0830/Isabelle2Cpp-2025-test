@@ -12,8 +12,16 @@
 using namespace std;
 
 std::deque<int> print_data;
-std::deque<int> small_data;
-std::deque<int> big_data;
+std::deque<int> one_data;
+std::deque<int> two_data;
+std::deque<int> three_data;
+std::deque<int> four_data;
+std::deque<int> five_data;
+std::deque<int> six_data;
+std::deque<int> seven_data;
+std::deque<int> eight_data;
+std::deque<int> nine_data;
+std::deque<int> ten_data;
 std::deque<int> get_data_deque();
 
 void test_snat();
@@ -27,9 +35,17 @@ void test_rule_list();
 void test_rule_tree();
 
 int main(int argc, char* argv[]){
-    print_data = {2, 4, 8, 16, 32};
-    small_data = {128, 256, 512};
-    big_data = {2,4,8,16,32,64,128,256,512,1024,2048,4096};
+    print_data = {16, 32};
+    one_data = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
+    two_data = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+    three_data = {100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
+    four_data = {1000,2000,3000,4000,5000,6000,7000,8000,9000,10000};
+    five_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
+    six_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096};
+    seven_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
+    eight_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
+    nine_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
+    ten_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
 
     theConfig.parse_config(argc, argv);
     //小数点位数
@@ -38,7 +54,7 @@ int main(int argc, char* argv[]){
     theConfig.set_dequeMax(2048);
 
     //全函数运行测试正确性
-    theConfig.set_allFuncSize(32);
+    theConfig.set_allFuncSize(42);
 
 
     switch (theConfig.get_base())
@@ -64,10 +80,34 @@ std::deque<int> get_data_deque()
     switch (theConfig.get_data())
     {
     case 1:
-        data_deque = small_data;
+        data_deque = one_data;
         break;
     case 2:
-        data_deque = big_data;
+        data_deque = two_data;
+        break;
+    case 3:
+        data_deque = three_data;
+        break;
+    case 4:
+        data_deque = four_data;
+        break;
+    case 5:
+        data_deque = five_data;
+        break;
+    case 6:
+        data_deque = six_data;
+        break;
+    case 7:
+        data_deque = seven_data;
+        break;
+    case 8:
+        data_deque = eight_data;
+        break;
+    case 9:
+        data_deque = nine_data;
+        break;
+    case 10:
+        data_deque = ten_data;
         break;
     default:
         data_deque = print_data;
@@ -150,11 +190,15 @@ void test_snat_list(){
             test_list.test_list_compare();
             exit(0);
             break;
+        case 29:
+            test_list.test_list_func(theConfig.get_allFuncSize());
+            exit(0);
+            break;
         case 18:
             test_list.test_deque_move(size);  //参数中使用std::move有效
             break;
         default:
-            test_list.test_list_func(theConfig.get_allFuncSize());
+            cout<<"snat list no func"<<endl;
             exit(0);
             break;
         }    
@@ -234,12 +278,9 @@ void test_defi(){
 
 }
 void test_defi_list(){
-    std::deque<int> data_deque = get_data_deque();
+    std::deque<int> size = get_data_deque();
 
     DefiList test_list;
-
-    for(int size : data_deque){
-        cout << endl << size << "   " << endl;
 
         switch (theConfig.get_func())
         {
@@ -265,10 +306,10 @@ void test_defi_list(){
             test_list.test_SearchList(size);       //1次递归，移动
             break;
         case 8:
-            test_list.test_Modify1(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
+            test_list.test_ModifyValue(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
             break;
         case 9:
-            test_list.test_Modify2(size);          //1次递归，移动
+            test_list.test_ModifyIndex(size);          //1次递归，移动
             break;
         case 10:
             cout<<"defi list no Ffilter"<<endl;
@@ -336,23 +377,18 @@ void test_defi_list(){
             test_list.test_deque_move(size);  
             break;
         case 29:
-            test_list.test_list_func(theConfig.get_allFuncSize());
+            test_list.test_list_func(std::deque<int>(theConfig.get_allFuncSize()));
             exit(0);
         default:
-            test_list.test_list_func(theConfig.get_allFuncSize());
+            test_list.test_list_func(std::deque<int>(theConfig.get_allFuncSize()));
             exit(0);
             break;
         }
-    }
 }
 void test_defi_tree(){
-    std::deque<int> data_deque = get_data_deque();
+    std::deque<int> size = get_data_deque();
 
     DefiTree test_tree;
-
-    for(int size : data_deque){
-        cout << endl << size << "   " << endl;
-
         switch (theConfig.get_func())
         {
         case 41:
@@ -390,6 +426,9 @@ void test_defi_tree(){
             cout<<" defi tree no func"<<endl;
             exit(0);
             break; 
+        case 52:
+            test_tree.test_addroot(size);
+            break; 
         case 59:
             cout<<" defi tree no func"<<endl;
             exit(0);
@@ -398,11 +437,10 @@ void test_defi_tree(){
             test_tree.test_tree_move(size);
             break;  
         default:
-            test_tree.test_tree_func(theConfig.get_allFuncSize());
+            test_tree.test_tree_func(std::deque<int>(theConfig.get_allFuncSize()));
             exit(0);
             break;
         }    
-    }
 }
 
 
@@ -478,23 +516,29 @@ void test_rule_list(){
             test_list.test_InsertSort(size); 
             break;
         case 17:
-            test_list.test_Ssize(size);  
+            test_list.test_Slength(theConfig.get_allFuncSize()); 
+            exit(0);  
             break;
         case 18:
-            test_list.test_Slength(size);  
+            test_list.test_Stake(theConfig.get_allFuncSize());  
+            exit(0);
             break;
         case 19:
-            test_list.test_Stake(size);  
+            test_list.test_Sdrop(theConfig.get_allFuncSize());  
+            exit(0);  
             break;
         case 20:
-            test_list.test_Sdrop(size); 
+            test_list.test_Supto(theConfig.get_allFuncSize());
+            exit(0);
             break;
         case 21:
-            cout<<"no test func merge"<<endl;  
+            test_list.test_Snth(theConfig.get_allFuncSize());
             exit(0);
             break;
         case 22:
-            test_list.test_MergeSort(size);  
+            // test_list.test_MergeSort(size); 
+            cout<<"no test func mergeSort"<<endl;  
+            exit(0);
             break;
         case 23:
             test_list.test_Bs(size);  
@@ -503,9 +547,9 @@ void test_rule_list(){
             test_list.test_Fib(theConfig.get_allFuncSize());
             exit(0);
             break;
-        case 30:
-            cout<<"rule list no compare"<<endl;
-            exit(0);  
+        case 27:
+            test_list.test_fiveRuleFunc(theConfig.get_allFuncSize());
+            exit(0);
             break;
         case 28:
             test_list.test_deque_move(size);  
@@ -513,8 +557,12 @@ void test_rule_list(){
         case 29:
             test_list.test_list_func(theConfig.get_allFuncSize());
             exit(0);
+        case 30:
+            cout<<"rule list no compare"<<endl;
+            exit(0);  
+            break;
         default:
-            test_list.test_list_func(theConfig.get_allFuncSize());
+            cout<<"no test func "<<endl;
             exit(0);
             break;
         }

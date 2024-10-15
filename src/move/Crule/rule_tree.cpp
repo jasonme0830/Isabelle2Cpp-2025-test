@@ -772,25 +772,21 @@ void
 RuleTree::test_tree_func(int deque_size){
     cout<<"searchTree1 "<<endl;
     test_searchTree1(deque_size);  cout<<endl;
-
     cout<<"searchTree2 "<<endl;
     test_searchTree2(deque_size);  cout<<endl;
-
     cout<<"searchTree3 "<<endl;
     test_searchTree3(deque_size);  cout<<endl;
 
     cout<<"insert "<<endl;
     test_insertTree(deque_size);  cout<<endl;
 
-    cout<<"rightest "<<endl;
-    test_rightest(deque_size);  cout<<endl;
+    // cout<<"rightest "<<endl;
+    // test_rightest(deque_size);  cout<<endl;
+    // cout<<"rightestleft "<<endl;
+    // test_rightestleft(deque_size);  cout<<endl;
 
-    cout<<"rightestleft "<<endl;
-    test_rightestleft(deque_size);  cout<<endl;
-
-    cout<<"delroot "<<endl;
-    test_delroot(deque_size);  cout<<endl;
-
+    // cout<<"delroot "<<endl;
+    // test_delroot(deque_size);  cout<<endl;
     cout<<"delete "<<endl;
     test_delete(deque_size);  cout<<endl;
 

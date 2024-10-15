@@ -75,7 +75,20 @@ std::uint64_t fib(std::uint64_t arg1) {
     return fib(n - 1) + fib(n - 2);
 }
 
-
+std::deque<std::uint64_t> supto(std::uint64_t arg1, std::uint64_t arg2) {
+    // supto i j = (if i \<ge> j then [] else i # supto (i + 1) j)
+    auto i = arg1;
+    auto j = arg2;
+    std::deque<std::uint64_t> temp0;
+    if (i >= j) {
+        temp0 = std::deque<std::uint64_t>();
+    } else {
+        auto temp1 = supto(i + 1, j);
+        temp1.push_front(i);
+        temp0 = temp1;
+    }
+    return temp0;
+}
 
 }
 
@@ -337,6 +350,16 @@ std::uint64_t fib(const std::uint64_t &arg1) {
     auto args = std::make_tuple(arg1);
     auto it = cache.find(args);
     return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+}
+
+std::deque<std::uint64_t> supto(const std::uint64_t &arg1, const std::uint64_t &arg2){
+    auto start = arg1;
+    auto end = arg2;
+    std::deque<std::uint64_t> res;
+    for (auto i = start; i < end; ++i) {
+        res .push_back(i);
+    }
+    return res;
 }
 
 }

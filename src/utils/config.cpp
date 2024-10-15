@@ -2,7 +2,19 @@
 
 map<string, int> base_map = { {"snat", 1}, {"defi", 2}, {"rule", 3} };
 map<string, int> type_map = { {"list", 0}, {"tree", 1} };
-map<string, int> data_map = { {"print", 0}, {"small", 1}, {"big", 2} };
+map<string, int> data_map = { 
+  {"print", 0}, 
+  {"one", 1}, 
+  {"two", 2},
+  {"three", 3},
+  {"four", 4},
+  {"five", 5},
+  {"six", 6},
+  {"seven", 7},
+  {"eight", 8},
+  {"nine", 9},
+  {"ten", 10} 
+  };
 map<string, int> func_map = {
   // for defi list
   {"AddListHead",  1},  //0次递归，引用
@@ -21,15 +33,18 @@ map<string, int> func_map = {
   {"Insert",         14},
   {"InsertSortPart", 15},
   {"InsertSort",     16},
-  {"Ssize",       17},
-  {"Slength",     18},
-  {"Stake",       19},
-  {"Sdrop",       20},
-  {"Merge",       21},
+
+  {"Slength",     17},
+  {"Stake",       18},
+  {"Sdrop",       19},
+  {"Supto",       20},
+  {"Snth",        21},
+
   {"MergeSort",   22},
   {"bs",          23},
   {"fib",         24},
 
+  {"FiveRuleFunc",  27},
   {"TestListMove",  28},
   {"TestListFunc",  29},
   {"TestListCompare", 30},
@@ -46,6 +61,7 @@ map<string, int> func_map = {
   {"delTree",           49},
   {"changeTree",        50},
   {"sortTree",          51},
+  {"addTreeRoot",       52},
 
   {"TestTreeFunc",      58},
   {"TestTreeCompare",      59},
