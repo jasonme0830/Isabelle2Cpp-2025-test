@@ -653,8 +653,9 @@ DefiTree::test_tree_move(const std::deque<int> &deque_size)
             std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
             double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
             
+            tree<uint64_t> temp_tree = init_tree;
             auto recu_start = std::chrono::high_resolution_clock::now();
-                tree<uint64_t> move_tree =  std::move(init_tree) ;
+                tree<uint64_t> move_tree =  std::move(temp_tree) ;
             auto recu_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
             double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
