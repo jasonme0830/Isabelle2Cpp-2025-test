@@ -24,8 +24,8 @@ map<string, int> func_map = {
   {"DelListTail",  5},  //1次递归，移动
   {"DelListI",     6},  //1次递归，移动
   {"SearchList",   7},  //1次递归，移动 
-  {"Modify1",      8},
-  {"Modify2",      9},
+  {"ModifyValue",      8},
+  {"ModifyIndex",      9},
   {"Ffilter",     10}, //1次递归，移动    
   {"App",            11}, //1次递归，移动
   {"Reverse",        12},
@@ -41,13 +41,23 @@ map<string, int> func_map = {
   {"Snth",        21},
 
   {"MergeSort",   22},
-  {"bs",          23},
-  {"fib",         24},
+  {"Bs",          23},
 
   {"FiveRuleFunc",  27},
   {"TestListMove",  28},
   {"TestListFunc",  29},
   {"TestListCompare", 30},
+
+  {"TwoFib", 71},
+  {"ThreeFib", 72},
+  {"FourFib", 73},
+  {"Jacobsthal", 74},
+  {"Narayana", 75},
+  {"Leonardo", 76},
+  {"Padua", 77},
+  {"Pell", 78},
+  {"Lucas", 79},
+  {"NineFib", 80},
 
   // for defi tree
   {"searchTree1",       41},

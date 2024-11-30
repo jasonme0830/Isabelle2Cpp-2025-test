@@ -5,6 +5,7 @@
 #include <random>
 #include <type_traits> //获取引用指向的地址
 #include <list>
+#include <unistd.h>//for sleep
 
 #include "defi_type.hpp"
 
@@ -183,22 +184,22 @@ DefiTree::test_searchTree1(const std::deque<int> &deque_size)
             if(theConfig.get_data() == 0){
                 print_tree(init_tree);   cout<<endl;
             }
-            uint64_t temp = (num_deque[i]);
+            uint64_t temp = deque_size.back() / 2;
 
             auto copy_start = std::chrono::high_resolution_clock::now();
-                bool res_copy = defi_raw::searchtree2(temp, init_tree);
+                bool res_copy = defi_raw::searchtree1(temp, init_tree);
             auto copy_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
             double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
             
             auto recu_start = std::chrono::high_resolution_clock::now();
-            bool res_recu =  defi_recu::searchtree2(temp, init_tree) ;
+            bool res_recu =  defi_recu::searchtree1(temp, init_tree) ;
             auto recu_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
             double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
             
             auto hand_start = std::chrono::high_resolution_clock::now();
-                bool res_hand =  defi_hand::searchtree2(temp, init_tree) ;
+                bool res_hand =  defi_hand::searchtree1(temp, init_tree) ;
             auto hand_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
             double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
@@ -336,26 +337,26 @@ DefiTree::test_insertTree(const std::deque<int> &deque_size)
             if(theConfig.get_data() == 0){
                 print_tree(init_tree);   cout<<endl;
             }
-            uint64_t temp = (num_deque[i+1]);
+            uint64_t temp = deque_size.back() / 2;
 
-            auto copy_start = std::chrono::high_resolution_clock::now();
-                auto res_copy = defi_raw::inserttree(temp, init_tree);
-            auto copy_end = std::chrono::high_resolution_clock::now();  
-            std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
-            double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
-            
-            auto recu_start = std::chrono::high_resolution_clock::now();
-                auto res_recu =  defi_recu::inserttree(num_deque[i], init_tree) ;
-            auto recu_end = std::chrono::high_resolution_clock::now();  
-            std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
-            double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
-            
             auto hand_start = std::chrono::high_resolution_clock::now();
                 auto res_hand =  defi_hand::inserttree(temp, init_tree) ;
             auto hand_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
-            double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
-            
+            double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();
+
+            auto copy_start = std::chrono::high_resolution_clock::now();
+            auto res_copy = defi_raw::inserttree(temp, init_tree);
+            auto copy_end = std::chrono::high_resolution_clock::now();  
+            std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+            double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();
+
+            auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu = defi_recu::inserttree(temp, init_tree);
+            auto recu_end = std::chrono::high_resolution_clock::now();  
+            std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+            double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();
+
             cout<<endl<<deque_size[deque_pos-1]<<endl;
             std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
             std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
@@ -389,27 +390,27 @@ DefiTree::test_delete(const std::deque<int> &deque_size)
             if(theConfig.get_data() == 0){
                 print_tree(init_tree);   cout<<endl;
             }
-            uint64_t temp = (num_deque[i]);
+            uint64_t temp = deque_size.back() / 2;
 
             auto copy_start = std::chrono::high_resolution_clock::now();
                 auto res_copy = defi_raw::deltree(temp, init_tree);
             auto copy_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
-            double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
-            
+            double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();
+
             auto recu_start = std::chrono::high_resolution_clock::now();
-                auto res_recu =  defi_recu::deltree(temp, init_tree) ;
+            auto res_recu = defi_recu::deltree(temp, init_tree);
             auto recu_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
-            double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
-            
+            double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count();
+
             auto hand_start = std::chrono::high_resolution_clock::now();
-                auto res_hand =  defi_hand::deltree(temp, init_tree) ;
+            auto res_hand = defi_hand::deltree(temp, init_tree);
             auto hand_end = std::chrono::high_resolution_clock::now();  
             std::chrono::duration<double> hand_elapsed = hand_end - hand_start;  
-            double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();  
-            
-            cout<<endl<<deque_size[deque_pos-1]<<endl;
+            double hand_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(hand_elapsed).count();
+
+            cout << endl << deque_size[deque_pos - 1] << endl;
             std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
             std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
             std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
@@ -444,7 +445,7 @@ DefiTree::test_changeTree(const std::deque<int> &deque_size)
                 print_tree(init_tree);   cout<<endl;
             }
             uint64_t temp = (num_deque[i]);
-            uint64_t goal = temp / 2;
+            uint64_t goal = 0;
 
             auto copy_start = std::chrono::high_resolution_clock::now();
                 auto res_copy = defi_raw::changetree(temp, goal, init_tree);

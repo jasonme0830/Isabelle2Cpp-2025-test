@@ -75,26 +75,21 @@ std::uint64_t fib(std::uint64_t arg1) {
     return fib(n - 1) + fib(n - 2);
 }
 
-std::deque<std::uint64_t> supto(std::uint64_t arg1, std::uint64_t arg2) {
-    // supto i j = (if i \<ge> j then [] else i # supto (i + 1) j)
-    auto i = arg1;
-    auto j = arg2;
-    std::deque<std::uint64_t> temp0;
-    if (i >= j) {
-        temp0 = std::deque<std::uint64_t>();
-    } else {
-        auto temp1 = supto(i + 1, j);
-        temp1.push_front(i);
-        temp0 = temp1;
+std::deque<std::uint64_t> supto(const std::uint64_t &arg1, const std::uint64_t &arg2){
+    auto start = arg1;
+    auto end = arg2;
+    std::deque<std::uint64_t> res;
+    for (auto i = start; i < end; ++i) {
+        res.push_back(i);
     }
-    return temp0;
+    return res;
 }
 
 }
 
 namespace rule_addr{
 
-std::optional<std::uint64_t> bs(const std::uint64_t &arg1, const std::deque<std::uint64_t> &arg2) {
+std::optional<std::uint64_t> bs(std::uint64_t arg1, std::list<std::uint64_t> arg2) {
     // bs x [] = None
     if (arg2.empty()) {
         return std::optional<std::uint64_t>();
@@ -102,8 +97,8 @@ std::optional<std::uint64_t> bs(const std::uint64_t &arg1, const std::deque<std:
 
     // bs x [y] = If (x = y) (Some 0) None
     if (arg2.size() == 1) {
-        auto x = arg1;
-        auto y = arg2[0];
+        auto x = std::move(arg1);
+        auto y = *std::next(arg2.begin(), 0);
         std::optional<std::uint64_t> temp0;
         if (x == y) {
             temp0 = std::make_optional<std::uint64_t>(0);
@@ -114,12 +109,12 @@ std::optional<std::uint64_t> bs(const std::uint64_t &arg1, const std::deque<std:
     }
 
     // bs x ys = (let m = (length ys) div 2 in ...
-    auto x = arg1;
-    auto ys = arg2;
+    auto x = std::move(arg1);
+    auto ys = std::move(arg2);
     auto temp0 = ys.size() / 2;
     auto m = temp0;
     auto temp2 = ys;
-    auto temp1 = temp2[m];
+    auto temp1 = *std::next(temp2.begin(), m);
     auto y = temp1;
     std::optional<std::uint64_t> temp3;
     if (y == x) {
@@ -155,21 +150,43 @@ std::optional<std::uint64_t> bs(const std::uint64_t &arg1, const std::deque<std:
 }
 
 std::uint64_t fib(const std::uint64_t &arg1) {
-    // fib 0 = 1
-    if (arg1 == 0) {
-        return 1;
-    }
-
-    // fib (Suc 0) = 1
-    if (arg1 != 0) {
-        if (arg1 - 1 == 0) {
+    auto impl = [&]() -> std::uint64_t {
+        // fib 0 = 1
+        if (arg1 == 0) {
             return 1;
         }
-    }
 
-    // fib n = (fib (n - 1)) + (fib (n - 2))
-    auto n = arg1;
-    return fib(n - 1) + fib(n - 2);
+        // fib (Suc 0) = 1
+        if (arg1 != 0) {
+            if (arg1 - 1 == 0) {
+                return 1;
+            }
+        }
+
+        // fib n = (fib (n - 1)) + (fib (n - 2))
+        auto n = arg1;
+        return fib(n - 1) + fib(n - 2);
+    };
+
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+    auto args = std::make_tuple(arg1);
+    auto it = cache.find(args);
+    return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
+}
+
+std::list<std::uint64_t> supto(std::uint64_t arg1, std::uint64_t arg2) {
+    // supto i j = (if i \<ge> j then [] else i # supto (i + 1) j)
+    auto i = std::move(arg1);
+    auto j = std::move(arg2);
+    std::list<std::uint64_t> temp0;
+    if (i >= j) {
+        temp0 = std::list<std::uint64_t>();
+    } else {
+        auto temp1 = supto(i + 1, std::move(j));
+        temp1.push_front(i);
+        temp0 = std::move(temp1);
+    }
+    return temp0;
 }
 
 
@@ -262,6 +279,21 @@ std::uint64_t fib(const std::uint64_t &arg1) {
     return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
 
+std::deque<std::uint64_t> supto(std::uint64_t arg1, std::uint64_t arg2) {
+    // supto i j = (if i \<ge> j then [] else i # supto (i + 1) j)
+    auto i = std::move(arg1);
+    auto j = std::move(arg2);
+    std::deque<std::uint64_t> temp0;
+    if (i >= j) {
+        temp0 = std::deque<std::uint64_t>();
+    } else {
+        auto temp1 = supto(i + 1, std::move(j));
+        temp1.push_front(i);
+        temp0 = std::move(temp1);
+    }
+    return temp0;
+}
+
 
 }
 
@@ -352,12 +384,12 @@ std::uint64_t fib(const std::uint64_t &arg1) {
     return it != cache.end() ? it->second : (cache.emplace(std::move(args), impl()).first->second);
 }
 
-std::deque<std::uint64_t> supto(const std::uint64_t &arg1, const std::uint64_t &arg2){
+std::list<std::uint64_t> supto(const std::uint64_t &arg1, const std::uint64_t &arg2){
     auto start = arg1;
     auto end = arg2;
-    std::deque<std::uint64_t> res;
+    std::list<std::uint64_t> res;
     for (auto i = start; i < end; ++i) {
-        res .push_back(i);
+        res.push_back(i);
     }
     return res;
 }

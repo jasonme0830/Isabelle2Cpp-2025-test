@@ -389,7 +389,12 @@ DefiList::test_ModifyValue(const std::deque<int> &deque_size)
 
         if(i == (deque_size[deque_pos]-1)){
             deque_pos++;
-            uint64_t temp = (num_deque[i+1]);
+
+            if(theConfig.get_data() == 0){
+                print_list(init_list);   cout<<endl;
+            }
+            
+            uint64_t temp = 0;
             uint64_t value = num_deque[i-1];
 
             auto copy_start = std::chrono::high_resolution_clock::now();
@@ -416,7 +421,7 @@ DefiList::test_ModifyValue(const std::deque<int> &deque_size)
             std::cout << "*** hand time: " << hand_seconds << " s "<<endl;
 
             if(theConfig.get_data() == 0){
-                print_list(init_list);   cout<<endl;
+                
                 print_list(res_copy);   cout<<endl;
                 print_list(res_recu);   cout<<endl;
                 print_list(res_hand);   cout<<endl;
@@ -530,7 +535,8 @@ DefiList::test_SearchList(const std::deque<int> &deque_size)
 void
 DefiList::test_App(const std::deque<int> &deque_size)
 {
-    std::deque<std::uint64_t> num_deque =  generateRandomNumbers(deque_size.back()*2);
+    std::deque<std::uint64_t> num_deque_one =  generateRandomNumbers(deque_size.back()+1);
+    std::deque<std::uint64_t> num_deque_two =  generateRandomNumbers(deque_size.back()+1);
     // checkRandomDeque(num_deque);
 
     // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
@@ -541,8 +547,8 @@ DefiList::test_App(const std::deque<int> &deque_size)
     slist<uint64_t> two_list = slist<uint64_t>::sNil();
     for(int i=0; i<deque_size.back(); i++){
         
-        one_list = defi_recu::AddListTail(num_deque[i], move(one_list));
-        two_list = defi_recu::AddListTail(num_deque[-i], move(two_list));
+        one_list = defi_recu::AddListTail(num_deque_one[i], move(one_list));
+        two_list = defi_recu::AddListTail(num_deque_two[i], move(two_list));
 
         if(i == (deque_size[deque_pos]-1)){
             deque_pos++;
@@ -721,5 +727,325 @@ DefiList::test_deque_move(const std::deque<int> &deque_size)
         }
     }
 }
+
+
+
+//memory
+void 
+DefiList::test_TwoFib(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        // auto copy_start = std::chrono::high_resolution_clock::now();
+        //     auto res_copy = defi_raw::two_fib(n);
+        // auto copy_end = std::chrono::high_resolution_clock::now();  
+        // std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        // double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::two_fib(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        // std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            // cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_ThreeFib(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        // auto copy_start = std::chrono::high_resolution_clock::now();
+        //     auto res_copy = defi_raw::three_fib(n);
+        // auto copy_end = std::chrono::high_resolution_clock::now();  
+        // std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        // double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::three_fib(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        // std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            // cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_FourFib(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        // auto copy_start = std::chrono::high_resolution_clock::now();
+        //     auto res_copy = defi_raw::four_fib(n);
+        // auto copy_end = std::chrono::high_resolution_clock::now();  
+        // std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        // double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::four_fib(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        // std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            // cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_Jacobsthal(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        auto copy_start = std::chrono::high_resolution_clock::now();
+            auto res_copy = defi_raw::Jacobsthal(n);
+        auto copy_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::Jacobsthal(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_Narayana(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        auto copy_start = std::chrono::high_resolution_clock::now();
+            auto res_copy = defi_raw::Narayana(n);
+        auto copy_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::Narayana(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_Leonardo(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        auto copy_start = std::chrono::high_resolution_clock::now();
+            auto res_copy = defi_raw::Leonardo(n);
+        auto copy_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::Leonardo(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_Padua(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        auto copy_start = std::chrono::high_resolution_clock::now();
+            auto res_copy = defi_raw::Padua(n);
+        auto copy_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::Padua(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_Pell(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        auto copy_start = std::chrono::high_resolution_clock::now();
+            auto res_copy = defi_raw::Pell(n);
+        auto copy_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::Pell(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_Lucas(const std::deque<int> &deque_size)
+{
+    // 设置输出流以固定小数点形式显示，并设置精度为所需的小数位数  
+    std::cout << std::fixed << std::setprecision(float_size); // 例如，设置为n位小数
+    static std::map<std::tuple<std::uint64_t>, std::uint64_t> cache;
+
+    for(int num : deque_size){
+        std::uint64_t n = uint64_t(num);
+        cout << endl;
+        cout << "num: " << num << endl;
+
+        auto copy_start = std::chrono::high_resolution_clock::now();
+            auto res_copy = defi_raw::Lucas(n);
+        auto copy_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> copy_elapsed = copy_end - copy_start;  
+        double copy_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(copy_elapsed).count();  
+        
+        auto recu_start = std::chrono::high_resolution_clock::now();
+            auto res_recu =  defi_recu::Lucas(n) ;
+        auto recu_end = std::chrono::high_resolution_clock::now();  
+        std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
+        double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
+        
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
+        cache.clear();
+
+        if(theConfig.get_data() == 0){
+            cout << "res: " << res_copy << " " << res_recu << endl;
+        }
+    }
+}
+void 
+DefiList::test_nineFib(int size)
+{
+    std::deque<int> nums =std::deque<int>(size);
+    cout << "two_fib:" << endl;
+    test_TwoFib(nums);
+    cout << "three_fib: " << endl;
+    test_ThreeFib(nums);
+    cout << "four_fib: " << endl;
+    test_FourFib(nums);
+    cout << "Jacobsthal: " << endl;
+    cout << "Narayana: " << endl;
+    cout << "Leonardo: " << endl;
+    cout << "Padua: " << endl;
+    cout << "Pell: " << endl;
+    cout << "Lucas: " << endl;
+    cout << endl << endl;;
+}
+
 
 

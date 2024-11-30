@@ -54,6 +54,17 @@ bin/main defi list print Bs
 bin/main defi list print fib
 bin/main defi list print TestListMove
 bin/main defi list print TestListFunc
+
+bin/main defi list print TwoFib
+bin/main defi list print ThreeFib
+bin/main defi list print FourFib
+bin/main defi list print Jacobsthal
+bin/main defi list print Narayana
+bin/main defi list print Leonardo
+bin/main defi list print Padua
+bin/main defi list print Pell
+bin/main defi list print Lucas
+bin/main defi list print NineFib
 ### for defi tree
 bin/main defi tree print delTreeRoot          
 bin/main defi tree print addTreeRoot
@@ -80,8 +91,8 @@ bin/main rule list print DelListHead
 bin/main rule list print DelListTail
 bin/main rule list print DelListI
 bin/main rule list print SearchList
-bin/main rule list print Modify1
-bin/main rule list print Modify2
+bin/main rule list print ModifyValue
+bin/main rule list print ModifyIndex
 bin/main rule list print Reverse2
 bin/main rule list print App
 bin/main rule list print Reverse

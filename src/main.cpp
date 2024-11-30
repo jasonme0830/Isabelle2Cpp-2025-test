@@ -38,13 +38,13 @@ int main(int argc, char* argv[]){
     print_data = {16, 32};
     one_data = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
     two_data = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
-    three_data = {100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
-    four_data = {1000,2000,3000,4000,5000,6000,7000,8000,9000,10000};
-    five_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
-    six_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096};
-    seven_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
-    eight_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
-    nine_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
+    three_data = {20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220};
+    four_data = {50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600};
+    five_data = {100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
+    six_data = {200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000};
+    seven_data = {1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000};
+    eight_data = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,21,22,23,24,25};
+    nine_data = {5,10,15,20,25,30,35,40,45,50,55,60,65,70,75};
     ten_data = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
 
     theConfig.parse_config(argc, argv);
@@ -54,7 +54,7 @@ int main(int argc, char* argv[]){
     theConfig.set_dequeMax(2048);
 
     //全函数运行测试正确性
-    theConfig.set_allFuncSize(42);
+    theConfig.set_allFuncSize(25);
 
 
     switch (theConfig.get_base())
@@ -379,6 +379,36 @@ void test_defi_list(){
         case 29:
             test_list.test_list_func(std::deque<int>(theConfig.get_allFuncSize()));
             exit(0);
+        case 71:
+            test_list.test_TwoFib(size);
+            break;
+        case 72:
+            test_list.test_ThreeFib(size);
+            break;
+        case 73:
+            test_list.test_FourFib(size);
+            break;
+        case 74:
+            test_list.test_Jacobsthal(size);
+            break;
+        case 75:
+            test_list.test_Narayana(size);
+            break;
+        case 76:
+            test_list.test_Leonardo(size);
+            break;
+        case 77:
+            test_list.test_Padua(size);
+            break;
+        case 78:
+            test_list.test_Pell(size);
+            break;
+        case 79:
+            test_list.test_Lucas(size);
+            break;
+        case 80:
+            test_list.test_nineFib(theConfig.get_allFuncSize());
+            break;
         default:
             test_list.test_list_func(std::deque<int>(theConfig.get_allFuncSize()));
             exit(0);
@@ -488,10 +518,10 @@ void test_rule_list(){
             test_list.test_SearchList(size);       //1次递归，移动
             break;
         case 8:
-            test_list.test_Modify1(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
+            test_list.test_ModifyValue(size);       //1次递归，移动:优化后使用move作为参数具有巨大性能提升
             break;
         case 9:
-            test_list.test_Modify2(size);          //1次递归，移动
+            test_list.test_ModifyIndex(size);          //1次递归，移动
             break;
         case 10:
             cout<<"no test func ffilter"<<endl;
@@ -510,35 +540,42 @@ void test_rule_list(){
             test_list.test_Insert(size);      //1次递归，移动，调用其他移动函数
             break;
         case 15:
-            test_list.test_InsertSortPart(size);      //1次递归，移动，调用其他移动函数
+            //test_list.test_InsertSortPart(size);      //1次递归，移动，调用其他移动函数
+            cout << "No need to test InsertSortPart" << endl;
+            exit(0);
             break;
         case 16:
             test_list.test_InsertSort(size); 
             break;
         case 17:
-            test_list.test_Slength(theConfig.get_allFuncSize()); 
-            exit(0);  
+            // test_list.test_Slength(theConfig.get_allFuncSize()); 
+            test_list.test_Slength(size);
+            // exit(0);  
             break;
         case 18:
-            test_list.test_Stake(theConfig.get_allFuncSize());  
-            exit(0);
+            test_list.test_Stake(size);  
+            // test_list.test_Stake(theConfig.get_allFuncSize()); 
+            // exit(0);
             break;
         case 19:
-            test_list.test_Sdrop(theConfig.get_allFuncSize());  
-            exit(0);  
+            test_list.test_Sdrop(size);  
+            // test_list.test_Sdrop(theConfig.get_allFuncSize());  
+            // exit(0);  
             break;
         case 20:
-            test_list.test_Supto(theConfig.get_allFuncSize());
-            exit(0);
+            test_list.test_Supto(size);
+            // test_list.test_Supto(theConfig.get_allFuncSize());
+            // exit(0);
             break;
         case 21:
-            test_list.test_Snth(theConfig.get_allFuncSize());
-            exit(0);
+            test_list.test_Snth(size);
+            // test_list.test_Snth(theConfig.get_allFuncSize());
+            // exit(0);
             break;
         case 22:
-            // test_list.test_MergeSort(size); 
-            cout<<"no test func mergeSort"<<endl;  
-            exit(0);
+            test_list.test_MergeSort(size); 
+            // cout<<"no test func mergeSort"<<endl;  
+            // exit(0);
             break;
         case 23:
             test_list.test_Bs(size);  
@@ -548,8 +585,9 @@ void test_rule_list(){
             exit(0);
             break;
         case 27:
-            test_list.test_fiveRuleFunc(theConfig.get_allFuncSize());
-            exit(0);
+            test_list.test_fiveRuleFunc(size);
+            // test_list.test_fiveRuleFunc(theConfig.get_allFuncSize());
+            // exit(0);
             break;
         case 28:
             test_list.test_deque_move(size);  

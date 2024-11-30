@@ -357,7 +357,7 @@ RuleTree::test_transtolist(int deque_size)
 
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        std::deque<uint64_t> addr_list = rule_addr::transtolist(copy_tree);
+        std::list<uint64_t> addr_list = rule_addr::transtolist(copy_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
     // 将 duration 转换为秒  
@@ -389,7 +389,7 @@ RuleTree::test_transtolist(int deque_size)
 
     if(theConfig.get_data() == 0){
         print_list(copy_list);
-        print_list(addr_list);
+        // print_list(addr_list);
         print_list(recu_list);
         print_list(hand_list);
     }
@@ -730,7 +730,7 @@ RuleTree::test_sortTree(int deque_size)
 
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        std::deque<uint64_t> addr_list = rule_addr::sorttree(copy_tree);
+        std::list<uint64_t> addr_list = rule_addr::sorttree(copy_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     std::chrono::duration<double> addr_elapsed = addr_end - addr_start;  
     // 将 duration 转换为秒  
@@ -762,7 +762,7 @@ RuleTree::test_sortTree(int deque_size)
 
     if(theConfig.get_data() == 0){
         print_list(copy_list);
-        print_list(addr_list);
+        // print_list(addr_list);
         print_list(recu_list);
         print_list(hand_list);
     }
