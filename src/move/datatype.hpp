@@ -435,23 +435,27 @@ class tree {
     //深拷贝构造函数
     tree(const tree<T1>& other) { 
         if(std::holds_alternative<_Tip>(other.value_)){ 
-            const _Tip& other_node = std::get<_Tip>(other.value_); 
-            value_ = other_node;
+            // const _Tip& other_node = std::get<_Tip>(other.value_); 
+            // value_ = other_node;
+            value_ = std::get<_Tip>(other.value_);
         } 
         if(std::holds_alternative<_Node>(other.value_)){ 
-            const _Node& other_node = std::get<_Node>(other.value_); 
-            value_ = other_node;
+            // const _Node& other_node = std::get<_Node>(other.value_); 
+            // value_ = other_node;
+            value_ = std::get<_Node>(other.value_);
         } 
     } 
     //移动构造函数
     tree(tree<T1>&& other){
         if(std::holds_alternative<_Tip>(other.value_)){ 
-            _Tip& other_node = std::get<_Tip>(other.value_); 
-            value_ = std::move(other_node);
+            // _Tip& other_node = std::get<_Tip>(other.value_); 
+            // value_ = std::move(other_node);
+            value_ = std::move(std::get<_Tip>(other.value_));
         } 
         if(std::holds_alternative<_Node>(other.value_)){ 
-            _Node& other_node = std::get<_Node>(other.value_); 
-            value_ = std::move(other_node);
+            // _Node& other_node = std::get<_Node>(other.value_); 
+            // value_ = std::move(other_node);
+            value_ = std::move(std::get<_Node>(other.value_));
         } 
     }
 
@@ -468,12 +472,14 @@ class tree {
     tree<T1>& operator=(tree<T1>&& other) noexcept {
         if(this != &other){
             if(std::holds_alternative<_Tip>(other.value_)){
-                _Tip& other_value = std::get<_Tip>(other.value_);
-                value_ = std::move(other_value);
+                // _Tip& other_value = std::get<_Tip>(other.value_);
+                // value_ = std::move(other_value);
+                value_ = std::move(std::get<_Tip>(other.value_));
             }
             if(std::holds_alternative<_Node>(other.value_)){
-                _Node& other_value = std::get<_Node>(other.value_);
-                value_ = std::move(other_value);
+                // _Node& other_value = std::get<_Node>(other.value_);
+                // value_ = std::move(other_value);
+                value_ = std::move(std::get<_Node>(other.value_));
             }
         }
         return *this;
@@ -482,12 +488,14 @@ class tree {
     tree<T1>& operator=(const tree<T1>& other){ 
         if(this != &other){ 
             if(std::holds_alternative<_Tip>(other.value_)){ 
-                const _Tip& other_node = std::get<_Tip>(other.value_); 
-                value_ = other.value_; 
+                // const _Tip& other_node = std::get<_Tip>(other.value_); 
+                // value_ = other.value_; 
+                value_ = std::get<_Tip>(other.value_);
             } 
             if(std::holds_alternative<_Node>(other.value_)){ 
-                const _Node& other_node = std::get<_Node>(other.value_); 
-                value_ = other.value_; 
+                // const _Node& other_node = std::get<_Node>(other.value_); 
+                // value_ = other.value_; 
+                value_ = std::get<_Node>(other.value_);
             } 
         } 
         return *this; 
