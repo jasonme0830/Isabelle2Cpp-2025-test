@@ -1,5 +1,5 @@
 #include "call.hpp"
-
+#include "gen_code/num_func.hpp"
 
 void 
 TestNum::test_TwoFib(const std::deque<int> &deque_size)
@@ -25,12 +25,12 @@ TestNum::test_TwoFib(const std::deque<int> &deque_size)
         std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
         double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
         
-        // std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
         std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
         cache.clear();
 
         if(theConfig.get_data() == 0){
-            // cout << "res: " << res_copy << " " << res_recu << endl;
+            cout << "res: " << res_copy << " " << res_recu << endl;
         }
     }
 }
@@ -58,7 +58,7 @@ TestNum::test_ThreeFib(const std::deque<int> &deque_size)
         std::chrono::duration<double> recu_elapsed = recu_end - recu_start;  
         double recu_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(recu_elapsed).count(); 
         
-        // std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
+        std::cout << "*** Copy time: " << copy_seconds << " s "<<endl;
         std::cout << "*** recu time: " << recu_seconds << " s "<<endl;
         cache.clear();
 

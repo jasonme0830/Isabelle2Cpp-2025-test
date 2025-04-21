@@ -15,7 +15,7 @@ map<string, int> data_map = {
   {"ten", 10} 
 };
 
-map<string, int> func_map = {
+map<string, int> list_func_map = {
 
   {"AddListHead",    1},  
   {"AddListTail",    2},  
@@ -127,10 +127,29 @@ void Config::trans_data(string data)
 }
 void Config::trans_func(string func_name)
 {
-  if(func_map.count(func_name)){
-    theConfig.set_func(func_map[func_name]);
-  }else{
+  switch (theConfig.get_type())
+  {
+  case 0:
+    if(list_func_map.count(func_name)){
+      theConfig.set_func(list_func_map[func_name]);
+    }
+    break;
+  case 1:
+    if(num_func_map.count(func_name)){
+      theConfig.set_func(num_func_map[func_name]);
+    }
+    break;
+  case 2:
+    if(tree_func_map.count(func_name)){
+      theConfig.set_func(tree_func_map[func_name]);
+    }
+    break;    
+  default:
     cout<<"!!! error func name! "<<endl;
     exit(EXIT_SUCCESS);
+    break;
   }
+
+
+  
 }

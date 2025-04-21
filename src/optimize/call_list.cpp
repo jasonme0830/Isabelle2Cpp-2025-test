@@ -1,3 +1,4 @@
+#include "gen_code/list_func.hpp"
 #include "call.hpp"
 
 std::deque<std::uint64_t>
@@ -951,4 +952,15 @@ TestList::test_Bs(int deque_size)
 
 }
 
+void
+TestList::test_deque_move(int deque_size)
+{
+  
+}
+
+void
+TestList::test_list_func(int deque_size)
+{
+
+}
 

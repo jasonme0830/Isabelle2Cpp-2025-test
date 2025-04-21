@@ -1,7 +1,8 @@
 Bin = bin
 target = $(Bin)/main
 
-src = src/main.cpp $(wildcard src/move/*/*.cpp) $(wildcard src/utils/*.cpp)
+# src = src/main.cpp $(wildcard src/move/*/*.cpp) $(wildcard src/utils/*.cpp)
+src = src/main.cpp $(wildcard src/optimize/*.cpp) $(wildcard src/utils/*.cpp)
 obj = $(patsubst src/%.cpp, obj/%.o, $(src))
 
 $(target):$(obj)

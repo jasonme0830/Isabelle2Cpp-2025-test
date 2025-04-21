@@ -25,7 +25,6 @@ bin/main list print Reverse
 
 bin/main list print MergeSort
 bin/main list print Bs
-bin/main list print fib
 bin/main list print TestListMove
 bin/main list print TestListFunc
 

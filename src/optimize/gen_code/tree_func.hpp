@@ -1,5 +1,6 @@
+#pragma once
 #include "datatype.hpp"
-
+#include "func_need.hpp"
 
 
 namespace tree_raw{

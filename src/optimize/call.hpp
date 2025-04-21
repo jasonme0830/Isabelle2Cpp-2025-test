@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../utils/config.hpp"
 #include <chrono> //用于获取程序段运行的时间
 #include <iomanip> // 用于 setprecision 和 fixed，获取精确的时间而不是科学计数法
@@ -6,8 +8,8 @@
 #include <random>
 #include <type_traits> //获取引用指向的地址
 
-#include "gen_code/num_func.hpp"
-#include "gen_code/list_func.hpp"
+
+
 #include "gen_code/tree_func.hpp"
 
 
@@ -51,7 +53,7 @@ public:
     void test_Bs(int);
 
     //others
-    void test_deque_move(const std::deque<int> &);
+    void test_deque_move(int);
     void test_list_func(int);
 };
 

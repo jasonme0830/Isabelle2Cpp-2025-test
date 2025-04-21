@@ -2,9 +2,9 @@
 #include <deque>
 #include <string>
 
+#include "utils/config.hpp"
 #include "optimize/call.hpp"
 
-#include "utils/config.hpp"
 
 using namespace std;
 

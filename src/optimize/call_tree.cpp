@@ -341,7 +341,7 @@ TestTree::test_delroot(int deque_size)
     for(uint64_t num : num_deque){
         init_tree = tree_after::inserttree(num, std::move(init_tree));
     }
-    print_tree(init_tree);
+    // print_tree(init_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
         auto raw_tree = tree_raw::deltreeroot(init_tree);
@@ -483,7 +483,7 @@ TestTree::test_sortTree(int deque_size)
 
 
     if(theConfig.get_data() == 0){
-        print_tree(init_tree);
+        print_tree(init_tree); cout << endl;
         print_list(raw_list);
         print_list(after_list);
     }
