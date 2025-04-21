@@ -54,9 +54,9 @@ void
 TestTree::print_tree(const tree<uint64_t> &tree)
 {
     if(tree.is_Tip()) return;
-    cout<<tree.as_Node().p2()<<" ";
-
+    
     print_tree(tree.as_Node().p1());
+    cout<<tree.as_Node().p2()<<" ";
     print_tree(tree.as_Node().p3());
 }
 

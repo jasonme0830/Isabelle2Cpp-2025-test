@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../../utils/config.hpp"
-#include "../datatype.hpp"
+#include "../utils/config.hpp"
+#include "../optimize/gen_code/datatype.hpp"
 
 class SnatList{
 
