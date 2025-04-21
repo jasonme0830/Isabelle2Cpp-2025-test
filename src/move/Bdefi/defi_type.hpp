@@ -92,8 +92,6 @@ public:
 
 };
 
-;
-
 namespace defi_raw{
 
 template<typename T1>

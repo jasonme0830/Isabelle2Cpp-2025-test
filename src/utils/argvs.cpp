@@ -7,17 +7,15 @@ ArgumentParser::ArgumentParser(std::string){
     .default_value(false)
     .implict_value(true);
 
-  add_argument("base")
-    .help("base definition or rule");
 
   add_argument("type")
-    .help("choose list or tree");
+    .help("choose type");
 
   add_argument("data")
-    .help("choose big or small data");
+    .help("choose data size in main");
 
   add_argument("func")
-    .help("source hol file");
+    .help("choose the tested function");
 
 }
 

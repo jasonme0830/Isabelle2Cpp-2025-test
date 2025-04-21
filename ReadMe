@@ -1,94 +1,61 @@
 ## Excute style
-bin/main --base-defi --data-small --func FUNCNAME
+bin/main --Class --DataSize --FuncName
 
-## true case
+## --Class
+list num tree
+## --DataSize
+print one two three four five six seven eight nine ten
+## --funcName
+...
 
-### for defi list
-bin/main defi list print AddListHead          
-bin/main defi list print DelListHead          
+### for list functions
+bin/main list print AddListHead          
+bin/main list print DelListHead          
 
-bin/main defi list print AddListTail
-bin/main defi list print AddListI
-bin/main defi list print DelListTail
-bin/main defi list print DelListI
-bin/main defi list print SearchList
-bin/main defi list print ModifyValue
-bin/main defi list print ModifyIndex
-bin/main defi list print Reverse2
-bin/main defi list print App
-bin/main defi list print Reverse
+bin/main list print AddListTail
+bin/main list print AddListI
+bin/main list print DelListTail
+bin/main list print DelListI
+bin/main list print SearchList
+bin/main list print ModifyValue
+bin/main list print ModifyIndex
+bin/main list print Reverse2
+bin/main list print App
+bin/main list print Reverse
 
-bin/main defi list print MergeSort
-bin/main defi list print Bs
-bin/main defi list print fib
-bin/main defi list print TestListMove
-bin/main defi list print TestListFunc
+bin/main list print MergeSort
+bin/main list print Bs
+bin/main list print fib
+bin/main list print TestListMove
+bin/main list print TestListFunc
 
-bin/main defi list print TwoFib
-bin/main defi list print ThreeFib
-bin/main defi list print FourFib
-bin/main defi list print Jacobsthal
-bin/main defi list print Narayana
-bin/main defi list print Leonardo
-bin/main defi list print Padua
-bin/main defi list print Pell
-bin/main defi list print Lucas
-bin/main defi list print NineFib
-### for defi tree
-bin/main defi tree print delTreeRoot          
-bin/main defi tree print addTreeRoot
+### for num functions
+bin/main num print TwoFib
+bin/main num print ThreeFib
+bin/main num print FourFib
+bin/main num print Jacobsthal
+bin/main num print Narayana
+bin/main num print Leonardo
+bin/main num print Padua
+bin/main num print Pell
+bin/main num print Lucas
+bin/main num print NineFib
 
-bin/main defi tree print searchTree1          
-bin/main defi tree print searchTree2          
-bin/main defi tree print searchTree3          
-bin/main defi tree print insertTree
-bin/main defi tree print delTree
-bin/main defi tree print changeTree
+### for tree functions
+bin/main tree print delTreeRoot          
+bin/main tree print addTreeRoot
 
-bin/main defi tree print transtolist
-bin/main defi tree print rightest
-bin/main defi tree print rightestleft
-bin/main defi tree print sortTree
-bin/main defi tree print TestTreeFunc
-bin/main defi tree print testTreeMove
+bin/main tree print searchTree1          
+bin/main tree print searchTree2          
+bin/main tree print searchTree3          
+bin/main tree print insertTree
+bin/main tree print delTree
+bin/main tree print changeTree
 
-### for rule list
-bin/main rule list print AddListHead
-bin/main rule list print AddListTail
-bin/main rule list print AddListI
-bin/main rule list print DelListHead
-bin/main rule list print DelListTail
-bin/main rule list print DelListI
-bin/main rule list print SearchList
-bin/main rule list print ModifyValue
-bin/main rule list print ModifyIndex
-bin/main rule list print Reverse2
-bin/main rule list print App
-bin/main rule list print Reverse
-bin/main rule list print MergeSort        
-bin/main rule list print Bs
-bin/main rule list print fib
+bin/main tree print transtolist
+bin/main tree print rightest
+bin/main tree print rightestleft
+bin/main tree print sortTree
+bin/main tree print TestTreeFunc
+bin/main tree print testTreeMove
 
-bin/main rule list print Slength
-bin/main rule list print Stake
-bin/main rule list print Sdrop
-bin/main rule list print Supto
-bin/main rule list print Snth
-
-bin/main rule list print FiveRuleFunc
-bin/main rule list print TestListMove
-bin/main rule list print TestListFunc
-### for rule tree
-bin/main rule tree print searchTree1       // 2
-bin/main rule tree print searchTree2       // 2
-bin/main rule tree print searchTree3       // 2
-bin/main rule tree print insertTree 
-bin/main rule tree print transtolist       // 2
-bin/main rule tree print rightest
-bin/main rule tree print rightestleft
-bin/main rule tree print delTreeRoot       // 0
-bin/main rule tree print delTree
-bin/main rule tree print changeTree
-bin/main rule tree print sortTree          // 0
-bin/main rule tree print TestTreeFunc
-bin/main rule tree print testTreeMove
