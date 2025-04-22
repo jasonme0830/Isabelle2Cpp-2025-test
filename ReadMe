@@ -23,8 +23,8 @@ bin/main list print Reverse2
 bin/main list print App
 bin/main list print Reverse
 
-bin/main list print MergeSort
-bin/main list print Bs
+bin/main list print MergeSort        //raw list和deque在小数据的时间相差不大
+bin/main list print Bs               //raw code生成时可能使用了一些移动的语句 启用move才快一倍
 bin/main list print TestListMove
 bin/main list print TestListFunc
 
@@ -41,7 +41,7 @@ bin/main num print Lucas
 bin/main num print NineFib
 
 ### for tree functions
-bin/main tree print delTreeRoot          
+bin/main tree print delTreeRoot      //error    
 bin/main tree print addTreeRoot
 
 bin/main tree print searchTree1          
@@ -55,6 +55,7 @@ bin/main tree print transtolist
 bin/main tree print rightest
 bin/main tree print rightestleft
 bin/main tree print sortTree
+
 bin/main tree print TestTreeFunc
 bin/main tree print testTreeMove
 
