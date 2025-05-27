@@ -1,5 +1,10 @@
 #include "datatype.hpp"
 
+
+namespace num_snat{
+    
+}
+
 namespace num_raw{
 
 std::uint64_t two_fib(std::uint64_t arg1) {

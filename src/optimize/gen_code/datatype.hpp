@@ -11,6 +11,7 @@
 #include <list>
 #include <functional>
 
+
 class snat {
     struct _sZero {
         _sZero() {}
@@ -27,7 +28,7 @@ class snat {
     struct _sSuc {
         std::shared_ptr<snat> p1_;
 
-        snat p1() const { return *p1_; }
+        snat p1() const { return p1_->self(); }
 
         _sSuc(std::shared_ptr<snat> p1)
             :p1_(std::move(p1))
@@ -98,17 +99,31 @@ std::variant<_sZero, _sSuc> value_;
         } 
     }
 
+    //返回自身根节点函数
+    snat self() const {
+        if(std::holds_alternative<_sZero>(value_)){ 
+            return snat(_sZero());
+        }
+        if(std::holds_alternative<_sSuc>(value_)){ 
+            const _sSuc& value = std::get<_sSuc>(value_);
+            return snat( _sSuc(value.p1_));
+        }else{
+            return snat(_sZero());
+        }
+    } 
+
     static snat sZero() {
         return snat ( _sZero ( ));
     }
-    static snat sSuc(snat p1) {
+    static snat sSuc(const snat& p1) {
         return snat ( _sSuc ( 
-            std::make_shared<snat>(std::move(p1))));
+            std::make_shared<snat>(p1.self())));
     }
 
     bool is_sZero() const { return std::holds_alternative<_sZero>(value_); }
     bool is_sSuc() const { return std::holds_alternative<_sSuc>(value_); }
     const _sSuc &as_sSuc() const { return std::get<_sSuc>(value_); }
+
     //拷贝赋值运算符
     snat& operator=(const snat& other){ 
         if(this != &other){ 
@@ -178,7 +193,7 @@ class slist {
         std::shared_ptr<slist<T1>> p2_;
 
         const T1 &p1() const { return p1_; }
-        slist<T1> p2() const { return *p2_; }
+        slist<T1> p2() const { return p2_->self(); }
 
         _sCons(T1 p1, std::shared_ptr<slist<T1>> p2)
             :p1_(std::move(p1))
@@ -254,18 +269,32 @@ std::variant<_sNil, _sCons> value_;
         } 
     }
 
+    //返回自身根节点函数
+    slist<T1> self() const {
+        if(std::holds_alternative<_sNil>(value_)){ 
+            return slist<T1>(_sNil());
+        }
+        if(std::holds_alternative<_sCons>(value_)){ 
+            const _sCons& value = std::get<_sCons>(value_);
+            return slist<T1>( _sCons(value.p1_, value.p2_));
+        }else{
+            return slist<T1>(_sNil());
+        }
+    } 
+
     static slist<T1> sNil() {
         return slist<T1> ( _sNil ( ));
     }
-    static slist<T1> sCons(T1 p1, slist<T1> p2) {
+    static slist<T1> sCons(const T1& p1, const slist<T1>& p2) {
         return slist<T1> ( _sCons ( 
-            std::move(p1)
-            , std::make_shared<slist<T1>>(std::move(p2))));
+            p1
+            , std::make_shared<slist<T1>>(p2.self())));
     }
 
     bool is_sNil() const { return std::holds_alternative<_sNil>(value_); }
     bool is_sCons() const { return std::holds_alternative<_sCons>(value_); }
     const _sCons &as_sCons() const { return std::get<_sCons>(value_); }
+
     //拷贝赋值运算符
     slist<T1>& operator=(const slist<T1>& other){ 
         if(this != &other){ 
@@ -335,9 +364,9 @@ class tree {
         T1 p2_;
         std::shared_ptr<tree<T1>> p3_;
 
-        tree<T1> p1() const { return *p1_; }
+        tree<T1> p1() const { return p1_->self(); }
         const T1 &p2() const { return p2_; }
-        tree<T1> p3() const { return *p3_; }
+        tree<T1> p3() const { return p3_->self(); }
 
         _Node(std::shared_ptr<tree<T1>> p1, T1 p2, std::shared_ptr<tree<T1>> p3)
             :p1_(std::move(p1))
@@ -419,19 +448,33 @@ std::variant<_Tip, _Node> value_;
         } 
     }
 
+    //返回自身根节点函数
+    tree<T1> self() const {
+        if(std::holds_alternative<_Tip>(value_)){ 
+            return tree<T1>(_Tip());
+        }
+        if(std::holds_alternative<_Node>(value_)){ 
+            const _Node& value = std::get<_Node>(value_);
+            return tree<T1>( _Node(value.p1_, value.p2_, value.p3_));
+        }else{
+            return tree<T1>(_Tip());
+        }
+    } 
+
     static tree<T1> Tip() {
         return tree<T1> ( _Tip ( ));
     }
-    static tree<T1> Node(tree<T1> p1, T1 p2, tree<T1> p3) {
+    static tree<T1> Node(const tree<T1>& p1, const T1& p2, const tree<T1>& p3) {
         return tree<T1> ( _Node ( 
-            std::make_shared<tree<T1>>(std::move(p1))
-            , std::move(p2)
-            , std::make_shared<tree<T1>>(std::move(p3))));
+            std::make_shared<tree<T1>>(p1.self())
+            , p2
+            , std::make_shared<tree<T1>>(p3.self())));
     }
 
     bool is_Tip() const { return std::holds_alternative<_Tip>(value_); }
     bool is_Node() const { return std::holds_alternative<_Node>(value_); }
     const _Node &as_Node() const { return std::get<_Node>(value_); }
+
     //拷贝赋值运算符
     tree<T1>& operator=(const tree<T1>& other){ 
         if(this != &other){ 
@@ -481,3 +524,4 @@ std::variant<_Tip, _Node> value_;
     }
 
 };
+

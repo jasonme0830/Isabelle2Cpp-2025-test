@@ -1,4 +1,6 @@
 ## Excute style
+make clean
+make
 bin/main --Class --DataSize --FuncName
 
 ## --Class
@@ -23,6 +25,8 @@ bin/main list print Reverse2
 bin/main list print App
 bin/main list print Reverse
 
+bin/main list print Insert
+bin/main list print InsertSort
 bin/main list print MergeSort        //小数据的时间相差不大，用来测试list的move
 bin/main list print Bs               //用来比较list和deque
 bin/main list print TestListMove

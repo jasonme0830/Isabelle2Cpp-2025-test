@@ -88,7 +88,9 @@ class TestTree{
     int float_size;
 
     template<typename T1>
-    void print_list(const std::deque<T1> &);
+    void print_list(const std::list<T1> &);
+    template<typename T1>
+    void print_deque(const std::deque<T1> &);
     void print_tree(const tree<uint64_t> &);
     tree<uint64_t> receive_tree(tree<uint64_t>);
 

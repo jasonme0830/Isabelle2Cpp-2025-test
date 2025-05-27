@@ -43,7 +43,16 @@ TestTree::receive_tree(tree<uint64_t> tree)
 }
 template<typename T1>
 void
-TestTree::print_list(const deque<T1> &num_deque)
+TestTree::print_list(const list<T1> &num_list)
+{
+    for(auto num : num_list){
+        cout<<num<<" ";
+    }
+    cout<<endl;
+}
+template<typename T1>
+void
+TestTree::print_deque(const deque<T1> &num_deque)
 {
     for(auto num : num_deque){
         cout<<num<<" ";
@@ -54,10 +63,16 @@ void
 TestTree::print_tree(const tree<uint64_t> &tree)
 {
     if(tree.is_Tip()) return;
-    
+    // cout<<"(";
     print_tree(tree.as_Node().p1());
+    // cout<<")";
+
+    // cout<<" "<<tree.as_Node().p2()<<" ";
     cout<<tree.as_Node().p2()<<" ";
+
+    // cout<<"(";
     print_tree(tree.as_Node().p3());
+    // cout<<")";
 }
 
 
@@ -71,18 +86,20 @@ TestTree::test_searchTree1(int deque_size)
 
     tree<uint64_t> init_tree = tree<uint64_t>::Tip();
     for(uint64_t num : num_deque){
-        init_tree = tree_after::inserttree(num, std::move(init_tree));
+        init_tree = tree_after::inserttree(num, init_tree);
     }
     // print_tree(init_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-        bool res_raw = tree_raw::searchtree1(num_deque[mid_num], init_tree);
+        // bool res_raw = tree_raw::searchtree1(num_deque[mid_num], init_tree);
+        bool res_raw = tree_raw::searchtree1(uint64_t(0), init_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_1 = std::chrono::duration_cast<std::chrono::nanoseconds>(copy_end - copy_start);
     std::cout << "*** Raw   time: " << elapsed_1.count() << "  ns "<<endl;
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        bool res_addr = tree_after::searchtree1(num_deque[mid_num], init_tree);
+        // bool res_addr = tree_after::searchtree1(num_deque[mid_num], init_tree);
+        bool res_addr = tree_after::searchtree1(uint64_t(0), init_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_2 = std::chrono::duration_cast<std::chrono::nanoseconds>(addr_end - addr_start);
     std::cout << "*** After time: " << elapsed_2.count() << "  ns "<<endl;
@@ -167,18 +184,18 @@ TestTree::test_insertTree(int deque_size)
 
     tree<uint64_t> init_tree = tree<uint64_t>::Tip();
     for(uint64_t num : num_deque){
-        init_tree = tree_after::inserttree(num, std::move(init_tree));
+        init_tree = tree_after::inserttree(num, init_tree);
     }
     // print_tree(init_tree);
     
     auto copy_start = std::chrono::high_resolution_clock::now();
-        auto raw_tree = tree_raw::inserttree(num_deque[deque_size-1], init_tree);
+        auto raw_tree = tree_raw::inserttree(num_deque[deque_size-1]+1, init_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_1 = std::chrono::duration_cast<std::chrono::nanoseconds>(copy_end - copy_start); 
     std::cout << "*** Raw   time: " << elapsed_1.count() << "  ns "<<endl;
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        auto after_tree =  tree_after::inserttree(num_deque[deque_size-1], init_tree) ;
+        auto after_tree =  tree_after::inserttree(num_deque[deque_size-1]+1, init_tree) ;
     auto addr_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_2 = std::chrono::duration_cast<std::chrono::nanoseconds>(addr_end - addr_start); 
     std::cout << "*** After time: " << elapsed_2.count() << "  ns "<<endl;
@@ -205,14 +222,14 @@ TestTree::test_transtolist(int deque_size)
     // print_tree(init_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-        std::deque<uint64_t> raw_list = tree_raw::transtolist(init_tree);
+        std::list<uint64_t> raw_list = tree_raw::transtolist(init_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_1 = std::chrono::duration_cast<std::chrono::nanoseconds>(copy_end - copy_start); 
     std::cout << "*** Raw   time: " << elapsed_1.count() << "  ns "<<endl;
 
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        std::deque<uint64_t> after_list = tree_after::transtolist(init_tree);
+        std::list<uint64_t> after_list = tree_after::transtolist(init_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_2 = std::chrono::duration_cast<std::chrono::nanoseconds>(addr_end - addr_start); 
     std::cout << "*** After time: " << elapsed_2.count() << "  ns "<<endl;
@@ -400,14 +417,14 @@ TestTree::test_sortTree(int deque_size)
     // print_tree(init_tree);
 
     auto copy_start = std::chrono::high_resolution_clock::now();
-        std::deque<uint64_t> raw_list = tree_raw::sorttree(init_tree);
+        std::list<uint64_t> raw_list = tree_raw::sorttree(init_tree);
     auto copy_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_1 = std::chrono::duration_cast<std::chrono::nanoseconds>(copy_end - copy_start); 
     std::cout << "*** Raw   time: " << elapsed_1.count() << "  ns "<<endl;
 
 
     auto addr_start = std::chrono::high_resolution_clock::now();
-        std::deque<uint64_t> after_list = tree_after::sorttree(init_tree);
+        std::list<uint64_t> after_list = tree_after::sorttree(init_tree);
     auto addr_end = std::chrono::high_resolution_clock::now();  
     auto elapsed_2 = std::chrono::duration_cast<std::chrono::nanoseconds>(addr_end - addr_start); 
     std::cout << "*** After time: " << elapsed_2.count() << "  ns "<<endl;

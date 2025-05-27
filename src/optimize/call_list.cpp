@@ -101,6 +101,7 @@ TestList::test_AddListHead(int deque_size)
 
   if(theConfig.get_data() == 0){
     print_list(num_list);
+    print_list(copy_list);
     print_list(res_addr);
     print_deque(res_recu);
   }
