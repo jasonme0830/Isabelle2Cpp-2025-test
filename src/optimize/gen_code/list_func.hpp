@@ -930,6 +930,10 @@ std::optional<std::uint64_t> bs(const std::uint64_t &arg1, std::list<std::uint64
 
 }
 
+namespace deque_raw{
+    
+}
+
 namespace deque_after{
 
 template<typename T1>

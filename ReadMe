@@ -1,4 +1,8 @@
-## Excute style
+This project is used to compare the effect of optimization.
+
+The generated codes of Isabelle2Cpp and Isabelle2Cpp-2025 are compared.
+
+## Excute commands
 make clean
 make
 bin/main --Class --DataSize --FuncName
@@ -10,7 +14,7 @@ print one two three four five six seven eight nine ten
 ## --funcName
 ...
 
-### for list functions
+### commands for list functions
 bin/main list print AddListHead          
 bin/main list print DelListHead          
 
@@ -27,12 +31,12 @@ bin/main list print Reverse
 
 bin/main list print Insert
 bin/main list print InsertSort
-bin/main list print MergeSort        //小数据的时间相差不大，用来测试list的move
-bin/main list print Bs               //用来比较list和deque
+bin/main list print MergeSort       
+bin/main list print Bs              
 bin/main list print TestListMove
 bin/main list print TestListFunc
 
-### for num functions
+### commands for num functions
 bin/main num print TwoFib
 bin/main num print ThreeFib
 bin/main num print FourFib
@@ -44,7 +48,7 @@ bin/main num print Pell
 bin/main num print Lucas
 bin/main num print NineFib
 
-### for tree functions
+### commands for tree functions
 bin/main tree print delTreeRoot    
 bin/main tree print addTreeRoot
 

@@ -593,31 +593,40 @@ TestList::test_Bs(int deque_size)
 {
   std::deque<std::uint64_t> num_deque = generateRandomNumbers(deque_size);
   size_t mid_index = deque_size / 2;
-  std::uint64_t goal = num_deque[mid_index];
+  // std::uint64_t goal = num_deque[mid_index];
   std::sort(num_deque.begin(), num_deque.end());
   // checkRandomDeque(num_deque);
   std::list<std::uint64_t> num_list = DequeToList(num_deque);
 
   auto copy_start = std::chrono::high_resolution_clock::now();
-    auto res_copy = list_raw::bs(goal, num_list);
+    for(auto goal : num_deque){
+      list_raw::bs(goal, num_list);
+    }
+    // auto res_copy = list_raw::bs(goal, num_list);
   auto copy_end = std::chrono::high_resolution_clock::now();  
   auto elapsed_1 = std::chrono::duration_cast<std::chrono::nanoseconds>(copy_end - copy_start);
-  std::cout << "*** raw   time: " << elapsed_1.count() << "  ns "<<endl;
+  std::cout << "*** raw   time: " << elapsed_1.count()/num_deque.size() << "  ns "<<endl;
 
   auto addr_start = std::chrono::high_resolution_clock::now();
-    auto res_addr = list_after::bs(goal, num_list);
+    for(auto goal : num_deque){
+      list_after::bs(goal, num_list);
+    }
+    // auto res_addr = list_after::bs(goal, num_list);
   auto addr_end = std::chrono::high_resolution_clock::now();  
   auto elapsed_2 = std::chrono::duration_cast<std::chrono::nanoseconds>(addr_end - addr_start);
-  std::cout << "*** after time: " << elapsed_2.count() << "  ns "<<endl;
+  std::cout << "*** after time: " << elapsed_2.count()/num_deque.size() << "  ns "<<endl;
 
   auto recu_start = std::chrono::high_resolution_clock::now();
-    auto res_recu = deque_after::bs(goal, num_deque);
+    for(auto goal : num_deque){
+      deque_after::bs(goal, num_deque);
+    }
+    // auto res_recu = deque_after::bs(goal, num_deque);
   auto recu_end = std::chrono::high_resolution_clock::now();  
   auto elapsed_3 = std::chrono::duration_cast<std::chrono::nanoseconds>(recu_end - recu_start); 
-  std::cout << "*** deque time: " << elapsed_3.count() << "  ns "<<endl;
+  std::cout << "*** deque time: " << elapsed_3.count()/num_deque.size() << "  ns "<<endl;
 
 
-  cout << "goal: " << goal << "   res index: " << res_addr.value() << " " << res_recu.value() << endl;
+  // cout << "goal: " << goal << "   res index: " << res_addr.value() << " " << res_recu.value() << endl;
   if(theConfig.get_data() == 0){
     print_list(num_list);
     // print_list(num_list);
